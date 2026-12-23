@@ -1340,6 +1340,33 @@ body:not(:has(#game.on)) #jobchip,body:has(#modal.on) #jobchip{display:none}
 .fmlink{background:none;border:0;color:#c2187f;font-weight:800;font-size:13px;padding:6px}
 .fmfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px}.fmfoot .tiny{min-height:40px}
 .small.ok{color:#2b8a3e;font-weight:800}
+/* v1.43 good-move animation variety (Claude) */
+#praise.show.pv1{animation:praise 1.3s forwards}
+#praise.show.pv2{animation:pv2 1.3s forwards}@keyframes pv2{0%{opacity:0;transform:translateX(-60%) skewX(-20deg)}18%{opacity:1;transform:translateX(4%) skewX(8deg)}28%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateX(40%)}}
+#praise.show.pv3{animation:pv3 1.3s forwards}@keyframes pv3{0%{opacity:0;transform:translateY(-80px)}20%{opacity:1;transform:translateY(8px)}30%{transform:translateY(-6px)}38%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(20px) scale(.9)}}
+#praise.show.pv4{animation:pv4 1.3s forwards}@keyframes pv4{0%{opacity:0;transform:scale(.2) rotate(-200deg)}22%{opacity:1;transform:scale(1.1) rotate(8deg)}32%{transform:none}80%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+#praise.show.pv5{animation:pv5 1.3s forwards}@keyframes pv5{0%{opacity:0;transform:scale(.6,1.4)}15%{opacity:1;transform:scale(1.3,.7)}25%{transform:scale(.85,1.15)}35%{transform:scale(1.08,.94)}45%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+#praise.show.pv6{animation:pv6 1.4s forwards}@keyframes pv6{0%,80%{opacity:1}100%{opacity:0}}
+#praise .pw{display:inline-block}#praise .pw i{display:inline-block;font-style:normal;animation:pwl .5s cubic-bezier(.2,1.8,.4,1) both}@keyframes pwl{0%{opacity:0;transform:translateY(30px) scale(.4)}100%{opacity:1;transform:none}}
+.gfx{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;border-radius:inherit}
+.g-rays{background:repeating-conic-gradient(rgba(255,245,170,.5) 0 9deg,transparent 9deg 18deg);mask:radial-gradient(circle,#000 10%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 65%);animation:grays 1.4s ease-out forwards}@keyframes grays{0%{opacity:0;transform:scale(.4) rotate(0)}25%{opacity:1}100%{opacity:0;transform:scale(1.4) rotate(60deg)}}
+.g-ring::before,.g-ring::after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:8px solid #fff59a;animation:gring 1s ease-out forwards}.g-ring::after{border-color:#ff7ab6;animation-delay:.18s}@keyframes gring{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(11)}}
+.g-rain i{position:absolute;top:-30px;font-style:normal;font-size:22px;animation:grain 1.1s ease-in forwards}@keyframes grain{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(110vh) rotate(260deg)}}
+.g-burst i{position:absolute;left:50%;top:50%;font-style:normal;font-size:28px;margin:-16px;animation:gburst 1s cubic-bezier(.2,.8,.4,1) forwards}@keyframes gburst{0%{opacity:1;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(180deg)}}
+.g-sweep{background:linear-gradient(110deg,transparent 30%,rgba(255,90,170,.35) 42%,rgba(255,240,120,.5) 50%,rgba(90,200,255,.35) 58%,transparent 70%);background-size:250% 100%;animation:gsweep 1s ease-in-out forwards}@keyframes gsweep{0%{background-position:120% 0}100%{background-position:-60% 0}}
+body.vs .gfx{display:none}
+/* v1.43 feedback (Claude) */
+#fbTab{position:fixed;right:0;top:58%;z-index:35;width:40px;height:46px;border:0;border-radius:14px 0 0 14px;background:rgba(255,255,255,.92);box-shadow:-2px 3px 10px rgba(0,0,0,.18);font-size:20px;padding:0 0 0 4px}
+body:has(#game.on) #fbTab,body:has(#bake.on) #fbTab,body:has(#modal.on) #fbTab,body:has(#cer) #fbTab,body:has(#cfwrap) #fbTab{display:none}
+.fbkinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.fbk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:2px solid #f2d3e3;background:#fff;border-radius:14px;padding:8px 10px;color:#4a1236;min-height:44px}
+.fbk span{font-size:22px}.fbk b{font-size:14px}.fbk small{font-size:11px;color:#6b4a5c;line-height:1.25}.fbk.on{border-color:#ff4f9a;background:#fff0f7}
+.fbwhere{text-align:left;margin:4px 0}.fbl{display:block;text-align:left;font-weight:800;font-size:13px;margin:8px 0 4px}.fbl small{font-weight:600;color:#7a5a6c}.fbt.sm{min-height:56px}
+.fbrow{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;text-align:left;border-top:1px solid #f6dbe8;padding:8px 0}.fbrow small{display:block;color:#7a5a6c;font-size:11px}
+.fbst{flex:none;font-size:11px;font-weight:800;border-radius:10px;padding:3px 8px;background:#f2e3ec;white-space:nowrap}.fbst.s-fixed{background:#dff7e4;color:#1f7a34}.fbst.s-working{background:#fff1c9}.fbst.s-seen{background:#e3efff}
+.fbreply{margin:4px 0 0;font-size:12px;background:#fff7fb;border-radius:10px;padding:5px 8px}
+.fbin{text-align:left;border:1px solid #f2d3e3;border-radius:12px;padding:6px 10px;margin:6px 0}.fbin summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;font-size:13px}.fbin p{margin:6px 0;font-size:13px}
+.fbbtns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.fbbtns .tiny.on{background:#ff4f9a;color:#fff}
 /* Together sign-in (Claude) */
 #mpcount .mpgoal{display:block;max-width:300px;margin:10px auto 0;font-style:normal;font-size:15px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 body:has(#game.on) #mprace:not(.done) .rt{color:#c2187f}
@@ -4256,7 +4283,7 @@ function bigTurn(d){const T=d>=12000?['SWEET SWAP!','t4']:d>=7000?['Amazing turn
 let gdT=0;function goalDing(){const n=performance.now();if(n-gdT<200)return;gdT=n;tone(1568,.12,'triangle',.08);tone(2093,.18,'triangle',.07,.08);tone(2637,.22,'sine',.05,.16);buzz(30)}
 const PENTA=[0,2,4,7,9,12,14,16,19,21,24];
 function vtone(f,d,delay=0,v=.07){const vo=(S.look||{}).voice||'classic';if(vo==='chip')tone(f*2,d*.7,'triangle',v,delay);else if(vo==='robot')tone(f,d,'square',v*.45,delay);else if(vo==='opera'){tone(f,d*1.4,'sine',v,delay);tone(f*1.01,d*1.4,'sine',v*.6,delay);tone(f*2,d,'sine',v*.25,delay)}else if(vo==='kazoo')tone(f,d*1.1,'sawtooth',v*.45,delay);else tone(f,d,'triangle',v,delay)}
-function comboFX(a){vtone(523*Math.pow(2,PENTA[Math.min(a,10)]/12),.14);if(a>=4)tone(1047*Math.pow(2,PENTA[Math.min(a,10)]/12),.1,'sine',.04,.05);
+function comboFX(a){vtone(523*Math.pow(2,PENTA[Math.min(a,10)]/12),.14);if(a>=5)try{goodFX(a)}catch(e){}if(a>=4)tone(1047*Math.pow(2,PENTA[Math.min(a,10)]/12),.1,'sine',.04,.05);
   if(S.reduce)return;const w=$('board');if(!w)return;let b=$('combob');if(!b){b=document.createElement('div');b.id='combob';w.appendChild(b)}
   b.innerHTML=`<small>combo</small>×${a}`;b.className='c'+Math.min(a,6);b.getAnimations().forEach(x=>x.cancel());
   b.animate([{transform:'scale(.3) rotate(-15deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.25},{transform:'scale(1) rotate(0)',opacity:1,offset:.45},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(.8)',opacity:0}],{duration:1300,fill:'forwards'})}
@@ -4874,8 +4901,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.42';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.43';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.43','Update',['<b>🐞 Report a problem, any time:</b> a little bug tab sits on the right edge of every menu screen (and "Report a problem" is in the pause menu during levels). Pick Bug, Idea, Confusing or Love it, say what happened, and send. It goes straight to Nateriffik, along with where you were in the game, if you allow it.','<b>📬 My reports:</b> see what happened to everything you sent (Seen, Being worked on, Fixed or Not planned) and read replies. You get a message in the game when one of your reports changes.','Reports sent while you\'re offline or signed out are saved and send by themselves later.','<b>More exciting good moves:</b> praise words like "Scrumptious!" now pop in six different ways (bounce, slide, spin, wobble, drop or letter by letter), never the same twice in a row. Big chains of 5 or more also set off one of five board effects (light rays, shock rings, a sparkle shower, a candy burst or a rainbow sweep), and 7 or more set off two.']],
  ['1.42','Together update',['<b>A brand-new Together screen.</b> Your family\'s faces with online dots across the top, then four big tiles (Versus, Team level, Weekly boss, Challenges). Each tile shows what\'s happening, has a red badge when something needs you, and opens its own page with a short "how it works" and "what you get".','<b>This week\'s leaderboard:</b> see who has the most stars, boss hits and wins this week. It resets every Monday.','<b>Lately:</b> a family feed with posts like "Mom beat your challenge" and "Ava finished her Baker job". React with 😂 🔥 😮 💗 👏 or 👁️❤️U, and leave comments or quick replies like "Rematch?".','<b>The weekly boss fights back.</b> Only boss battle levels hurt him now, with his health bar right on the board (normal levels no longer chip at him, so he can\'t be steamrolled). He gets angry below 50% (sour caramel) and furious below 25% (fuse bombs and 3 fewer moves). Once he\'s beaten, nobody can keep hitting him. Open the boss chest and a new boss arrives Monday.','<b>One family bar:</b> the Family star chest is folded into Grandma\'s bakery, the family goal that every 10 stars, team level, challenge and boss win adds to.','<b>Badges:</b> the Together button on the home screen shows a number when something is waiting for you, like your turn in the team level, a new challenge, a reward to collect or new comments.','Fixed a rare game error when two candy clears happened at the same moment.']],
  ['1.41','Update',['<b>🔗 A link that updates itself:</b> Sweet Swap now lives at a web link that always has the newest version, so nobody needs a new file again. Open the link in Chrome, tap ⋮ then Add to Home screen, and it opens like an app.','<b>Moving is one tap:</b> in your old file, tap "Get the link that updates itself" on the home screen, then "Move my progress to the link". All your levels, Sprinkles, gear and everything else come with you, and the file keeps a copy as a backup.']],
  ['1.40.5','Patch',['All game text now uses American spelling (color, flavor, favorite, gray, center and so on).']],
@@ -5777,7 +5805,20 @@ const CBE={golden:'🟡✨',storm:'🌈🌈',bh:'💣➕',bv:'💣➕',bb:'💣�
 function crushTitle(){const w=$('bwrap');if(!w||S.reduce)return;const o=document.createElement('div');o.className='cbanner crushb';o.innerHTML='<i class="cbr"></i><b>Sugar Crush!</b>';w.appendChild(o);setTimeout(()=>o.remove(),1500)}
 function comboBanner(a,nm){const w=$('bwrap');if(!w||S.reduce)return;const o=document.createElement('div');o.className='cbanner';o.innerHTML=`<i class="cbr"></i><span class="cbe">${CBE[a]||'💥'}</span><b>${esc(nm)}</b>`;w.appendChild(o);setTimeout(()=>o.remove(),1500);
   const r=document.createElement('i');r.className='cbring';w.appendChild(r);setTimeout(()=>r.remove(),900);S.cbSeen=S.cbSeen||{};if(!S.cbSeen[a]){S.cbSeen[a]=1;save();setTimeout(()=>toast(`✨ New combo found: ${nm}`),1300)}}
-function praise(t,sub){tone(1175,.09,'sine',.045);tone(1760,.12,'sine',.04,.06);const p=$('praise');p.innerHTML='';p.append(t);if(sub){const s=document.createElement('small');s.textContent=sub;p.appendChild(s)}p.classList.remove('show');void p.offsetWidth;p.classList.add('show')}
+/* v1.43: praise words come in with a different move each time, never the same twice in a row */
+const PSTY=['pv1','pv2','pv3','pv4','pv5','pv6'];let pLast='';
+function praise(t,sub,sty){tone(1175,.09,'sine',.045);tone(1760,.12,'sine',.04,.06);const p=$('praise');p.innerHTML='';
+  if(!sty){const o=PSTY.filter(x=>x!==pLast);sty=o[Math.floor(Math.random()*o.length)]}pLast=sty;
+  if(sty==='pv6'&&typeof t==='string'&&t.length<24){const w=document.createElement('span');w.className='pw';[...t].forEach((ch,i)=>{const c=document.createElement('i');c.textContent=ch===' '?'\u00a0':ch;c.style.animationDelay=(i*.045)+'s';w.appendChild(c)});p.appendChild(w)}else p.append(t);
+  if(sub){const s=document.createElement('small');s.textContent=sub;p.appendChild(s)}PSTY.forEach(c=>p.classList.remove(c));p.classList.remove('show');void p.offsetWidth;p.classList.add('show',sty)}
+/* big moves get a board effect too, picked from five, never the same twice in a row */
+const GFX=['rays','ring','rain','burst','sweep'];let gLast='';
+function goodFX(n){if(S.reduce||ui.replay)return;const w=$('bwrap');if(!w)return;const pick=()=>{const o=GFX.filter(x=>x!==gLast);const k=o[Math.floor(Math.random()*o.length)];gLast=k;return k};
+  const one=k=>{const e=document.createElement('div');e.className='gfx g-'+k;
+    if(k==='rain'){for(let i=0;i<14;i++){const s=document.createElement('i');s.textContent=['✨','⭐','💫'][i%3];s.style.left=(4+Math.random()*92)+'%';s.style.animationDelay=(Math.random()*.5)+'s';e.appendChild(s)}}
+    if(k==='burst'){const E=['🍬','🍭','🧁','🍩','🍪','🍒'];for(let i=0;i<12;i++){const s=document.createElement('i');s.textContent=E[i%E.length];const a=i/12*6.283;s.style.setProperty('--dx',Math.round(Math.cos(a)*150)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*150)+'px');e.appendChild(s)}}
+    w.appendChild(e);setTimeout(()=>e.remove(),1500)};
+  one(pick());if(n>=7){setTimeout(()=>one(pick()),350)}}
 const TAUNTS={frost:["Frosting for everyone!","Brrr-ick wall!"],caramel:["More caramel!","Stuck yet?"],freeze:["Freeze!","Chill out, chef!"],bomb:["Tick, tock!","Here's a present!"],citadel:["Fizz and boom!","Sour surprise!"]};
 let tauntT;function taunt(act){const e=$('taunt');e.innerHTML=`<svg viewBox="0 0 120 150">${A.CHAR.baron('laugh')}</svg><div>${esc(TALK.baron(act))}</div>`;e.classList.add('on');clearTimeout(tauntT);tauntT=setTimeout(()=>e.classList.remove('on'),1600)}
 const PRAISE=['','','Yum!','Tasty!','Sugar rush!','Scrumptious!','Sweet swap!'];
@@ -6446,6 +6487,7 @@ function admin(msg){const G=E.state(),inLevel=G&&!G.over&&$('game').classList.co
     <h3 class="jh">Progress</h3>${row('adunlock','Unlock everything','Opens all 75 levels and all world gates. Leaves stars alone.')}${row('adstars','3-star every level','Fills the map with 3 stars (affects chests and trophies).','warn')}${row('adpages','All recipe pages','Opens all Golden levels and the Grand Bakery.')}
     <h3 class="jh">Economy</h3>${row('adspr','+1,000 Sprinkles','Adds 1,000 Sprinkles.')}${row('adhearts','Refill hearts','Sets hearts to 5.')}${row('aditems','+5 of every booster','Adds 5 of every booster and tool, and unlocks them.')}${row('adperks','Max all perks','Sets every perk to tier 3.')}${row('adegg','Show the hidden face','Scrolls the map to today\'s secret face.')}${row('adpres','All prestige','Gives every prestige item, including secret ones.','warn')}${row('adstyle','All style','Gives every frame, burst and outfit.')}
     <h3 class="jh">Kitchen</h3><p class="small">Kitchen level ${kitLv()} (${S.kxp||0} XP) · ${ING.map(x=>x[2]+((S.ing||{})[x[0]]||0)).join(' ')} · ${treatCount()} treats</p>${row('adking','+20 of every ingredient','Adds 20 of all five ingredients, even for worlds you haven\'t reached.')}${row('adklv','Kitchen level +1','Adds exactly enough XP to reach the next kitchen level.')}${row('adtreats','+1 of every treat','Puts one of each of the 9 treats in your treat box.')}${row('adkord','Finish today\'s order','Completes Grandma\'s order so you can collect it.')}${row('adkord2','New order','Rolls a fresh order for today.')}${row('adkpick','Café bonus pick','Adds a pick-2-ingredients card to the top of the kitchen.')}${row('adstall','Fill the candy stall','Sets the stall to a full 12 hours of earnings (needs the stall built).')}${row('adkmig','Show the rebuild message','Shows the "Grandma rebuilt the kitchen" message again.')}${row('adkit','Max the kitchen','Kitchen level 10, every station level 5 and 99 of each ingredient.')}${row('adkreset','Reset the kitchen','Back to kitchen level 1, no stations or treats, 10 Honey. Sprinkles are not refunded.','warn')}
+    <h3 class="jh">Feedback</h3>${row('fbinbox','📥 Feedback inbox','Read bug reports and ideas from the family, mark them fixed and reply.')}
     <h3 class="jh">Daily and Together</h3>${row('adspin','Reset the daily spin','Lets you spin the prize wheel again today.')}${row('admpoff','Disconnect from Together','Drops this phone\'s links, like losing signal, to test rejoining.')}
     <h3 class="jh">Wow moments</h3>${row('adpass','+10 Sweet Pass stars','Fills the Sweet Pass faster to test tiers.')}${row('adlucky','Next level is a Lucky board','Your next normal level starts with 4 free specials.')}${row('adcombo','Preview a big combo','Shows the Candy storm banner on the level you\'re in.')}
     <h3 class="jh">Discoveries</h3>${row('adbadges','All badges','Earns every secret badge.')}${row('adgold','Golden doughnut next level','Guarantees a golden doughnut in the next level you play.')}${row('admerch','Summon the merchant','Makes the Wandering Merchant appear today.')}${row('adcomet','Summon a comet','Opens today\'s Sugar comet level.')}${row('adnight','Open the night bakery','Opens the night level even in daytime (this session).')}${row('adtips','Replay tips and story','Shows all tips and story panels again.')}${row('adend','Watch the ending','Plays the final story panels and credits.')}
@@ -6459,7 +6501,7 @@ function audioHTML(ret){const sl=(k,v)=>`<input type="range" class="vol" min="0"
   <div class="aurow"><span class="aul">${ico('i-music')}Music</span>${sl('mvol',S.mvol)}<button class="sw ${S.music?'on':''}" data-act="tog" data-k="music" data-ret="${ret}" aria-label="Music on or off"></button></div>
   <div class="aurow"><span class="aul">${ico('i-sound')}Sounds</span>${sl('svol',S.svol)}<button class="sw ${S.sound?'on':''}" data-act="tog" data-k="sound" data-ret="${ret}" aria-label="Sound effects on or off"></button></div>
   <div class="aurow"><span class="aul">${ico('i-leaf')}Battery saver</span><small class="aud">Fewer effects, smoother on older phones</small><button class="sw ${S.reduce?'on':''}" data-act="tog" data-k="reduce" data-ret="${ret}" aria-label="Battery saver on or off"></button></div></div>`}
-function pauseMenu(){const G=E.state();if(!G||G.over)return;modal(`<h2>Paused</h2><p>${ui.att&&ui.att.moved?(has('noHeart')?'Leaving now counts as a loss (Queen Mode: no heart lost).':'Leaving now counts as a loss and costs a heart.'):'You haven\'t moved yet, so leaving is free.'}</p>${audioHTML('pause')}<div class="acts two"><button class="btn ghost" data-act="quit">Leave</button><button class="btn green" data-act="close">Keep playing</button></div><button class="btn blue rsb" data-act="restart">↻ Restart level</button><p style="margin-top:12px"><button class="tiny" data-act="settings">${ico('i-gear')}All settings</button> <button class="tiny" data-act="faq">${ico('i-help')}Help</button> <button class="tiny" data-act="storylog">📜 Story log</button>${isAdmin()?` <button class="tiny" data-act="admin">${ico('i-admin')}Admin</button>`:''}</p>`)}
+function pauseMenu(){const G=E.state();if(!G||G.over)return;modal(`<h2>Paused</h2><p>${ui.att&&ui.att.moved?(has('noHeart')?'Leaving now counts as a loss (Queen Mode: no heart lost).':'Leaving now counts as a loss and costs a heart.'):'You haven\'t moved yet, so leaving is free.'}</p>${audioHTML('pause')}<div class="acts two"><button class="btn ghost" data-act="quit">Leave</button><button class="btn green" data-act="close">Keep playing</button></div><button class="btn blue rsb" data-act="restart">↻ Restart level</button><button class="btn ghost rsb" data-act="report">🐞 Report a problem</button><p style="margin-top:12px"><button class="tiny" data-act="settings">${ico('i-gear')}All settings</button> <button class="tiny" data-act="faq">${ico('i-help')}Help</button> <button class="tiny" data-act="storylog">📜 Story log</button>${isAdmin()?` <button class="tiny" data-act="admin">${ico('i-admin')}Admin</button>`:''}</p>`)}
 function settings(){vibState=null;const so=S.setOpen||'sound',g=(k,ic,t,body)=>`<details class="sgrp" data-k="${k}" ${so===k?'open':''}><summary>${ico(ic)}${t}</summary><div class="sbody">${body}</div></details>`;
   modal(`<h2>Settings</h2>
   ${g('sound','i-sound','Sound &amp; display',audioHTML('settings')+`<button class="set" data-act="tog" data-k="haptic" style="width:100%">Vibration<span class="sw ${S.haptic?'on':''}"></span></button>${vibOK()?'':`<p class="small vibnote">Your phone isn't letting this window vibrate. This happens inside the Claude app and on iPhones. Open the game file in Chrome on Android to feel vibrations.</p>`}<button class="set" data-act="tog" data-k="tips" style="width:100%">Tips<span class="sw ${S.tips?'on':''}"></span></button><button class="set" data-act="nudgetog" style="width:100%">Gentle reminders<span class="sw ${S.nudge!==false?'on':''}"></span></button><button class="btn ghost" data-mp="settings" style="width:100%;margin-top:6px">💞 Together mode settings</button>`)}
@@ -6560,6 +6602,17 @@ async function act(a,ds,el){
     case 'feedback':feedbackModal();break;
     case 'fbcat':ui.fbDraft=($('fbText')||{}).value||'';fbCat=ds.k;feedbackModal();break;
     case 'fbsend':fbSend();break;
+    case 'report':ui.fb=null;reportModal();break;
+    case 'fbk':fbGrab();ui.fb.k=ds.k;reportModal();break;
+    case 'fbsev':fbGrab();ui.fb.sev=ds.k;reportModal();break;
+    case 'fbsubmit':fbSubmit();break;
+    case 'fbclose':fbGrab();ui.fbOpen=0;closeModal();break;
+    case 'fbmine':fbMine();break;
+    case 'fbinbox':fbInbox();break;
+    case 'fbf':fbFilter=ds.k;fbInbox();break;
+    case 'fbset':{const N=SS.NET;N.dupdate('feedback/'+ds.k,{status:ds.s,fixv:ds.s==='fixed'?VERSION:null}).then(()=>{toast('Updated.');fbInbox()}).catch(e=>toast('Couldn\'t update: '+(e.code||e.message)));break}
+    case 'fbreply':{const N=SS.NET,i=$('fbR_'+ds.k);N.dupdate('feedback/'+ds.k,{reply:(i&&i.value||'').trim().slice(0,300),status:(((ui.fbAll||{})[ds.k]||{}).status||'new')==='new'?'seen':((ui.fbAll||{})[ds.k]||{}).status}).then(()=>{toast('Reply sent.');fbInbox()}).catch(e=>toast('Couldn\'t send: '+(e.code||e.message)));break}
+    case 'fbcopyall':{const t=fbForClaude();try{navigator.clipboard.writeText(t);toast('Copied! Paste it to Claude.')}catch(e){modal(`<h2>Copy this</h2><textarea class="bk" readonly>${esc(t)}</textarea><div class="acts"><button class="btn" data-act="fbinbox">Back</button></div>`)}break}
     case 'fbcopy':{const f=fbCollect();if(!f)break;const txt=`${f.subj}\n\n${f.body}${f.data?'\n\nFull data code:\n'+f.data.save:''}`;try{navigator.clipboard.writeText(txt);toast('Feedback copied. Paste it into an email to '+FEEDBACK_TO)}catch(e){prompt('Copy this:',txt)}break}
     case 'fbfile':{const blob=new Blob([JSON.stringify(fbData(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sweet-swap-data.json';document.body.appendChild(a);a.click();a.remove();toast('Data file saved. Attach it to your email.');break}
     case 'wtab':if(ds.k==='loot'){if(!featOn('gear')){gateMsg('gear');break}locker('all');break}wardrobe(ds.k);break;
@@ -6972,6 +7025,60 @@ function profileModal(msg,req){const P=S.prof||{};modal(`${req?'<h3>Quick check<
   ${req?'<div class="acts"><button class="btn green" data-act="profsave" data-k="req">Save</button></div><span data-nox="1"></span>':'<div class="acts two"><button class="btn ghost" data-act="settings">Back</button><button class="btn green" data-act="profsave">Save</button></div>\n  <p class="small"><button class="tiny" data-act="onbreplay">Replay the introduction and tour</button></p>'}`)}
 /* feedback */
 let fbCat='Idea';
+
+/* ===================== v1.43 bug reports and feedback ===================== */
+window.__errs=window.__errs||[];window.addEventListener('error',e=>{try{window.__errs.push({m:String(e.message||e).slice(0,200),at:(e.filename||'').split('/').pop()+':'+(e.lineno||''),t:Date.now()});if(window.__errs.length>5)window.__errs.shift()}catch(_){}});
+const FBK={bug:['🐞','Bug','Something broke or acted wrong'],idea:['💡','Idea','Something you wish the game had'],confused:['😕','Confusing','Something hard to understand'],love:['❤️','Love it','Something you really like']};
+const FBSEV=[['minor','Small thing'],['annoying','Annoying'],['broken','Can\'t keep playing']];
+function whereNow(){const sc=(document.querySelector('.screen.on')||{}).id||'?',G=E.state(),inLv=G&&!G.over&&$('game').classList.contains('on');const m=document.querySelector('#modal.on h2');
+  return inLv?`In a level: ${lvlName(G.def)} (moves left ${G.moves})`:({home:'Home screen',map:'Map',shop:'Shop',kitchen:'Kitchen',wardrobe:'Wardrobe',together:'Together',bake:'Café',game:'Level screen'}[sc]||sc)+(m&&!ui.fbOpen?` · "${m.innerText.slice(0,40)}" open`:'')}
+function reportModal(msg){const f=ui.fb||(ui.fb={k:'bug',sev:'annoying',text:'',expect:'',data:true,where:whereNow()});ui.fbOpen=1;
+  modal(`<h2>Report a problem or share an idea</h2><p class="small">It goes straight to Nateriffik, who makes the game. You can see what happens to it under <b>My reports</b>.</p>
+   <div class="fbkinds">${Object.entries(FBK).map(([k,[e,n,d]])=>`<button class="fbk ${f.k===k?'on':''}" data-act="fbk" data-k="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+   <p class="small fbwhere">📍 ${esc(f.where)}</p>
+   <label class="fbl" for="fbT">${f.k==='bug'?'What happened?':f.k==='idea'?'What\'s your idea?':f.k==='confused'?'What was confusing?':'What do you love?'}</label>
+   <textarea id="fbT" class="fbt" maxlength="1500" placeholder="${f.k==='bug'?'Example: I tapped the Sugar meter and the board froze.':'Tell us here…'}">${esc(f.text)}</textarea>
+   ${f.k==='bug'?`<label class="fbl" for="fbE">What did you expect to happen? <small>(optional)</small></label><textarea id="fbE" class="fbt sm" maxlength="600">${esc(f.expect)}</textarea>
+   <p class="fbl">How bad is it?</p><div class="seg fbseg">${FBSEV.map(([k,n])=>`<button class="${f.sev===k?'on':''}" data-act="fbsev" data-k="${k}">${n}</button>`).join('')}</div>`:''}
+   <label class="fbchk"><input type="checkbox" id="fbD" ${f.data?'checked':''}> Include my game info (progress, device and recent levels) to help fix it</label>
+   ${msg||''}<div class="acts two"><button class="btn ghost" data-act="fbclose">Cancel</button><button class="btn green" data-act="fbsubmit">Send</button></div>
+   <p class="small" style="margin-top:8px"><button class="tiny" data-act="fbmine">📬 My reports</button> <button class="tiny" data-act="feedback">✉️ Send by email instead</button></p>`)}
+function fbGrab(){const f=ui.fb;if(!f)return;const t=$('fbT'),e=$('fbE'),d=$('fbD');if(t)f.text=t.value;if(e)f.expect=e.value;if(d)f.data=d.checked}
+function fbItem(){const f=ui.fb,P=S.prof||{},G=E.state();const it={k:f.k,sev:f.k==='bug'?f.sev:'',text:f.text.trim().slice(0,1500),expect:(f.expect||'').trim().slice(0,600),where:f.where,ver:VERSION,n:P.name||S.name||'Player',t:Date.now(),status:'new'};
+  if(f.data){it.info={lvl:S.unlocked+1,stars:totalStars(),spr:S.spr,dev:`${innerWidth}x${innerHeight} @${devicePixelRatio}x`,ua:navigator.userAgent.slice(0,160),recent:(S.log||[]).slice(-6).map(l=>`L${l.lv} ${l.res}${l.st?' '+l.st+'★':''}`).join(', '),errs:(window.__errs||[]).slice(-3),inLevel:G&&!G.over?{id:G.def.id,moves:G.moves,score:G.score}:null}}
+  return it}
+function fbSubmit(){fbGrab();const f=ui.fb;if(!f||!f.text.trim())return reportModal('<p class="pferr">Please write a few words first.</p>');const it=fbItem(),N=SS.NET;
+  const done=(where)=>{ui.fb=null;ui.fbOpen=0;S.fbMine=S.fbMine||[];save();reveal({kicker:'Thanks!',ic:'heart',title:FBK[it.k][0]+' Report sent',items:[],note:where,two:1,btns:'<button class="btn ghost" data-act="fbmine">My reports</button><button class="btn green" data-act="close">Back to the game</button>'})};
+  if(N&&N.user&&N.user()&&N.uid&&N.uid()){it.by=N.uid();N.dpush('feedback',it).then(k=>{S.fbMine=S.fbMine||[];if(k)S.fbMine.push(k);save();done('Nateriffik will see it in the game. You\'ll get a message here when it\'s looked at or fixed.')}).catch(()=>{fbQueue(it);done('You seem to be offline, so it\'s saved and will send by itself next time you\'re connected.')})}
+  else{fbQueue(it);done('It\'s saved on this phone and will send by itself once you sign in to Together. Or use ✉️ Send by email instead.')}}
+function fbQueue(it){S.fbQ=S.fbQ||[];S.fbQ.push(it);if(S.fbQ.length>20)S.fbQ.shift();save()}
+function fbFlush(){const N=SS.NET;if(!(S.fbQ||[]).length||!(N&&N.user&&N.user()&&N.uid&&N.uid()))return;const q=S.fbQ.splice(0);save();q.forEach(it=>{it.by=N.uid();N.dpush('feedback',it).then(k=>{S.fbMine=S.fbMine||[];if(k)S.fbMine.push(k);save()}).catch(()=>fbQueue(it))})}
+const FBST={new:['🆕','Sent'],seen:['👀','Seen'],working:['🛠️','Being worked on'],fixed:['✅','Fixed'],wont:['💭','Not planned']};
+async function fbMine(){ui.fbOpen=0;const N=SS.NET;let all={};try{if(N&&N.user&&N.user())all=(await N.dget('feedback'))||{}}catch(e){}const uid=N&&N.uid&&N.uid();
+  const mine=Object.entries(all).filter(([k,v])=>v&&(v.by===uid||(S.fbMine||[]).includes(k))).sort((a,b)=>b[1].t-a[1].t);const q=(S.fbQ||[]).length;
+  modal(`<h2>📬 My reports</h2>${q?`<p class="small">${q} waiting to send. They go out once you're signed in to Together.</p>`:''}${mine.map(([k,v])=>{const st=FBST[v.status]||FBST.new;return `<div class="fbrow"><div><b>${FBK[v.k]?FBK[v.k][0]:''} ${esc(v.text.slice(0,90))}${v.text.length>90?'…':''}</b><small>${new Date(v.t).toLocaleDateString()} · v${esc(v.ver||'')}</small>${v.reply?`<p class="fbreply">💬 <b>Nateriffik:</b> ${esc(v.reply)}</p>`:''}</div><span class="fbst s-${esc(v.status||'new')}">${st[0]} ${st[1]}${v.status==='fixed'&&v.fixv?' in v'+esc(v.fixv):''}</span></div>`}).join('')||'<p class="small">No reports yet.</p>'}
+   <div class="acts two"><button class="btn ghost" data-act="close">Close</button><button class="btn green" data-act="report">New report</button></div>`);
+  const seen=S.fbSeen=S.fbSeen||{};for(const [k,v] of mine)seen[k]=(v.status||'')+'|'+(v.reply||'');save()}
+/* tell the reporter when something changed on their report */
+async function fbCheck(){const N=SS.NET;if(!(N&&N.user&&N.user()))return;fbFlush();let all={};try{all=(await N.dget('feedback'))||{}}catch(e){return}const uid=N.uid(),seen=S.fbSeen=S.fbSeen||{};let n=0,last=null;
+  for(const [k,v] of Object.entries(all)){if(!v||v.by!==uid)continue;const sig=(v.status||'')+'|'+(v.reply||'');if(v.status&&v.status!=='new'&&seen[k]!==sig){n++;last=v}}
+  if(n)setTimeout(()=>toast(n===1?`${(FBST[last.status]||FBST.seen)[0]} Your report "${last.text.slice(0,30)}${last.text.length>30?'…':''}" is now: ${(FBST[last.status]||FBST.seen)[1]}${last.reply?'. Nateriffik replied!':''} Tap 🐞 › My reports.`:`📬 ${n} of your reports have updates. Tap 🐞 › My reports.`),2500)}
+/* the creator's inbox (admin) */
+let fbFilter='open';
+async function fbInbox(){const N=SS.NET;if(!(N&&N.user&&N.user())){admin('Sign in to Together first to see reports.');return}let all={};try{all=(await N.dget('feedback'))||{}}catch(e){}ui.fbAll=all;
+  const L=Object.entries(all).filter(([,v])=>v&&(fbFilter==='all'||(fbFilter==='open'?!['fixed','wont'].includes(v.status):v.k===fbFilter))).sort((a,b)=>b[1].t-a[1].t);
+  modal(`<h2>📥 Feedback inbox</h2><div class="seg fbseg">${[['open','Open'],['bug','Bugs'],['idea','Ideas'],['all','All']].map(([k,n])=>`<button class="${fbFilter===k?'on':''}" data-act="fbf" data-k="${k}">${n}</button>`).join('')}</div>
+   ${L.map(([k,v])=>`<details class="fbin"><summary><span>${FBK[v.k]?FBK[v.k][0]:''} <b>${esc(v.n||'?')}</b>: ${esc(v.text.slice(0,60))}</span><span class="fbst s-${esc(v.status||'new')}">${(FBST[v.status]||FBST.new)[0]}</span></summary>
+     <p>${esc(v.text)}</p>${v.expect?`<p class="small"><b>Expected:</b> ${esc(v.expect)}</p>`:''}<p class="small">${v.sev?'<b>'+esc(v.sev)+'</b> · ':''}📍 ${esc(v.where||'')} · v${esc(v.ver||'')} · ${new Date(v.t).toLocaleString()}</p>
+     ${v.info?`<p class="small">Level ${v.info.lvl} · ${v.info.stars}★ · ${esc(v.info.dev||'')}${v.info.recent?' · '+esc(v.info.recent):''}${(v.info.errs||[]).length?'<br>Errors: '+v.info.errs.map(e=>esc(e.m+' @'+e.at)).join(' | '):''}</p>`:''}
+     <div class="fbbtns">${Object.entries(FBST).filter(([s2])=>s2!=='new').map(([s2,[e,n]])=>`<button class="tiny ${v.status===s2?'on':''}" data-act="fbset" data-k="${esc(k)}" data-s="${s2}">${e} ${n}</button>`).join('')}</div>
+     <div class="fmsend"><input id="fbR_${esc(k)}" class="mpin" maxlength="300" placeholder="Reply to ${esc(v.n||'them')}…" value="${esc(v.reply||'')}"><button class="btn" data-act="fbreply" data-k="${esc(k)}">Reply</button></div></details>`).join('')||'<p class="small">Nothing here. 🎉</p>'}
+   <div class="acts two"><button class="btn ghost" data-act="admin">Back</button><button class="btn blue" data-act="fbcopyall">📋 Copy open reports for Claude</button></div>`)}
+function fbForClaude(){const all=ui.fbAll||{};const L=Object.entries(all).filter(([,v])=>v&&!['fixed','wont'].includes(v.status)).sort((a,b)=>a[1].t-b[1].t);
+  return `Sweet Swap feedback (${L.length} open), from the in-game inbox:\n\n`+L.map(([k,v],i)=>`${i+1}. [${(FBK[v.k]||['',''])[1]}${v.sev?', '+v.sev:''}] ${v.n} · v${v.ver} · ${v.where}\n   ${v.text}${v.expect?'\n   Expected: '+v.expect:''}${v.info?`\n   Info: level ${v.info.lvl}, ${v.info.dev}, recent ${v.info.recent}${(v.info.errs||[]).length?', errors: '+v.info.errs.map(e=>e.m+' @'+e.at).join(' | '):''}`:''}\n   id ${k}`).join('\n\n')}
+function fbTab(){let b=$('fbTab');if(!b){b=document.createElement('button');b.id='fbTab';b.dataset.act='report';b.setAttribute('aria-label','Report a problem or share an idea');b.textContent='🐞';document.body.appendChild(b)}}
+setTimeout(()=>{try{fbTab()}catch(e){}},800);
+try{window.SWB.fbCheck=fbCheck;window.SWB.reportModal=reportModal}catch(e){}
 function fbData(){const G=E.state();return {game:`Sweet Swap (Beta v${VERSION})`,sent:new Date().toISOString(),profile:S.prof,progress:{unlocked:S.unlocked,cleared:S.cleared.length,stars:totalStars(),bosses:Object.keys(S.boss).length,sprinkles:S.spr,hearts:S.hearts,mode:S.mode,speed:S.speed},
   settings:{music:S.music,mvol:S.mvol,sound:S.sound,svol:S.svol,reduce:S.reduce,haptic:S.haptic},stats:S.st,recent:S.log.slice(-40),inLevel:G&&!G.over?{level:G.def.id+1,moves:G.moves,score:G.score}:null,
   device:{ua:navigator.userAgent,screen:`${screen.width}x${screen.height}`,view:`${innerWidth}x${innerHeight}`,dpr:devicePixelRatio},save:btoa(unescape(encodeURIComponent(JSON.stringify(S))))}}
@@ -9060,7 +9167,7 @@ function onPeople(list){const was=role,old=new Map(people.map(p=>[p.id,p]));
 function netStart(){const N=NET();if(!N||netStart.done)return;netStart.done=1;
   N.on('people',onPeople);
   N.on('msg',m=>{if(!m||m.from===myId())return;if(m.to==='all'||m.to===myId()){try{handle(m)}catch(e){console.error('mp',e)}}});
-  N.on('auth',u=>{try{if(u)SS.FAM&&SS.FAM.start();else SS.FAM&&SS.FAM.stop()}catch(e){}if(u&&!me().away)netJoin();if(scr())render()});
+  N.on('auth',u=>{try{if(u)SS.FAM&&SS.FAM.start();else SS.FAM&&SS.FAM.stop()}catch(e){}try{if(u)setTimeout(()=>B().fbCheck&&B().fbCheck(),3000)}catch(e){}if(u&&!me().away)netJoin();if(scr())render()});
   N.on('conn',()=>{bar();if(scr())render()});
   try{N.init()}catch(e){console.error('net init',e)}}
 function signInNow(){const N=NET(),em=($('mpEmail')||{}).value||'',pw=($('mpPw')||{}).value||'',st=$('mpSignMsg');
