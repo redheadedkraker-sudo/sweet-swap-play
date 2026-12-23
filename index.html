@@ -1310,6 +1310,36 @@ body:not(:has(#game.on)) #jobchip,body:has(#modal.on) #jobchip{display:none}
 .fmjobs{display:flex;flex-direction:column;gap:4px;margin:6px 0}.fmjobs span{background:#faf3f7;border-radius:10px;padding:5px 9px;font-size:13px}.fmjobs span.ok{background:#e8ffe9}.fmjobs span.no{background:#fff0e6}
 .fmrole>span{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.fmrole>span small{display:block}.fmrole .fmjob{display:block;font-weight:800;color:#c2187f;margin-top:2px}.fmrole[disabled]{opacity:.45}
 .fmrow.ok{background:#f0fff1;border-radius:10px}
+/* v1.42 Together overhaul (Claude) */
+.dock .hbtn .dot.num{width:auto;min-width:18px;height:18px;border-radius:9px;padding:0 4px;box-sizing:border-box;background:#e5263f;color:#fff;font-size:11px;font-weight:800;font-style:normal;line-height:18px;text-align:center;top:2px;right:4px}
+.fmhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.fmhd h3{margin:0}.fmhd small{color:#7a5a6c;font-size:12px}
+.fmfaces{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.fmface{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;min-width:56px;color:#4a1236;font-weight:800;font-size:12px}
+.fmav{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#4a1236;position:relative}
+.fmav.big{width:46px;height:46px;font-size:19px}.fmav.on::after{content:'';position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2bb24c;border:2px solid #fff}.fmav.off{opacity:.55}
+.fmtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.fmtile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;border:0;border-radius:18px;padding:12px;min-height:138px;color:#4a1236;box-shadow:0 3px 10px rgba(120,20,70,.08)}
+.fmtile .fte{font-size:28px;line-height:1}.fmtile b{font-size:17px}.fmtile small{font-size:12px;line-height:1.3;color:#6b4a5c}.fmtile em{margin-top:auto;font-style:normal;font-size:12px;font-weight:800;color:#4a1236;width:100%}
+.fmtile .ok{color:#2b8a3e}.fmtile .hot{color:#c2187f}.fmbadge{position:absolute;top:8px;right:8px;min-width:22px;height:22px;border-radius:11px;background:#e5263f;color:#fff;font-size:12px;font-weight:800;font-style:normal;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.fmbadge.in{position:static;vertical-align:middle;margin-left:4px}
+.fthp{display:block;height:8px;border-radius:5px;background:#f2e3ec;overflow:hidden;margin-bottom:3px}.fthp i{display:block;height:100%;background:linear-gradient(90deg,#ff3d5e,#ff8a1f)}
+.fmtabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.fmtabs button{height:36px;padding:0 12px;border:0;border-radius:18px;background:#f7eef4;color:#4a1236;font-weight:800;font-size:12px}.fmtabs button.on{background:#ff4f9a;color:#fff}
+.fmlb{display:flex;align-items:center;gap:10px;background:#faf3f7;border-radius:12px;padding:7px 10px;margin-top:6px}.fmlb.top{background:#fff7d6}.fmlb.me b{color:#c2187f}.fmlb .md{width:24px;font-size:18px;text-align:center}.fmlb b{flex:1}.fmlb em{font-style:normal;font-weight:800}
+.fmfeed{border-top:1px solid #f6dbe8;padding:8px 0}.fmfeed:first-of-type{border-top:0}
+.fmfi{display:flex;gap:8px;align-items:flex-start;background:none;border:0;padding:0;text-align:left;color:#4a1236;font-size:13px;line-height:1.35;width:100%}.fmfi small,.fmpost small,.fmc small{display:block;color:#7a5a6c;font-size:11px;margin-top:2px}
+.fmres{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0 38px}.fmres.big{margin:10px 0}.fmre{height:32px;min-width:40px;padding:0 9px;border:0;border-radius:16px;background:#f7eef4;color:#4a1236;font-size:14px;display:inline-flex;align-items:center;gap:3px}.fmre b{font-size:12px}.fmre.on{background:#ffe3f0;box-shadow:inset 0 0 0 2px #ff4f9a}.fmre.add{font-size:12px;font-weight:800}
+.fmres.big .fmre{height:40px;min-width:48px;font-size:18px}
+.fmpost{padding-right:40px;display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:15px;line-height:1.35}
+.fmh{margin:12px 0 6px;font-size:15px;text-align:left}
+#fmCmts{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow-y:auto;text-align:left}.fmc{display:flex;gap:8px;align-items:flex-start}.fmc p{margin:0;background:#faf3f7;border-radius:14px;padding:7px 10px;font-size:13px;line-height:1.35}.fmc.me{flex-direction:row-reverse}.fmc.me p{background:#ffeef6}
+.fmquick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}.fmquick button{height:34px;padding:0 11px;border:0;border-radius:17px;background:#f7eef4;color:#4a1236;font-weight:800;font-size:12px}
+.fmsend{display:flex;gap:8px;align-items:center}.fmsend .mpin{flex:1;margin:0}.fmsend .btn{width:auto;margin:0;padding:0 16px}
+.sr{position:absolute;left:-9999px}
+.fmhow{text-align:left;font-size:13px;line-height:1.4;background:#fff7fb;border-radius:12px;padding:8px 10px;margin:0 0 10px}
+.fmboss{display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:8px}.fmboss .fbe{font-size:44px}.fmboss>div{flex:1}.fmboss .fmbar{position:relative}.fmboss .fmbar em{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.fmphases{display:flex;flex-direction:column;gap:4px;margin:6px 0;text-align:left}.fmphases div{background:#faf3f7;border-radius:10px;padding:6px 10px;font-size:12px}.fmphases div small{display:block;color:#6b4a5c}.fmphases .on{background:#fff0e6;box-shadow:inset 0 0 0 2px #ff8a1f}.fmphases .past{opacity:.5}
+.fmlink{background:none;border:0;color:#c2187f;font-weight:800;font-size:13px;padding:6px}
+.fmfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px}.fmfoot .tiny{min-height:40px}
+.small.ok{color:#2b8a3e;font-weight:800}
 /* Together sign-in (Claude) */
 #mpcount .mpgoal{display:block;max-width:300px;margin:10px auto 0;font-style:normal;font-size:15px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 body:has(#game.on) #mprace:not(.done) .rt{color:#c2187f}
@@ -3159,7 +3189,7 @@ async function clearCells(list,o={}){
     if(x.lock){unl.add(k);continue}
     if(x.s&&!x.absorb){fire(x,r,c,q);fired++}}
   if(fired){G.meter=Math.min(100,G.meter+G.mm*5*fired);await V().wait(140)}
-  for(const k of G.adjK){if(!done.has(k)&&!unl.has(k))continue;const r=k/N|0,c=k%N;for(const [dr,dc] of D4){const y=r+dr,x=c+dc;if(inb(y,x)&&G.ob[y][x])hits.add(y*N+x)}}G.adjK=null;
+  for(const k of (G.adjK||[])){if(!done.has(k)&&!unl.has(k))continue;const r=k/N|0,c=k%N;for(const [dr,dc] of D4){const y=r+dr,x=c+dc;if(inb(y,x)&&G.ob[y][x])hits.add(y*N+x)}}G.adjK=null;
   let pts=0,n=0,sr=0,sc=0;
   for(const k of unl){const r=k/N|0,c=k%N,x=G.grid[r][c];if(!x)continue;x.lock=0;V().deco(x);V().fx('ice',r,c);pts+=80;n++;sr+=r;sc+=c;if(G.boss)G.boss.hp-=2*G.bmul}
   for(const k of done){if(unl.has(k))continue;const r=k/N|0,c=k%N,x=G.grid[r][c];if(!x||x.gold||x.ing)continue;if(x.shiny){G.shinyGot++;V().event('shiny',[r,c])}
@@ -4844,8 +4874,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.41';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.42';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.42','Together update',['<b>A brand-new Together screen.</b> Your family\'s faces with online dots across the top, then four big tiles (Versus, Team level, Weekly boss, Challenges). Each tile shows what\'s happening, has a red badge when something needs you, and opens its own page with a short "how it works" and "what you get".','<b>This week\'s leaderboard:</b> see who has the most stars, boss hits and wins this week. It resets every Monday.','<b>Lately:</b> a family feed with posts like "Mom beat your challenge" and "Ava finished her Baker job". React with 😂 🔥 😮 💗 👏 or 👁️❤️U, and leave comments or quick replies like "Rematch?".','<b>The weekly boss fights back.</b> Only boss battle levels hurt him now, with his health bar right on the board (normal levels no longer chip at him, so he can\'t be steamrolled). He gets angry below 50% (sour caramel) and furious below 25% (fuse bombs and 3 fewer moves). Once he\'s beaten, nobody can keep hitting him. Open the boss chest and a new boss arrives Monday.','<b>One family bar:</b> the Family star chest is folded into Grandma\'s bakery, the family goal that every 10 stars, team level, challenge and boss win adds to.','<b>Badges:</b> the Together button on the home screen shows a number when something is waiting for you, like your turn in the team level, a new challenge, a reward to collect or new comments.','Fixed a rare game error when two candy clears happened at the same moment.']],
  ['1.41','Update',['<b>🔗 A link that updates itself:</b> Sweet Swap now lives at a web link that always has the newest version, so nobody needs a new file again. Open the link in Chrome, tap ⋮ then Add to Home screen, and it opens like an app.','<b>Moving is one tap:</b> in your old file, tap "Get the link that updates itself" on the home screen, then "Move my progress to the link". All your levels, Sprinkles, gear and everything else come with you, and the file keeps a copy as a backup.']],
  ['1.40.5','Patch',['All game text now uses American spelling (color, flavor, favorite, gray, center and so on).']],
  ['1.40.4','Patch',['<b>Chests only light up in a rarity color when there\'s gear inside.</b> Chests with Sprinkles, boosters or crystals open in their normal colors, so a glowing chest always means loot.']],
@@ -5025,7 +5056,7 @@ function renderHome(){setTimeout(kMigNote,900);if(!ui.moveChecked){ui.moveChecke
   const tdHTML=(W_.length||ON.length)?`<div class="today ${S.todayOpen?'open':''}"><button class="tdhead" data-act="todaytog">${W_.length?`<span class="tw1">${hot?'<i class="hotdot"></i>':''}${ico('i-bounty')}${W_.length} waiting</span>`:''}${ON.length?`<span class="tw1">${ico('i-sparkle')}${ON.length} bonus${ON.length>1?'es':''}</span>`:''}<span class="chev">▾</span></button><div class="tdbody">${bonusBar()}</div></div>`:'';
   document.querySelectorAll('.mbtn[data-act="kitchen"],.mbtn[data-act="wardrobe"]').forEach(b=>{const k=b.dataset.act;b.classList.toggle('lockd',!featOn(k));b.dataset.lk=featOn(k)?'':'Lv '+featAt(k)});
   $('homeRow').innerHTML=tdHTML+'<div class="dock">'+[['daily','i-cal','Daily',dailyReady],['spin','i-wheel','Spin',spinReady],['pass','i-ribbon','Pass',(()=>{const P=passSync();return Math.min(PASS_TIERS,Math.floor(P.st/PASS_EACH))>P.got})()],...(featOn('collect')?[['collect','i-trophy','Collection',achReady||colClaimable()>0]]:[['trophies','i-trophy','Trophies',achReady]]),...(featOn('weekly')?[['weekly','i-bounty','Weekly',S.wk.id!==SS.weekNo()]]:[]),['together','heart','Together',!!(SS.MP&&SS.MP.dot())]]
-    .map(([a,i,t,dot])=>`<button class="hbtn" data-act="${a}">${ico(i)}${a==='daily'&&!dailyReady&&S.daily.n<30?`<small class="hcd" data-cd data-cdt="${dailyNextT()}">${fmtCd(dailyNextT()-Date.now())}</small>`:a==='spin'&&!spinReady?`<small class="hcd" data-cd>${fmtCd(untilMidnight())}</small>`:''}<span>${t}</span>${dot?'<i class="dot"></i>':''}</button>`).join('')+'</div>';
+    .map(([a,i,t,dot])=>`<button class="hbtn" data-act="${a}">${ico(i)}${a==='daily'&&!dailyReady&&S.daily.n<30?`<small class="hcd" data-cd data-cdt="${dailyNextT()}">${fmtCd(dailyNextT()-Date.now())}</small>`:a==='spin'&&!spinReady?`<small class="hcd" data-cd>${fmtCd(untilMidnight())}</small>`:''}<span>${t}</span>${dot?(a==='together'&&SS.MP&&SS.MP.badgeN&&SS.MP.badgeN()>0?`<i class="dot num">${Math.min(9,SS.MP.badgeN())}</i>`:'<i class="dot"></i>'):''}</button>`).join('')+'</div>';
   modeBadges();
 }
 function modeBadges(){const a=Object.values(ACTIVE);document.querySelectorAll('.modes').forEach(e=>e.innerHTML=(e.closest('#home')&&S.wear?`<span class="mode wear" style="--g:${BADGES[S.wear].c}">${badgeArt(S.wear,26)}${BADGES[S.wear].n}</span>`:'')+a.map(c=>`<span class="mode" style="--g:${c.glow}">${ico(c.ic)}${c.name}</span>`).join(''))}
@@ -8183,16 +8214,19 @@ const nameOf=id=>id===me?'You':((st.users[id]&&st.users[id].name)||(typeof st.me
 const realName=id=>(st.users[id]&&st.users[id].name)||(typeof st.members[id]==='string'?st.members[id]:'')||'Someone';
 const online=id=>{try{return SS.MP._dbg.people.some(p=>p.id===id)}catch(e){return false}};
 function toast(t){try{B().toast(t)}catch(e){}}
-function rerender(){try{if(SS.MP&&SS.MP._rerender)SS.MP._rerender()}catch(e){}}
+function rerender(){try{if(SS.MP&&SS.MP._rerender)SS.MP._rerender()}catch(e){}try{feedRefresh()}catch(e){}try{homeBadge()}catch(e){}}
+function homeBadge(){const t=document.querySelector('.hbtn[data-act=together]');if(!t)return;let d=t.querySelector('.dot');const n=(SS.MP&&SS.MP.badgeN)?SS.MP.badgeN():badgeN();if(!n){if(d)d.remove();return}if(!d){d=document.createElement('i');t.appendChild(d)}d.className='dot num';d.textContent=Math.min(9,n)}
 
 /* ---------- start / stop ---------- */
 function start(){if(!ready())return;const id=N().uid();if(started&&me===id)return;if(started)stop();started=true;me=id;
-  N().members().then(m=>{st.members=m||{};rerender()}).catch(()=>{});
+  N().members().then(m=>{st.members=m||{};ensureBoss();rerender()}).catch(()=>{});
   N().watch('users',v=>{st.users=v||{};teamLower();rerender()});
   N().watch(`boss/${WEEK()}`,v=>{st.boss=v;rerender()});
   N().watch(`goal/${WEEK()}`,v=>{st.goal=v;rerender()});
   N().watch('chal',v=>{st.chals=v||{};rerender();tidyChals()});
   N().watch(`team/${DAY()}`,v=>{st.team=v;teamLower();rerender()});
+  N().watch(`lb/${WEEK()}`,v=>{st.lb=v||{};rerender()});
+  N().watch('feed',v=>{st.feed=v||{};rerender();feedRefresh();tidyFeed()});
   N().childAdded(`mail/${me}`,(k,v)=>gotMail(k,v));
   publishMe();ensureBoss();setTimeout(ensureTeam,1500)}
 function stop(){if(!started)return;const n=N();['users',`boss/${WEEK()}`,`goal/${WEEK()}`,'chal',`team/${DAY()}`,'+mail/'+me].forEach(p=>{try{n.unwatch(p)}catch(e){}});started=false;me=null}
@@ -8208,15 +8242,28 @@ function gotMail(key,v){let m=null;try{m=JSON.parse(v&&v.d||'null')}catch(e){}N(
 
 /* ---------- weekly family boss ---------- */
 function bossPick(){const k=WEEK();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return BOSSES[h%BOSSES.length]}
-function ensureBoss(){if(!ready())return;const n=Math.max(2,famIds().length),b=bossPick();N().txn(`boss/${WEEK()}`,cur=>cur||{n:b.n,e:b.e,hp:2500*n,max:2500*n,dmg:{}}).catch(()=>{})}
-function bossHit(n){if(!ready()||n<=0)return;let killed=false;
-  N().txn(`boss/${WEEK()}`,c=>{if(!c){const b=bossPick(),m=2500*Math.max(2,famIds().length);c={n:b.n,e:b.e,hp:m,max:m,dmg:{}}}if(c.hp<=0)return c;c.dmg=c.dmg||{};c.hp=Math.max(0,c.hp-n);c.dmg[me]=(c.dmg[me]||0)+n;if(c.hp===0&&!c.done){c.done=Date.now();c.by=me;killed=true}return c})
-   .then(c=>{if(!c)return;toast(`${c.e||'👿'} You hit ${c.n} for ${fmt(n)}!${c.hp>0?` ${fmt(c.hp)} HP left.`:''}`);if(killed&&c.by===me){addBricks(5);toast(`🎉 The family beat ${c.n}! Open the boss chest in Together.`)}}).catch(()=>{})}
+/* v1.42 weekly boss: only boss battle levels hurt him, he fights back in phases, and he can't be hit once he's beaten */
+const BOSS_UNIT=60;const bossMax=()=>BOSS_UNIT*Math.max(2,famIds().length);
+const PHASES=[{n:'Calm',e:'🙂',d:'He drops frost on your board.',act:'frost',every:4,hp:110,mv:0},{n:'Angry',e:'😠',d:'He floods the board with sour caramel.',act:'caramel',every:3,hp:140,mv:0},{n:'Furious',e:'🤬',d:'He lights fuse bombs, and you get 3 fewer moves.',act:'bomb',every:3,hp:170,mv:-3}];
+const phaseOf=c=>{if(!c)return 0;const f=c.hp/Math.max(1,c.max);return f<=.25?2:f<=.5?1:0};
+function ensureBoss(){if(!ready())return;const M=bossMax(),b=bossPick();N().txn(`boss/${WEEK()}`,cur=>{if(!cur)return {n:b.n,e:b.e,hp:M,max:M,dmg:{},v:2};if(!cur.v){const f=cur.hp>0?cur.hp/Math.max(1,cur.max):0;return Object.assign({},cur,{v:2,max:M,hp:Math.round(M*f)})}if(cur.max<M&&cur.hp>0){cur.hp+=M-cur.max;cur.max=M}return cur}).catch(()=>{})}
+function bossHit(n){if(!ready()||n<=0)return;let applied=false,killed=false,ph0=0,ph1=0;
+  N().txn(`boss/${WEEK()}`,c=>{applied=false;killed=false;if(!c){const b=bossPick(),m=bossMax();c={n:b.n,e:b.e,hp:m,max:m,dmg:{},v:2}}if(c.hp<=0)return c;ph0=phaseOf(c);c.dmg=c.dmg||{};c.hp=Math.max(0,c.hp-n);c.dmg[me]=(c.dmg[me]||0)+n;applied=true;ph1=phaseOf(c);if(c.hp===0&&!c.done){c.done=Date.now();c.by=me;killed=true}return c})
+   .then(c=>{if(!c)return;if(!applied){toast(`${c.e||'👿'} ${c.n} is already beaten this week. A new boss arrives Monday.`);return}
+     lbAdd({boss:n});toast(`${c.e||'👿'} You hit ${c.n} for ${n}!${c.hp>0?` ${c.hp} of ${c.max} HP left.`:''}`);
+     if(killed){addBricks(5);post('boss',`beat ${c.n}! Everyone can open the boss chest. 🎉`);setTimeout(()=>toast(`🎉 The family beat ${c.n}! Open the boss chest in Together.`),1600)}
+     else if(ph1>ph0)post('boss',`made ${c.n} ${PHASES[ph1].n.toLowerCase()}! ${PHASES[ph1].e} ${PHASES[ph1].d}`)}).catch(()=>{})}
+function bossLevel(){const s=S(),top=Math.max(0,Math.min(74,(s.unlocked||1)-1)),b=B();for(let k=0;k<40;k++){const i=Math.max(0,top-Math.floor(Math.random()*10));try{const d=b.levelDef(i);if(d&&!d.special&&d.tier!=='boss'&&d.tier!=='weekly'&&!d.boss)return i}catch(e){}}return Math.max(0,Math.min(5,top))}
+function bossFight(){const c=st.boss;if(!c){ensureBoss();toast('Getting the boss ready… try again in a moment.');return}if(c.hp<=0){toast(`${c.n} is already beaten. A new boss arrives Monday.`);return}
+  const ph=PHASES[phaseOf(c)],lvl=bossLevel(),b=B();cur={kind:'boss',lvl,ph:phaseOf(c),hp:ph.hp};
+  try{SS.MP.setDef(lvl,d=>Object.assign(JSON.parse(JSON.stringify(d)),{goals:[{type:'boss'}],boss:{hp:ph.hp,every:ph.every,act:ph.act},moves:Math.max(12,(d.moves||20)+ph.mv)}))}catch(e){}
+  b.closeModal();b.ui.mastery=false;b.startGame(lvl);setTimeout(()=>toast(`${c.e||'👿'} ${c.n} battle! ${ph.e} ${ph.n}: ${ph.d}`),1800)}
+function bossScore(G,res,st_){const c=cur;cur=null;const won=res==='win',left=G&&G.boss?Math.max(0,G.boss.hp):c.hp,dmg=won?10+5*(st_||1):Math.round(10*(1-left/Math.max(1,c.hp)));if(dmg>0)bossHit(dmg);else toast('No damage this time. Try again!')}
 function bossClaim(){const c=st.boss;if(!c||c.hp>0||!(c.dmg||{})[me]||(c.claimed||{})[me])return;const s=S(),b=B();
   N().dset(`boss/${WEEK()}/claimed/${me}`,1).then(()=>{s.spr+=150;s.crys=(s.crys||0)+3;b.save();b.chips();try{b.ceremony({kind:'baron',kicker:`${c.n} defeated!`,items:[{html:'<span style="font-size:54px">🍬</span>',t:'150 Sprinkles',rar:'R'},{html:'<span style="font-size:54px">💎</span>',t:'3 Sugar crystals',rar:'E'}]})}catch(e){toast('🎁 +150 Sprinkles and 3 crystals!')}}).catch(()=>{})}
 
 /* ---------- weekly family goal ---------- */
-function addBricks(n){if(!ready()||!n)return;N().txn(`goal/${WEEK()}/b`,v=>(v||0)+n).catch(()=>{})}
+function addBricks(n){if(!ready()||!n)return;let b0=0;N().txn(`goal/${WEEK()}/b`,v=>{b0=v||0;return b0+n}).then(v=>{const s0=Math.floor(b0/BRICKS_PER),s1=Math.min(STAGES,Math.floor((v||0)/BRICKS_PER));if(s1>s0&&s0<STAGES)post('goal',`helped Grandma's bakery reach stage ${s1} of ${STAGES}! 🧱 Everyone can collect a reward.`)}).catch(()=>{})}
 function goalClaim(stage){const g=st.goal||{},b=g.b||0;if(b<stage*BRICKS_PER)return;if(((g.claimed||{})[me]||0)>=stage)return;const s=S(),B_=B();
   N().dset(`goal/${WEEK()}/claimed/${me}`,stage).then(()=>{s.spr+=60;s.crys=(s.crys||0)+1;let extra='';
     if(stage>=STAGES){s.spr+=150;s.crys=(s.crys||0)+3;extra=', plus a finish bonus of 150 Sprinkles and 3 crystals'}
@@ -8226,10 +8273,11 @@ function starBricks(){const s=S(),now=(s.stars||[]).reduce((a,x)=>a+(x||0),0);s.
 
 /* ---------- challenges ---------- */
 function chalNew(lvl){if(!ready())return;const id='C'+Date.now().toString(36),t0=Date.now();
-  N().dset(`chal/${id}`,{by:me,byName:myName(),lvl,seed:(Math.random()*2**31)|0,t0,ends:t0+CHAL_MS,scores:{}}).then(()=>{toast('🏆 Challenge posted! The family has 24 hours to beat you. Play it now to set the score.');rerender()}).catch(e=>toast('Couldn\'t post: '+(e.code||e.message)))}
+  N().dset(`chal/${id}`,{by:me,byName:myName(),lvl,seed:(Math.random()*2**31)|0,t0,ends:t0+CHAL_MS,scores:{}}).then(()=>{toast('🏆 Challenge posted! The family has 24 hours to beat you. Play it now to set the score.');post('chal',`challenged the family on ${B().lvlName(B().levelDef(lvl))}. 24 hours to beat it! 🏆`,{chal:id});rerender()}).catch(e=>toast('Couldn\'t post: '+(e.code||e.message)))}
 function chalPlay(id){const c=st.chals[id];if(!c)return;if(Date.now()>c.ends){toast('That challenge has ended.');return}cur={kind:'chal',id,lvl:c.lvl};playSeeded(c.lvl,c.seed)}
 function chalScore(G,res,st_){const c=cur;cur=null;const sc=Math.round((G.score||0)*(res==='win'?1:.5));
-  N().txn(`chal/${c.id}/scores/${me}`,v=>!v||sc>(v.s||0)?{s:sc,st:st_||0,n:myName(),won:res==='win'}:v).then(v=>{toast(v&&v.s===sc?`🏆 Challenge score: ${fmt(sc)}!`:`🏆 Your best stays ${fmt(v&&v.s)}.`)}).catch(()=>{})}
+  const ch0=st.chals[c.id]||{},lead0=chalWinner(ch0),best0=lead0?((ch0.scores||{})[lead0]||{}).s||0:0;
+  N().txn(`chal/${c.id}/scores/${me}`,v=>!v||sc>(v.s||0)?{s:sc,st:st_||0,n:myName(),won:res==='win'}:v).then(v=>{toast(v&&v.s===sc?`🏆 Challenge score: ${fmt(sc)}!`:`🏆 Your best stays ${fmt(v&&v.s)}.`);if(v&&v.s===sc&&lead0&&lead0!==me&&sc>best0)post('chal',`beat ${realName(lead0)}'s score on ${B().lvlName(B().levelDef(ch0.lvl))} with ${fmt(sc)} 🏆`,{chal:c.id})}).catch(()=>{})}
 function chalPay(id){const c=st.chals[id];if(!c||Date.now()<c.ends||(c.paid||{})[me])return;const win=chalWinner(c);if(win!==me)return;const s=S();
   N().dset(`chal/${id}/paid/${me}`,1).then(()=>{s.spr+=50;B().save();B().chips();toast('👑 You won the challenge! +50 Sprinkles');if(Object.keys(c.scores||{}).length>=2&&!c.bricked){N().dset(`chal/${id}/bricked`,1);addBricks(1)}}).catch(()=>{})}
 const chalWinner=c=>{const e=Object.entries(c.scores||{}).sort((a,b)=>b[1].s-a[1].s);return e.length?e[0][0]:null};
@@ -8269,7 +8317,7 @@ function jobChipOff(){const el=document.getElementById('jobchip');if(el)el.remov
 function teamScore(G,res){const c=cur;cur=null;jobChipOff();const T=st.team||{},won=res==='win',got=jobGot(c.role,G,won),need=c.need||jobNeed(c.role,c.lvl,skill()),done=got>=need;let gifts=0;
   if(c.role==='helper'&&won){const left=famIds().filter(id=>id!==me&&!(T.res||{})[id]);gifts=left.length;for(const id of left)mail(id,{k:'gift',g:'item',it:'plus3',gid:'H'+Date.now()+id,box:0})}
   const r={role:c.role,got,need,done,won,score:G.score||0,n:myName()};
-  N().dset(`team/${c.day}/res/${me}`,r).then(()=>{toast(done?`✅ ${ROLES[c.role].e} Job done: ${jobText(c.role,got,need)}`:`${ROLES[c.role].e} ${jobText(c.role,got,need)}. Your teammates can still carry it!`);if(gifts)setTimeout(()=>toast(`💗 ${gifts} teammate${gifts>1?'s':''} got a free +5 moves booster from you.`),2200)}).catch(()=>{})}
+  N().dset(`team/${c.day}/res/${me}`,r).then(()=>{if(done)post('team',`finished the ${ROLES[c.role].n} job in today's team level ${ROLES[c.role].e}`);{const T2=Object.assign({},st.team||{},{res:Object.assign({},(st.team||{}).res||{},{[me]:r})});if(teamDone(T2))post('team',`was the last to play today's team level: ${jobsDone(T2)} of ${famIds().length} jobs done. See the result! 🤝`)}toast(done?`✅ ${ROLES[c.role].e} Job done: ${jobText(c.role,got,need)}`:`${ROLES[c.role].e} ${jobText(c.role,got,need)}. Your teammates can still carry it!`);if(gifts)setTimeout(()=>toast(`💗 ${gifts} teammate${gifts>1?'s':''} got a free +5 moves booster from you.`),2200)}).catch(()=>{})}
 function teamDone(T){if(!T)return false;const ids=famIds();return ids.length>0&&ids.every(id=>(T.res||{})[id])}
 const jobsDone=T=>Object.values(T.res||{}).filter(r=>r.done).length;
 function teamPay(T){const n=jobsDone(T),all=n>=famIds().length;return {spr:20+25*n,all,n}}
@@ -8286,8 +8334,9 @@ function playSeeded(lvl,seed){const b=B();try{SS.MP.setSeed(seed)}catch(e){}b.cl
 function levelEnd(res,G,st_){if(!ready()||!G||!G.def)return;
   if(cur&&cur.kind==='chal'&&G.def.id===cur.lvl)chalScore(G,res,st_);
   else if(cur&&cur.kind==='team'&&G.def.id===cur.lvl)teamScore(G,res);
+  else if(cur&&cur.kind==='boss'&&G.def.id===cur.lvl)bossScore(G,res,st_);
   else cur=null;
-  if(G.def.id!==120){const n=Math.round((G.score||0)/100*(res==='win'?1:.5));if(n>0)bossHit(n)}
+  if(res==='win'&&G.def.id!==120)lbAdd({st:st_||0,wins:1});
   starBricks();publishMe()}
 
 /* ---------- Together screen cards ---------- */
@@ -8318,6 +8367,93 @@ function cardsHTML(){if(!ready())return '';const b=B();let h='';
    <p class="small">${br} of ${BRICKS_PER*STAGES} bricks this week · stage ${stage} of ${STAGES}. Bricks come from team levels (+3), beating the boss (+5), challenges (+1) and every 10 stars anyone earns (+1). Finish all 5 for a 150 Sprinkle and 3 crystal bonus.</p>
    ${stage>cl?`<button class="btn gold" data-mp="fam" data-a="goalClaim" data-k="${cl+1}">🎁 Collect stage ${cl+1} reward</button>`:''}</div>`;
   return h}
+
+/* ===================== v1.42 Together overhaul: feed, leaderboard, tiles ===================== */
+function lbAdd(o){if(!ready())return;N().txn(`lb/${WEEK()}/${me}`,v=>{v=v||{st:0,wins:0,boss:0};v.n=myName();for(const k in o)v[k]=(v[k]||0)+(o[k]||0);return v}).catch(()=>{})}
+function post(k,text,extra){if(!ready())return;N().dpush('feed',Object.assign({by:me,n:myName(),k,text:String(text).slice(0,160),t:Date.now()},extra||{})).catch(()=>{})}
+let feedTidied=false;function tidyFeed(){if(feedTidied||!ready())return;feedTidied=true;const old=Date.now()-7*864e5;for(const [id,f] of Object.entries(st.feed||{}))if(f&&f.t<old)N().dremove(`feed/${id}`).catch(()=>{})}
+const QUICK=['Nice one!','Rematch?','Not fair 😤','So close!','Go team! 💪','How?!'];const REACTS=['😂','🔥','😮','💗','👏','👁️❤️U'];
+const feedList=()=>Object.entries(st.feed||{}).filter(([,f])=>f&&f.text).sort((a,b)=>b[1].t-a[1].t);
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const ini=id=>esc(((id===me?myName():realName(id))||'?').trim().charAt(0).toUpperCase());
+const AVC=['#ffd6e8','#dbeaff','#efe6ff','#d8f5df','#fff1c9','#ffe0cc'];const avc=id=>AVC[famIds().indexOf(id)%AVC.length]||AVC[0];
+function seenAt(){const m=S().mp||{};return m.feedSeen||0}
+function unread(){const t0=seenAt();let n=0;for(const [,f] of feedList()){if(f.by!==me&&f.t>t0)n++;for(const c of Object.values(f.c||{}))if(c&&c.by!==me&&c.t>t0)n++}return n}
+function markSeen(){const s=S();s.mp=s.mp||{};s.mp.feedSeen=Date.now();B().save()}
+function react(id,e){const f=(st.feed||{})[id];if(!f)return;const mine=(f.r||{})[me];N().dset(`feed/${id}/r/${me}`,mine===e?null:e).catch(()=>{})}
+function comment(id,text){text=String(text||'').trim().slice(0,140);if(!text)return;N().dpush(`feed/${id}/c`,{by:me,n:myName(),text,t:Date.now()}).catch(e=>toast('Couldn\'t send: '+(e.code||e.message)))}
+function reactsHTML(id,f,big){const cnt={};for(const e of Object.values(f.r||{}))cnt[e]=(cnt[e]||0)+1;const mine=(f.r||{})[me];
+  const list=big?REACTS:Object.keys(cnt);return list.map(e=>`<button class="fmre ${mine===e?'on':''}" data-mp="fam" data-a="react" data-k="${esc(id)}" data-e="${esc(e)}" aria-label="React ${esc(e)}">${e==='👁️❤️U'&&B().eyeFace?B().eyeFace(20):esc(e)}${cnt[e]?` <b>${cnt[e]}</b>`:''}</button>`).join('')}
+function feedItemHTML(id,f,full){const nc=Object.keys(f.c||{}).length;
+  return `<div class="fmfeed"><button class="fmfi" data-mp="fam" data-a="feedOpen" data-k="${esc(id)}"><span class="fmav" style="background:${avc(f.by)}">${ini(f.by)}</span><span><b>${esc(f.by===me?'You':f.n||realName(f.by))}</b> ${esc(f.text)}<small>${ago(f.t)}</small></span></button>
+   <div class="fmres">${reactsHTML(id,f,false)}<button class="fmre add" data-mp="fam" data-a="feedOpen" data-k="${esc(id)}">${nc?`💬 ${nc}`:'💬 Comment'}</button></div></div>`}
+function feedSheet(id){const f=(st.feed||{})[id];if(!f){toast('That post is gone.');return}markSeen();const b=B();openSheet='feed:'+id;
+  const go=f.chal&&st.chals[f.chal]&&Date.now()<st.chals[f.chal].ends?`<button class="btn green" data-mp="fam" data-a="chalPlay" data-k="${esc(f.chal)}">🏆 Play this challenge</button>`:f.k==='team'&&st.team&&!(st.team.res||{})[me]?`<button class="btn green" data-mp="fam" data-a="teamPick">🤝 Play my part</button>`:f.k==='boss'&&st.boss&&st.boss.hp>0?`<button class="btn green" data-mp="fam" data-a="bossFight">⚔️ Fight the boss</button>`:'';
+  b.modal(`<div class="fmpost"><span class="fmav big" style="background:${avc(f.by)}">${ini(f.by)}</span><div><b>${esc(f.by===me?'You':f.n||realName(f.by))}</b> ${esc(f.text)}<small>${ago(f.t)}</small></div></div>
+   <div class="fmres big">${reactsHTML(id,f,true)}</div>${go}
+   <h3 class="fmh">Comments</h3><div id="fmCmts">${cmtsHTML(f)}</div>
+   <div class="fmquick">${QUICK.map(q=>`<button data-mp="fam" data-a="quick" data-k="${esc(id)}" data-t="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+   <div class="fmsend"><label for="fmCmt" class="sr">Comment</label><input id="fmCmt" maxlength="140" placeholder="Write a comment…" class="mpin"><button class="btn" data-mp="fam" data-a="send" data-k="${esc(id)}">Send</button></div>
+   <div class="acts"><button class="btn ghost" data-mp="fam" data-a="sheetClose">Close</button></div>`)}
+function cmtsHTML(f){const L=Object.values(f.c||{}).filter(Boolean).sort((a,b)=>a.t-b.t);return L.map(c=>`<div class="fmc ${c.by===me?'me':''}"><span class="fmav" style="background:${avc(c.by)}">${ini(c.by)}</span><p><b>${esc(c.by===me?'You':c.n||realName(c.by))}</b> ${esc(c.text)}<small>${ago(c.t)}</small></p></div>`).join('')||'<p class="small">No comments yet. Say something!</p>'}
+let openSheet=null;
+function feedRefresh(){if(!openSheet)return;const m=document.querySelector('#modal.on');if(!m){openSheet=null;return}
+  if(openSheet.startsWith('feed:')){const id=openSheet.slice(5),f=(st.feed||{})[id],el=document.getElementById('fmCmts');if(f&&el){el.innerHTML=cmtsHTML(f);const r=m.querySelector('.fmres.big');if(r)r.innerHTML=reactsHTML(id,f,true);markSeen()}}
+  else if(openSheet==='feedAll'){const el=document.getElementById('fmAll');if(el)el.innerHTML=feedAllHTML()}
+  else{const el=document.getElementById('fmSheet');if(el)el.innerHTML=sheetBody(openSheet)}}
+function feedAllHTML(){const L=feedList().slice(0,40);return L.map(([id,f])=>feedItemHTML(id,f)).join('')||'<p class="small">Nothing yet. Play a team level, post a challenge or fight the boss!</p>'}
+/* the four tiles */
+function badges(){if(!ready())return {team:0,chal:0,boss:0,goal:0,feed:0};const T=st.team,c=st.boss,g=st.goal||{},stage=Math.min(STAGES,Math.floor((g.b||0)/BRICKS_PER));
+  const chal=Object.values(st.chals||{}).filter(x=>x&&x.lvl!=null&&Date.now()<x.ends&&!(x.scores||{})[me]).length+Object.entries(st.chals||{}).filter(([,x])=>x&&Date.now()>=x.ends&&chalWinner(x)===me&&!(x.paid||{})[me]).length;
+  return {team:T&&(!(T.res||{})[me]||(teamDone(T)&&!(T.claimed||{})[me]))?1:0,chal,boss:c&&c.hp<=0&&(c.dmg||{})[me]&&!(c.claimed||{})[me]?1:0,goal:stage>((g.claimed||{})[me]||0)?1:0,feed:unread()}}
+function badgeN(){const b=badges();return b.team+b.chal+b.boss+b.goal+b.feed}
+function tile(k,e,n,line,status,badge){return `<button class="fmtile" data-mp="fam" data-a="sheet" data-k="${k}">${badge?`<i class="fmbadge">${badge}</i>`:''}<span class="fte">${e}</span><b>${n}</b><small>${line}</small><em>${status}</em></button>`}
+function tilesHTML(){const bd=badges(),T=st.team,c=st.boss,on=(SS.MP&&SS.MP._dbg?SS.MP._dbg.people:[]).filter(p=>p.id!==me);
+  const ch=Object.values(st.chals||{}).filter(x=>x&&Date.now()<x.ends).length;
+  const ph=c?PHASES[phaseOf(c)]:null;
+  return `<div class="fmtiles">
+   ${tile('vs','🏁','Versus','Race the family on the same board, live.',on.length?`<span class="ok">● ${esc(on.map(p=>p.name).slice(0,2).join(', '))} online</span>`:'Nobody else online',0)}
+   ${tile('team','🤝','Team level','Pick a job and play once. Win when every job is done.',T?(T.res||{})[me]?(teamDone(T)?'Result is in! 🎉':`${Object.keys(T.res||{}).length} of ${famIds().length} played`):'<span class="hot">Your turn</span>':'Getting ready…',bd.team)}
+   ${tile('boss',c?c.e:'👿','Weekly boss',c?esc(c.n)+': beat his boss levels together.':'Beat his boss levels together.',c?(c.hp>0?`<span class="fthp"><i style="width:${clamp(c.hp/c.max*100,0,100)}%"></i></span>${ph.e} ${ph.n} · ${c.hp} HP`:'Beaten! 🎉'):'Getting ready…',bd.boss)}
+   ${tile('chal','🏆','Challenges','Same board for 24 hours. Best score wins.',ch?`<span class="hot">${ch} open</span>`:'Start one!',bd.chal)}
+  </div>`}
+let lbTab='st';
+function lbHTML(){const L=st.lb||{},ids=famIds(),key=lbTab,lab={st:'⭐ Stars',boss:'🐻 Boss hits',wins:'🏁 Wins'};
+  const rows=ids.map(id=>({id,v:((L[id]||{})[key])||0})).sort((a,b)=>b.v-a.v);
+  return `<div class="mpcard"><div class="fmhd"><h3>This week's leaderboard</h3><small>resets Monday</small></div>
+   <div class="fmtabs" role="tablist">${Object.entries(lab).map(([k,t])=>`<button role="tab" aria-selected="${k===key}" class="${k===key?'on':''}" data-mp="fam" data-a="lb" data-k="${k}">${t}</button>`).join('')}</div>
+   ${rows.map((r,i)=>`<div class="fmlb ${r.id===me?'me':''} ${i===0&&r.v?'top':''}"><span class="md">${r.v?['🥇','🥈','🥉'][i]||(i+1)+'.':'·'}</span><span class="fmav" style="background:${avc(r.id)}">${ini(r.id)}</span><b>${esc(r.id===me?'You':realName(r.id))}</b><em>${fmt(r.v)}</em></div>`).join('')}</div>`}
+function feedCardHTML(){const L=feedList().slice(0,3),n=unread();
+  return `<div class="mpcard"><div class="fmhd"><h3>Lately${n?` <i class="fmbadge in">${n}</i>`:''}</h3>${feedList().length>3?'<button class="fmlink" data-mp="fam" data-a="feedAll">See all</button>':''}</div>${L.map(([id,f])=>feedItemHTML(id,f)).join('')||'<p class="small">Nothing yet. Play a team level, post a challenge or fight the boss, and it shows up here.</p>'}</div>`}
+function goalHTML(){const g=st.goal||{},br=g.b||0,cl=(g.claimed||{})[me]||0,stage=Math.min(STAGES,Math.floor(br/BRICKS_PER)),next=Math.min(STAGES*BRICKS_PER,(stage+1)*BRICKS_PER);
+  return `<div class="mpcard"><div class="fmhd"><h3>🧱 Grandma's bakery</h3><small>stage ${stage} of ${STAGES}</small></div><div class="fmbar goal"><i style="width:${clamp(br/(BRICKS_PER*STAGES)*100,0,100)}%"></i>${[1,2,3,4].map(k=>`<em style="left:${k*20}%"></em>`).join('')}</div>
+   <p class="small">${stage>=STAGES?'All 5 stages done this week! 🎉':`${next-br} more brick${next-br>1?'s':''} to the next reward.`} Bricks come from every 10 stars anyone earns, team levels, challenges and beating the boss. Each stage gives everyone 60 Sprinkles and a crystal.</p>
+   ${stage>cl?`<button class="btn gold" data-mp="fam" data-a="goalClaim" data-k="${cl+1}">🎁 Collect stage ${cl+1} reward</button>`:''}</div>`}
+function headHTML(){const ids=famIds(),on=id=>id===me||online(id);
+  return `<div class="mpcard fmhead"><div class="fmhd"><h3>Your family</h3><small>${ids.filter(on).length} online</small></div><div class="fmfaces">${ids.map(id=>`<button class="fmface" data-mp="prof" data-id="${esc(id)}"><span class="fmav big ${on(id)?'on':'off'}" style="background:${avc(id)}">${ini(id)}</span><small>${esc(id===me?'You':realName(id))}</small></button>`).join('')}</div></div>`}
+function homeHTML(){if(!ready())return '';return headHTML()+tilesHTML()+lbHTML()+feedCardHTML()+goalHTML()}
+/* tile pages */
+function sheetBody(k){const b=B(),ids=famIds();
+  if(k==='vs')return (SS.MP&&SS.MP.vsHTML?SS.MP.vsHTML():'');
+  if(k==='team'){const T=st.team;if(!T)return '<p>Getting today\'s team level ready…</p>';const res=T.res||{},done=teamDone(T),wait=ids.filter(id=>!res[id]),n=jobsDone(T);
+    return `<p class="fmhow"><b>How it works:</b> everyone plays <b>${esc(b.lvlName(b.levelDef(T.lvl)))}</b> once and picks a job (Striker, Sweeper, Baker or Helper). The team wins when every job is done. <b>You get:</b> up to ${20+25*ids.length} Sprinkles, plus a candy mallet if every job is done.</p>
+     <div class="fmjobs">${ids.map(id=>{const r=res[id],R=r?ROLES[r.role]:null;return `<span class="${r?(r.done?'ok':'no'):''}">${esc(id===me?'You':realName(id))}: ${r?`${R.e} ${jobText(r.role,r.got,r.need)}`:'not played yet'}</span>`}).join('')}</div>
+     ${done?`<button class="btn gold" data-mp="fam" data-a="teamEnd">🎉 See the team result (${n} of ${ids.length} jobs done)</button>`:res[me]?`<p class="small">Waiting for: ${wait.map(id=>esc(realName(id))).join(', ')}.</p>`:`<button class="btn green" data-mp="fam" data-a="teamPick">Pick my job and play</button>`}`}
+  if(k==='boss'){const c=st.boss;if(!c)return '<p>Getting this week\'s boss ready…</p>';const p=phaseOf(c),dmg=Object.entries(c.dmg||{}).sort((a,b)=>b[1]-a[1]);
+    return `<p class="fmhow"><b>How it works:</b> tap <b>Fight</b> to play a boss battle level. Break ${esc(c.n)}'s health bar on the board to hurt him for real. A win hits for 15 to 25, depending on stars. <b>You get:</b> 150 Sprinkles and 3 crystals each when he's beaten.</p>
+     <div class="fmboss"><span class="fbe">${c.e||'👿'}</span><div><b>${esc(c.n)}</b><div class="fmbar boss"><i style="width:${clamp(c.hp/c.max*100,0,100)}%"></i><em style="left:50%"></em><em style="left:25%"></em></div><small>${c.hp>0?`${c.hp} of ${c.max} HP`:'Beaten this week! 🎉'}</small></div></div>
+     <div class="fmphases">${PHASES.map((P,i)=>`<div class="${i===p&&c.hp>0?'on':i<p||c.hp<=0?'past':''}"><b>${P.e} ${P.n}</b><small>${i===0?'Full health':i===1?'Below 50%':'Below 25%'}: ${P.d}</small></div>`).join('')}</div>
+     <div class="mpdmg">${dmg.map(([id,n])=>`<span>${esc(id===me?'You':realName(id))}: ${n}</span>`).join('')||'<span>No hits yet</span>'}</div>
+     ${c.hp>0?'<button class="btn green" data-mp="fam" data-a="bossFight">⚔️ Fight</button>':(c.dmg||{})[me]&&!(c.claimed||{})[me]?'<button class="btn gold" data-mp="fam" data-a="bossClaim">🎁 Open the boss chest</button>':'<p class="small">A new boss arrives Monday.</p>'}`}
+  if(k==='chal'){const ch=Object.entries(st.chals||{}).filter(([,x])=>x&&x.lvl!=null).sort((a,b)=>b[1].t0-a[1].t0).slice(0,6);
+    return `<p class="fmhow"><b>How it works:</b> pick a level. For 24 hours everyone gets the exact same board, and the best score wins. <b>You get:</b> 50 Sprinkles if you win.</p>${ch.map(([id,x])=>{const open=Date.now()<x.ends,rows=Object.entries(x.scores||{}).sort((a,b)=>b[1].s-a[1].s),win=chalWinner(x),left=Math.max(0,x.ends-Date.now());
+     return `<div class="fmchal"><b>${esc(b.lvlName(b.levelDef(x.lvl)))}</b> <small>by ${esc(x.by===me?'you':x.byName)} · ${open?`${Math.ceil(left/36e5)}h left`:'ended'}</small>
+      <div class="mpdmg">${rows.map(([u,r],k2)=>`<span>${k2===0?'👑 ':''}${esc(u===me?'You':r.n)}: ${fmt(r.s)}</span>`).join('')||'<span>No scores yet</span>'}</div>
+      ${open?`<button class="tiny" data-mp="fam" data-a="chalPlay" data-k="${esc(id)}">${(x.scores||{})[me]?'Try again':'Play'}</button>`:win===me&&!(x.paid||{})[me]?`<button class="tiny" data-mp="fam" data-a="chalPay" data-k="${esc(id)}">👑 Collect 50 Sprinkles</button>`:''}</div>`}).join('')||'<p class="small">No challenges right now.</p>'}
+     <button class="btn green" data-mp="fam" data-a="chalPick">➕ Challenge the family</button>`}
+  return ''}
+const SHEETT={vs:'🏁 Versus',team:'🤝 Today\'s team level',boss:'👿 Weekly boss',chal:'🏆 Challenges'};
+function sheet(k){openSheet=k;B().modal(`<h2>${k==='boss'&&st.boss?esc((st.boss.e||'')+' '+st.boss.n):SHEETT[k]}</h2><div id="fmSheet">${sheetBody(k)}</div><div class="acts"><button class="btn ghost" data-mp="fam" data-a="sheetClose">Close</button></div>`)}
 function chalPicker(){const b=B(),mx=Math.min(74,Math.max(0,...famIds().map(id=>(st.users[id]||{}).unl).filter(x=>x!=null).concat([S().unlocked||0])));
   const opts=[];for(let i=0;i<=Math.min(mx,74);i++)opts.push(`<option value="${i}" ${i===Math.max(0,(S().unlocked||1)-1)?'selected':''}>${i+1}. ${esc(b.lvlName(b.levelDef(i)))}</option>`);
   b.modal(`<h2>🏆 Challenge the family</h2><p class="small">Everyone plays the same board. Best score in 24 hours wins 50 Sprinkles.</p><select id="fmLvl" class="mpin">${opts.join('')}</select><div class="acts two"><button class="btn ghost" data-act="close">Cancel</button><button class="btn green" data-mp="fam" data-a="chalNew">Post it</button></div>`)}
@@ -8332,9 +8468,18 @@ function click(d){const a=d.a,b=B();
     case 'chalPick':chalPicker();break;
     case 'chalNew':{const v=+(($('fmLvl')||{}).value||0);b.closeModal();chalNew(v);break}
     case 'chalPlay':chalPlay(d.k);break;
-    case 'chalPay':chalPay(d.k);break}}
+    case 'chalPay':chalPay(d.k);break
+    case 'bossFight':openSheet=null;bossFight();break;
+    case 'sheet':sheet(d.k);break;
+    case 'sheetClose':openSheet=null;b.closeModal();rerender();break;
+    case 'lb':lbTab=d.k;rerender();break;
+    case 'feedOpen':feedSheet(d.k);break;
+    case 'feedAll':openSheet='feedAll';markSeen();b.modal(`<h2>Lately</h2><div id="fmAll">${feedAllHTML()}</div><div class="acts"><button class="btn ghost" data-mp="fam" data-a="sheetClose">Close</button></div>`);break;
+    case 'react':react(d.k,d.e);break;
+    case 'quick':comment(d.k,d.t);break;
+    case 'send':{const i=$('fmCmt');if(i&&i.value.trim()){comment(d.k,i.value);i.value=''}break}}}
 function person(id){if(!ready()||!famIds().includes(id))return null;const u=st.users[id]||{};return {id,name:realName(id),prof:{name:realName(id),lvl:(u.unl||0)+1,stars:u.stars||0},offline:!online(id)}}
-SS.FAM={start,stop,ready,mail,MAILK,levelEnd,cardsHTML,click,person,nameOf:id=>started&&famIds().includes(id)?realName(id):null,_st:st,_dbg:{get st(){return st},get me(){return me},skill}};
+SS.FAM={homeHTML,badgeN,post,bossFight,start,stop,ready,mail,MAILK,levelEnd,cardsHTML,click,person,nameOf:id=>started&&famIds().includes(id)?realName(id):null,_st:st,_dbg:{get st(){return st},get me(){return me},skill}};
 })(window.SS=window.SS||{});
 
 </script>
@@ -8361,7 +8506,7 @@ const OPTS=[
  ['Everyday',[['gifts','Gifts','Hearts, Sprinkles and mystery gifts'],['trade','Gear trading','Give spare gear to each other'],['emotes','Emote stickers','Send a sticker to everyone'],['bonus','Together bonus','+10% Sprinkles from wins while linked'],['booth','Photo booth','A group picture of everyone\'s Pips']]],
  ['In your levels',[['helps','Helping hands','Send +3 moves or a mallet to someone mid-level'],['pet','Pet assist','Lend your pet for someone\'s next level'],['meter','Sugar meter share','A full meter gives teammates +15%']]],
  ['Versus',[['race','Level race','Same board, highest score wins'],['mirror','Mirror match','Your specials freeze candy on their boards'],['bounty','Bounty duel','First to clear a bounty level wins']]],
- ['Team',[['chest','Family star chest','Stars earned together fill a chest']]]];
+ ];
 const OPTKEYS=OPTS.flatMap(g=>g[1].map(x=>x[0]));
 const defOpts=()=>Object.fromEntries(OPTKEYS.map(k=>[k,true]));
 
@@ -8724,7 +8869,7 @@ function arenaResult(m){if(!arena||arena.rid!==m.rid||arena.res)return;arena.res
   const val=r=>m.mode==='bounty'?(r.won?`✓ cleared in ${Math.max(1,Math.round(r.t/1000))}s`:`didn't clear · ${fmt(r.s)} pts`):`${fmt(r.s)} pts${r.won?'':''}`;
   const how=m.mode==='bounty'?'Fastest to clear the level wins.':m.mode==='score'?'Most points in 2 minutes wins.':'Highest score wins.';
   el.innerHTML=`<b class="rt">${M.e} ${M.n} results</b><small class="how">${how}</small>${m.rank.map((r,k)=>`<div class="${r.id===myId()?'me':''}"><span>${['🥇','🥈','🥉','4.'][place[k]]} ${esc(who(r))}${(profOf(r.id).cheat||[]).length?' ✨':''}</span><i>${val(r)}</i></div>`).join('')}<p class="pay">${tie?'🤝 It\'s a tie! ':pos===0?'🏆 You win! ':''}+${pay} Sprinkles</p><div class="vsbtns"><button class="ghost" data-mp="rematch">🔁 Rematch</button><button data-mp="raceClose">Back to Together</button></div>`;el.classList.remove('wait');document.body.classList.remove('vs');
-  if(pos===0){try{b.confetti(90);b.fanfare()}catch(e){}if(!tie)shout(`won the ${M.n.toLowerCase()}! 🏆`)}else try{b.tone(660,.1,'sine',.05)}catch(e){}sendProf()}
+  if(pos===0){try{b.confetti(90);b.fanfare()}catch(e){}if(!tie){shout(`won the ${M.n.toLowerCase()}! 🏆`);try{SS.FAM&&SS.FAM.post('vs',`won a ${M.n} against ${m.rank.filter(r=>r.id!==myId()).map(r=>who(r)).join(' and ')} 🏁`)}catch(e){}}}else try{b.tone(660,.1,'sine',.05)}catch(e){}sendProf()}
 function gotJunk(m){if(!arena||arena.mode!=='mirror'||arena.rid!==m.rid)return;const g=GS(),b=B();if(!b.ui.race||!g||g.over)return;
   const cand=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=g.grid[r]&&g.grid[r][c];if(x&&!x.s&&!x.lock&&!x.cd&&x.t>=0)cand.push(x)}
   let fz=0;for(let k=0;k<Math.min(3,m.n)&&cand.length;k++){const x=cand.splice(Math.floor(Math.random()*cand.length),1)[0];x.lock=1;fz++;try{SS.view.deco(x)}catch(e){}}floatEmo('🧊',nameOf(m.from));if(rec)rec.dirty=1;
@@ -8853,6 +8998,7 @@ function render(){const el=$('mpList');if(!el)return;const b=B();
     <button class="btn green" data-mp="signin">Sign in</button><p class="small mpsign" id="mpSignMsg"></p><button class="btn ghost" data-mp="netcheck">🩺 Check connection</button>`);return}
   if(!role){el.innerHTML=card('💞 Play with family',`<p>Signed in as <b>${esc(N.user().email||'')}</b>.</p>${me().away?'<p class="small">You went offline in Together.</p>':'<p class="small">Connecting to the family room…</p>'}
     <button class="btn green" data-mp="rejoin">💞 Join family</button><button class="btn ghost" data-mp="netcheck">🩺 Check connection</button><button class="btn ghost" data-mp="signout">Sign out</button>`)+(SS.FAM?SS.FAM.cardsHTML():'');return}
+  if(SS.FAM&&SS.FAM.homeHTML){const fh=SS.FAM.homeHTML();if(fh){const owed=me().owed;el.innerHTML=(owed?card('',`<button class="btn gold" data-mp="owed">🏆 Open your raid rewards</button>`):'')+fh+`<div class="fmfoot">${role?'':'<button class="btn green" data-mp="rejoin">💞 Go online</button>'}<button class="tiny ghost" data-mp="settings">⚙️ Settings</button>${role?'<button class="tiny ghost" data-mp="leave">Go offline</button>':''}<button class="tiny ghost" data-mp="netcheck">🩺 Connection</button></div>`;return}}
   const H=role==='host',o=opts(),owed=me().owed;let h='';
   if(owed)h+=card('',`<button class="btn gold" data-mp="owed">🏆 Open your raid rewards</button>`);
   h+=`<div class="mpcard"><div class="mph"><h3>Online now</h3>${N.connected()?'':'<span class="small">⚠️ reconnecting…</span>'}</div>${people.length<2?'<p class="small">You\'re the only one here right now. When family open Sweet Swap, they\'ll pop up here.</p>':''}
@@ -8870,6 +9016,12 @@ function render(){const el=$('mpList');if(!el)return;const b=B();
   if(SS.FAM)h+=SS.FAM.cardsHTML();
   h+=card('',`<button class="btn ghost" data-mp="settings">⚙️ Session settings${H?'':' (host decides)'}</button><button class="btn ghost" data-mp="leave">Leave Together mode</button><p class="small">✨ means a cheat code is on. 🎮 means they're in a level. If a phone sleeps, the link drops; just link again.</p>`);
   el.innerHTML=h}
+function vsHTML(){const o=opts(),others=people.filter(p=>p.id!==myId()),vs=['race','mirror','bounty','score'].filter(k=>o[k]);
+  return `<p class="fmhow"><b>How it works:</b> everyone online plays the same board at the same time. Tap <b>Start</b> and the others get an invite. <b>You get:</b> 50 Sprinkles for first, 20 for second.</p>
+   ${linked()?`<p class="small ok">● Online now: ${others.map(p=>esc(p.name)).join(', ')}</p>`:'<p class="small">Nobody else is online right now. Versus starts when someone else opens Sweet Swap.</p>'}
+   ${vs.map(k=>`<div class="mpmode"><b>${MODES[k].e} ${MODES[k].n}</b><small>${GOAL[k]||MODES[k].d}</small><button class="tiny" data-mp="pick" data-m="${k}" ${linked()?'':'disabled'}>Start</button></div>`).join('')}
+   ${o.emotes&&others.length?`<h3 class="fmh">Send an emote</h3><div class="mpemos">${EMO.map(e=>`<button data-mp="emo" data-e="${esc(e)}" ${e===EYE?'aria-label="Eye heart you"':''}>${emoHTML(e,30)}</button>`).join('')}</div>`:''}
+   ${o.booth&&others.length?'<button class="btn ghost" data-mp="booth">📸 Photo booth</button>':''}<p class="small">Wins this season: ${me().wins||0}</p>`}
 function settingsModal(){const b=B(),H=role!=='guest',o=opts();
   b.modal(`<h2>⚙️ Session settings</h2><p class="small">${H?'Pick what\'s on while you play together. Change these any time.':'The host picks these. Here\'s what\'s on right now.'}</p>
   ${OPTS.map(([g,list])=>`<h3 class="dhead">${g}</h3>${list.map(([k,n,d])=>`<button class="set mpset" ${H?`data-mp="opt" data-k="${k}"`:'disabled'}><span><b>${n}</b><small>${d}</small></span><span class="sw ${o[k]?'on':''}"></span></button>`).join('')}`).join('')}
@@ -8971,7 +9123,7 @@ setInterval(()=>{raidTick();if(raid)bar();if(linked()&&Math.random()<.08)visit(f
 let initT=setInterval(()=>{if(SS.E&&window.SWB){clearInterval(initT);wrapEngine();netStart()}},200);
 
 
-SS.MP={soc,open,leave:()=>{leave();bar&&bar()},_handle:m=>handle(m),setSeed:v=>{seedNext=v},_rerender:()=>{if(scr())render()},_net:{onPeople,netJoin,netStart},linked:()=>!!linked(),dot:()=>!!(me().owed),onTurn,levelEnd,levelStart,beforeNew,defFor,lentPet,dirty,replayDone,stackDrop,stackEnd,cafeServed,cafeEnd,cafePass,get on(){return linked()},
+SS.MP={vsHTML,setDef:(i,f)=>{defOverride={i,f}},soc,open,leave:()=>{leave();bar&&bar()},_handle:m=>handle(m),setSeed:v=>{seedNext=v},_rerender:()=>{if(scr())render()},_net:{onPeople,netJoin,netStart},linked:()=>!!linked(),dot:()=>!!(me().owed)||!!(SS.FAM&&SS.FAM.badgeN&&SS.FAM.badgeN()),badgeN:()=>(me().owed?1:0)+(SS.FAM&&SS.FAM.badgeN?SS.FAM.badgeN():0),onTurn,levelEnd,levelStart,beforeNew,defFor,lentPet,dirty,replayDone,stackDrop,stackEnd,cafeServed,cafeEnd,cafePass,get on(){return linked()},
   _dbg:{get role(){return role},get people(){return people},get raid(){return raid},get arena(){return arena},get quests(){return quests},get chest(){return chest},get cafeRun(){return cafeRun},get stackRun(){return stackRun},get tag(){return tag},
     pack,unpack,hitBaron,emote,profile:()=>profile(),opts:()=>opts(),setOpt,invite,questP,chestP,shout,saEnd,raidStart,playGhost,famPlay,tagDrop}};
 })(window.SS);
