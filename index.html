@@ -3598,8 +3598,8 @@ function Track(name){const T=TRACKS[name],sc0=MODES[T.mode],spb=60/(T.bpm*.88);l
 const lvl=()=>.2*vol*2*((TRACKS[curName]&&TRACKS[curName].gain)||1);
 function fade(to,sec){if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(to,t+sec)}
 function play(name){if(!TRACKS[name])return;if(name===curName&&cur)return;curName=name;if(!on)return;if(!init())return;if(ctx.state==='suspended')ctx.resume();
-  fade(0,.6);clearInterval(timer);setTimeout(()=>{if(curName!==name)return;cur=Track(name);fade(lvl(),2.2);clearInterval(timer);timer=setInterval(()=>cur&&cur.tick(),250);cur.tick()},650)}
-function setOn(v){on=v;if(!v){fade(0,.4);clearInterval(timer);cur=null}else if(curName){const n=curName;curName='';play(n)}}
+  fade(0,.6);clearInterval(timer);setTimeout(()=>{if(curName!==name||!on||cur)return;cur=Track(name);fade(lvl(),2.2);clearInterval(timer);timer=setInterval(()=>cur&&cur.tick(),250);cur.tick()},650)}
+function setOn(v){on=v;if(!v){fade(0,.4);clearInterval(timer);timer=0;cur=null}else if(curName){const n=curName;curName='';play(n)}}
 function setVol(v){vol=v;if(ctx&&on)fade(lvl(),.3)}
 function duck(sec=1.2){if(!ctx||!on)return;const t=ctx.currentTime,g=master.gain.value;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(g,t);master.gain.linearRampToValueAtTime(g*.35,t+.08);master.gain.linearRampToValueAtTime(lvl(),t+sec)}
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
@@ -4907,8 +4907,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.43.3';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.43.4';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.43.4','Patch',['<b>Fixed the music and sound buttons:</b> music no longer keeps playing after you turn it off quickly, and tapping the music button while all sound is muted now turns music (and sound) back on instead of seeming to do nothing.']],
  ['1.43.3','Patch',['<b>Reports are private to the creator.</b> The feedback inbox now opens only for the one account it\'s locked to, not for a profile name or the admin code. The first time Nateriffik opens it, the game asks to lock it to his signed-in account.','Everyone else sees only their own reports under My reports, with their status and any reply.','<b>Delete reports:</b> each report has a 🗑️ Delete button, and "Clear finished" removes everything marked Fixed or Not planned.','The full version number (like Beta v1.43.3) now shows at the bottom of the main menu, at the top of Settings, in the pause menu and on the report form.']],
  ['1.43.2','Patch',['<b>Move the 🐞 tab:</b> drag it up, down or to the other side of the screen. It snaps to the nearest edge and stays where you put it. A quick tap still opens the report form.']],
  ['1.43.1','Patch',['<b>Fixed:</b> going from the Admin panel to the Feedback inbox and back no longer traps you between the two screens. "My reports" has the same fix.','<b>Feedback on the home screen:</b> Nateriffik sees a "📥 new reports" banner (or a Feedback inbox button) right on the home screen, no admin code needed. Everyone else sees a "📬 your reports have news" banner when a report gets an update.','Opening the inbox marks new reports as Seen, so the sender knows it was looked at.']],
@@ -6508,7 +6509,7 @@ const BK='sweetswap4_backup';
 /* ---------- settings and secret codes ---------- */
 function audioHTML(ret){const sl=(k,v)=>`<input type="range" class="vol" min="0" max="100" value="${Math.round(v*100)}" data-k="${k}" aria-label="${k==='mvol'?'Music volume':'Sound effects volume'}">`;
   return `<div class="aset">
-  <div class="aurow"><span class="aul">${ico('i-music')}Music</span>${sl('mvol',S.mvol)}<button class="sw ${S.music?'on':''}" data-act="tog" data-k="music" data-ret="${ret}" aria-label="Music on or off"></button></div>
+  <div class="aurow"><span class="aul">${ico('i-music')}Music</span>${sl('mvol',S.mvol)}<button class="sw ${S.music!==false&&S.sound!==false?'on':''}" data-act="tog" data-k="music" data-ret="${ret}" aria-label="Music on or off"></button></div>
   <div class="aurow"><span class="aul">${ico('i-sound')}Sounds</span>${sl('svol',S.svol)}<button class="sw ${S.sound?'on':''}" data-act="tog" data-k="sound" data-ret="${ret}" aria-label="Sound effects on or off"></button></div>
   <div class="aurow"><span class="aul">${ico('i-leaf')}Battery saver</span><small class="aud">Fewer effects, smoother on older phones</small><button class="sw ${S.reduce?'on':''}" data-act="tog" data-k="reduce" data-ret="${ret}" aria-label="Battery saver on or off"></button></div></div>`}
 function pauseMenu(){const G=E.state();if(!G||G.over)return;modal(`<h2>Paused</h2><p>${ui.att&&ui.att.moved?(has('noHeart')?'Leaving now counts as a loss (Queen Mode: no heart lost).':'Leaving now counts as a loss and costs a heart.'):'You haven\'t moved yet, so leaving is free.'}</p>${audioHTML('pause')}<div class="acts two"><button class="btn ghost" data-act="quit">Leave</button><button class="btn green" data-act="close">Keep playing</button></div><button class="btn blue rsb" data-act="restart">↻ Restart level</button><button class="btn ghost rsb" data-act="report">🐞 Report a problem</button><p class="small vtag">Sweet Swap Beta v${VERSION}</p><p style="margin-top:12px"><button class="tiny" data-act="settings">${ico('i-gear')}All settings</button> <button class="tiny" data-act="faq">${ico('i-help')}Help</button> <button class="tiny" data-act="storylog">📜 Story log</button>${isAdmin()?` <button class="tiny" data-act="admin">${ico('i-admin')}Admin</button>`:''}</p>`)}
@@ -6594,7 +6595,7 @@ async function act(a,ds,el){
       save();renderShop();break}
     case 'bonuses':bonusesModal(E.state()&&$('game').classList.contains('on')?E.state().def.id:undefined);break;
     case 'hearts':shopTab='hearts';shopBack=document.querySelector('.screen.on').id;renderShop();show('shop');break;
-    case 'mtog':case 'qtog':{const k=ds.k||'music';S[k]=!S[k];save();audioSync();if(k==='reduce')document.body.classList.toggle('reduce',!!S.reduce);if(k==='sound'&&S.sound)tone(880,.08,'triangle',.08);syncMtog();toast({music:S.music?(S.sound?'Music on':'Music on (sound is muted)'):'Music off',sound:S.sound?'Sound on':'All sound muted',reduce:S.reduce?'Battery saver on':'Battery saver off'}[k]);break}
+    case 'mtog':case 'qtog':{const k=ds.k||'music';/* music while everything is muted: turn sound back on with it */if(k==='music'&&S.sound===false){S.sound=true;S.music=true}else S[k]=S[k]===false?true:!S[k];save();audioSync();if(k==='reduce')document.body.classList.toggle('reduce',!!S.reduce);if(k==='sound'&&S.sound)tone(880,.08,'triangle',.08);syncMtog();toast({music:S.music?'Music on':'Music off',sound:S.sound?'Sound on':'All sound muted',reduce:S.reduce?'Battery saver on':'Battery saver off'}[k]);break}
     case 'welgo':{const n=($('welName')||{}).value;if(n&&n.trim())S.name=n.trim().slice(0,16);S.welcomed=1;save();closeModal();jingle();renderHome();break}
     case 'dtap':{ui.dt=(ui.dt||0)+1;const sv=$('mbody').querySelector('.mem svg');sv&&sv.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(8deg)',filter:'brightness(1.4)'},{transform:'scale(1)'}],{duration:300});tone(1047+ui.dt*150,.08,'triangle',.06);
       if(ui.dt>=5){ui.dt=0;if(!S.codesUnl){S.codesUnl=1;save();fanfare();buzz([40,40,80]);if(!S.reduce)confetti(50);toast('Secret codes unlocked! Find them in Settings.')}else toast('Secret codes are in Settings.')}break}
@@ -6651,7 +6652,7 @@ async function act(a,ds,el){
     case 'todaytog':S.todayOpen=S.todayOpen?0:1;save();{const t=document.querySelector('#home .today');t&&t.classList.toggle('open',!!S.todayOpen)}break;
     case 'mback':modalBack();break;
     case 'nudgetog':S.nudge=S.nudge===false?true:false;save();settings();break;
-    case 'tog':S[ds.k]=!S[ds.k];save();if(ds.k==='haptic'&&S.haptic)buzz([60,40,60]);if(ds.ret==='pause')pauseMenu();else if(ds.ret==='onb')onboard(4);else settings();if(ds.k==='music'||ds.k==='sound'){audioSync();syncMtog()}document.body.classList.toggle('reduce',!!S.reduce);syncMtog();if(ds.k==='sound'&&S.sound)tone(660,.1);break;
+    case 'tog':if(ds.k==='music'&&S.sound===false){S.sound=true;S.music=true}else S[ds.k]=!S[ds.k];save();if(ds.k==='haptic'&&S.haptic)buzz([60,40,60]);if(ds.ret==='pause')pauseMenu();else if(ds.ret==='onb')onboard(4);else settings();if(ds.k==='music'||ds.k==='sound'){audioSync();syncMtog()}document.body.classList.toggle('reduce',!!S.reduce);syncMtog();if(ds.k==='sound'&&S.sound)tone(660,.1);break;
     case 'reset':modal(`<h2>Reset everything?</h2><p>This wipes your levels, stars, Sprinkles, items and style on this device.</p><div class="acts two"><button class="btn ghost" data-act="settings">Keep</button><button class="btn" data-act="reset2">Reset</button></div>`);break;
     case 'reset2':S=JSON.parse(JSON.stringify(DEF));S.heartAt=Date.now();save();closeModal();renderHome();show('home');toast('Fresh start!');break;
     case 'storyw':comic(storyPanels(+ds.w,'intro'),null);break;
