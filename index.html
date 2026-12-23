@@ -4303,12 +4303,58 @@ function tone(f,d=.09,type='sine',v=.1,delay=0){if(!S.sound)return;try{AC=AC||sh
 let vibState=null;function vibOK(){if(vibState!==null)return vibState;try{vibState=!!navigator.vibrate&&navigator.vibrate(0)!==false}catch(e){vibState=false}return vibState}
 const buzz=ms=>{if(S.haptic)try{if(navigator.vibrate&&navigator.vibrate(ms)===false)vibState=false}catch(e){vibState=false}};
 const jingle=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.11,i*.11));
-const SFX={swap:()=>tone(520,.06,'sine',.07),bad:()=>tone(180,.12,'square',.04),match:n=>tone(440*Math.pow(1.12,Math.min(n,10)),.1,'triangle',.09),
+
+/* ===== v1.44 sound variety (picked on the sound board) ===== */
+function tg(f,d,type,v,delay=0,to){if(!S.sound)return;try{AC=AC||sharedAC();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+delay+.01,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to||f*1.001,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(sfxOut());o.start(t);o.stop(t+d+.02)}catch(e){}}
+function bell(f,d=.6,v=.08,delay=0){if(!S.sound)return;try{AC=AC||sharedAC();const t=AC.currentTime+delay+.01;[[1,1],[2.76,.35],[5.4,.15]].forEach(([m,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(v*a,t);g.gain.exponentialRampToValueAtTime(.0008,t+d/m**.3);o.connect(g).connect(sfxOut());o.start(t);o.stop(t+d+.05)})}catch(e){}}
+function mar(f,v=.12,delay=0){if(!S.sound)return;try{AC=AC||sharedAC();const t=AC.currentTime+delay+.01;[[1,1],[4,.25]].forEach(([m,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(v*a,t);g.gain.exponentialRampToValueAtTime(.001,t+.25/m**.5);o.connect(g).connect(sfxOut());o.start(t);o.stop(t+.3)})}catch(e){}}
+let NBUF=null;function nz(d=.2,freq=1200,v=.15,delay=0,type='bandpass',to){if(!S.sound)return;try{AC=AC||sharedAC();const t=AC.currentTime+delay+.01;if(!NBUF){const n=AC.sampleRate*1.5;NBUF=AC.createBuffer(1,n,AC.sampleRate);const x=NBUF.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1}
+  const s_=AC.createBufferSource();s_.buffer=NBUF;const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,t);if(to)f.frequency.exponentialRampToValueAtTime(to,t+d);f.Q.value=type==='bandpass'?1.2:.7;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s_.connect(f).connect(g).connect(sfxOut());s_.start(t,Math.random());s_.stop(t+d+.02)}catch(e){}}
+const thump=(v=.35,delay=0)=>tg(150,.25,'sine',v,delay,45);
+function wobble(){if(!S.sound)return;try{AC=AC||sharedAC();const t=AC.currentTime+.01,o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain();o.type='triangle';o.frequency.value=260;l.frequency.value=18;lg.gain.value=30;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(sfxOut());o.start(t);l.start(t);o.stop(t+.36);l.stop(t+.36)}catch(e){}}
+const SND={
+  powerUp:(k)=>{const m={h:1,v:1,b:.8,r:1.25}[k]||1;tg(300*m,.35,'square',.05,0,1400*m);tg(450*m,.35,'triangle',.05,.04,2000*m)},
+  fizz:()=>{tg(2200,.22,'sawtooth',.045,0,300);nz(.22,1200,.12,0,'bandpass',6000)},
+  bubble:()=>{tg(260,.08,'sine',.16,0,700);nz(.2,900,.22,.03,'lowpass',180);thump(.35,.03)},
+  jaw:()=>{[1047,1175,1319,1568,1760,2093].forEach((f,k)=>bell(f,.6,.05,k*.04));nz(.5,8000,.03,0,'highpass')},
+  storm:()=>{nz(.7,300,.3,0,'lowpass',80);thump(.4);[1047,1319,1568,2093].forEach((f,k)=>bell(f,.8,.06,.25+k*.07))},
+  golden:()=>[1568,1760,2093,2349,2637,3136,2637,3136].forEach((f,k)=>bell(f,.8,.05,k*.05)),
+  sugarCross:()=>{tg(2000,.25,'sawtooth',.04,0,300);thump(.35,.08);for(let i=0;i<8;i++)nz(.03,5000+Math.random()*3000,.06,.2+i*.045,'highpass')},
+  megaBubble:()=>{tg(200,.12,'sine',.2,0,600);nz(.6,700,.35,.05,'lowpass',70);thump(.55,.05)},
+  fizzCross:()=>{tg(2200,.25,'sawtooth',.04,0,300);tg(300,.25,'sawtooth',.04,.06,2200);nz(.25,1500,.1,0,'bandpass',6000)},
+  rays:()=>{[523,659,784,1047,1319].forEach((f,k)=>tg(f,.6-k*.06,'sine',.035,k*.05));nz(.6,6000,.03,0,'highpass')},
+  ring:()=>{tg(120,.4,'sine',.3,0,50);nz(.35,400,.12,0,'lowpass',2000)},
+  rain:()=>{for(let i=0;i<10;i++)bell(2600-i*130+Math.random()*100,.35,.035,i*.07)},
+  burst:()=>{for(let i=0;i<6;i++)tg(500+Math.random()*700,.07,'sine',.1,i*.05,250)},
+  sweep:()=>{nz(.6,500,.16,0,'bandpass',5000);[784,988,1175,1568].forEach((f,k)=>bell(f,.5,.035,.1+k*.08))},
+  sparkle:()=>[1568,2093,2637].forEach((f,k)=>bell(f,.4,.05,k*.05)),
+  click:()=>{nz(.02,3500,.2);tg(1200,.02,'square',.02)},
+  sad:()=>[[294,0,.25],[277,.28,.25],[262,.56,.25],[247,.84,.7]].forEach(([f,d,l])=>{if(!S.sound)return;try{AC=AC||sharedAC();const t=AC.currentTime+d+.01,o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f,t);if(l>.5){const l2=AC.createOscillator(),lg=AC.createGain();l2.frequency.value=6;lg.gain.value=6;l2.connect(lg).connect(o.frequency);l2.start(t);l2.stop(t+l)}fl.type='lowpass';fl.frequency.value=900;g.gain.setValueAtTime(.08,t);g.gain.setValueAtTime(.08,t+l*.8);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(fl).connect(g).connect(sfxOut());o.start(t);o.stop(t+l+.02)}catch(e){}}),
+  /* level win: rotates through all four */
+  win:[()=>[523,659,784,1047].forEach((f,j)=>tone(f,.16,'triangle',.1,j*.09)),
+       ()=>[[784,0,.12],[784,.13,.12],[784,.26,.12],[988,.4,.3],[1047,.72,.5]].forEach(([f,d,l])=>{tg(f,l,'triangle',.09,d);tg(f/2,l,'sine',.05,d)}),
+       ()=>[1047,1319,1568,2093,1568,2093].forEach((f,k)=>bell(f,.9,.06,k*.12)),
+       ()=>{[523,659,784,1047].forEach(f=>tg(f,.9,'triangle',.06));for(let i=0;i<10;i++)bell(1800+Math.random()*1600,.3,.03,.1+i*.06)}],
+  /* newer animations */
+  crush:()=>{tg(220,.5,'sawtooth',.04,0,880);[523,659,784,1047].forEach(f=>tg(f,.7,'triangle',.05,.42));for(let i=0;i<6;i++)bell(1800+Math.random()*1400,.3,.03,.45+i*.05)},
+  lucky:()=>{[784,988,1175,1568].forEach((f,k)=>bell(f,.7,.06,k*.08));tg(2093,.5,'sine',.03,.36)},
+  gear:()=>{bell(1760,.35,.05);bell(2349,.3,.04,.06)},
+  cf:{paper:()=>{for(let i=0;i<6;i++)nz(.05,3000+Math.random()*2000,.06,i*.06,'bandpass')},
+      candy:()=>{for(let i=0;i<5;i++)tg(600+Math.random()*600,.06,'sine',.1,i*.07,300)},
+      sprinkle:()=>{for(let i=0;i<12;i++)nz(.015,6000,.08,i*.035,'highpass')},
+      stars:()=>{[2093,2637,3136,2637].forEach((f,k)=>bell(f,.4,.04,k*.04))},
+      ribbon:()=>{nz(.6,300,.14,0,'bandpass',2500);nz(.5,2500,.08,.25,'bandpass',500)},
+      bubbles:()=>{for(let i=0;i<6;i++)tg(300+i*80,.1,'sine',.09,i*.09,700+i*120)}},
+  pv:{pv1:()=>tg(500,.08,'sine',.08,0,1100),pv2:()=>nz(.18,600,.12,0,'bandpass',3500),pv3:()=>{tg(900,.12,'sine',.07,0,300);thump(.15,.12)},
+      pv4:()=>{tg(400,.3,'triangle',.05,0,1600);nz(.3,1000,.06,0,'bandpass',5000)},pv5:()=>{tg(300,.12,'sine',.09,0,520);tg(520,.16,'sine',.08,.11,260)},
+      pv6:(n)=>{for(let i=0;i<Math.min(8,n||6);i++)mar(784+i*70,.06,i*.045)}}};
+let winI=Math.floor(Math.random()*4);function winSound(){SND.win[winI++%4]()}
+const SFX={swap:()=>tone(520,.06,'sine',.07),bad:()=>wobble(),match:n=>tone(440*Math.pow(1.12,Math.min(n,10)),.1,'triangle',.09),
   special:()=>{tone(900,.18,'sawtooth',.04);buzz(15)},boom:()=>{tone(90,.35,'square',.1);buzz(60)},goo:()=>tone(160,.15,'sine',.08),fizz:()=>tone(1300,.12,'triangle',.04),
   baron:()=>{tone(220,.2,'sawtooth',.06);tone(180,.25,'sawtooth',.06,.15)},shuffle:()=>tone(600,.2,'triangle',.06),tick:i=>tone(600+i*70,.07,'triangle',.07),
-  hammer:()=>{tone(140,.2,'square',.09);buzz(40)},tool:()=>tone(880,.12,'triangle',.08),burst:()=>{jingle();buzz(50)},coin:()=>tone(1320,.08,'square',.05),
-  makeFizz:()=>{for(let k=0;k<5;k++)tone(1400+k*180,.04,'triangle',.035,k*.03)},makeBubble:()=>{tone(300,.12,'sine',.08);tone(600,.14,'sine',.06,.06)},makeJaw:()=>{[523,659,784,1047].forEach((f,k)=>tone(f,.1,'triangle',.06,k*.06))},
-  fireFizz:()=>{for(let k=0;k<8;k++)tone(1800-k*120,.05,'sawtooth',.03,k*.025);buzz(25)},fireBubble:()=>{tone(120,.28,'square',.09);tone(900,.06,'triangle',.05,.05);buzz(60)},fireJaw:()=>{[1047,880,784,659,523].forEach((f,k)=>tone(f,.09,'triangle',.06,k*.05));buzz(40)},
+  hammer:()=>{tone(140,.2,'square',.09);buzz(40)},tool:()=>tone(880,.12,'triangle',.08),burst:()=>{jingle();buzz(50)},coin:()=>SND.sparkle(),
+  makeFizz:()=>SND.powerUp('h'),makeBubble:()=>SND.powerUp('b'),makeJaw:()=>SND.powerUp('r'),
+  fireFizz:()=>{SND.fizz();buzz(25)},fireBubble:()=>{SND.bubble();buzz(60)},fireJaw:()=>{SND.jaw();buzz(40)},
   cross:()=>{tone(80,.4,'square',.1);for(let k=0;k<6;k++)tone(1600-k*150,.06,'sawtooth',.04,.05+k*.03);buzz(120)}};
 
 /* ---------- screens ---------- */
@@ -4555,7 +4601,7 @@ function gearTally(G){const n=ui.procN||{},L=Object.entries(n).sort((a,b)=>b[1]-
   const sw=G&&G.swB>0?`🍬 Sweetness +${fmt(G.swB)} pts`:'';if(sw)L.push(sw);return L.length?`<p class="gtally"><b>Your gear helped:</b> ${L.join(' · ')}</p>`:''}
 /* a small, source-themed mark on the board: the item (or pet) itself pops up where it fired, with its own sparks */
 function procMark(d,at,src,rc,quick){if(!$('board'))return;const h=(E.N||8)/2-.5;let r=at?at[0]:1.2,c=at?at[1]:h;r=Math.max(.6,Math.min((E.N||8)-1.6,r));c=Math.max(.7,Math.min((E.N||8)-1.7,c));const cx=(c+.5)*SZ,cy=(r+.5)*SZ;
-  if(!quick){const e=fxDiv('pmark',`left:${cx}px;top:${cy}px;--rc:${rc}`,1250);e.innerHTML=`<i class="pmh"></i><span class="pmi">${src?src.ic:`<b>${d[2]}</b>`}</span>${d[1]?`<em>${d[1]}</em>`:''}`;tone(1175,.06,'triangle',.03);tone(1568,.07,'triangle',.025,.06)}
+  if(!quick){const e=fxDiv('pmark',`left:${cx}px;top:${cy}px;--rc:${rc}`,1250);e.innerHTML=`<i class="pmh"></i><span class="pmi">${src?src.ic:`<b>${d[2]}</b>`}</span>${d[1]?`<em>${d[1]}</em>`:''}`;SND.gear()}
   const n=quick?3:6;for(let k=0;k<n;k++){const a=k/n*6.283-1.57,g=fxDiv('pmg',`left:${cx}px;top:${cy}px;--dx:${Math.round(Math.cos(a)*SZ*1.1)}px;--dy:${Math.round(Math.sin(a)*SZ*1.1)}px;animation-delay:${quick?0:.12}s`,900);g.textContent=d[2]}}
 function procChip(d,at){procMark(d,at,null,'#ff5fa2',true)}
 /* ---------- Today's picks: a rotating gear offer that scales with the player ---------- */
@@ -4907,8 +4953,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.43.4';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.44';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.44','Update',['<b>New sounds, picked by Nateriffik on the sound board:</b> a wobble for swaps that don\'t work, a power-up when you make a special sweet, a sparkle for Sprinkles, a sad trombone when you\'re out of moves and a crisp click on buttons.','<b>Every special has its own sound that fits its animation:</b> fizz sweets zip, bubble sweets pop and boom, and jawbreakers shimmer. Each big combo has its own sound too (Candy storm, Golden jawbreaker, Sugar Cross, Mega bubble, Fizz cross).','<b>Sounds for the newer animations:</b> each big-move board effect (light rays, shock rings, sparkle shower, candy burst, rainbow sweep), the Sugar Crush title, Lucky boards, all six celebration styles, all six ways praise words pop in, and gear effects firing.','<b>Winning a level</b> now plays one of four victory tunes, taking turns.']],
  ['1.43.4','Patch',['<b>Fixed the music and sound buttons:</b> music no longer keeps playing after you turn it off quickly, and tapping the music button while all sound is muted now turns music (and sound) back on instead of seeming to do nothing.']],
  ['1.43.3','Patch',['<b>Reports are private to the creator.</b> The feedback inbox now opens only for the one account it\'s locked to, not for a profile name or the admin code. The first time Nateriffik opens it, the game asks to lock it to his signed-in account.','Everyone else sees only their own reports under My reports, with their status and any reply.','<b>Delete reports:</b> each report has a 🗑️ Delete button, and "Clear finished" removes everything marked Fixed or Not planned.','The full version number (like Beta v1.43.3) now shows at the bottom of the main menu, at the top of Settings, in the pause menu and on the report form.']],
  ['1.43.2','Patch',['<b>Move the 🐞 tab:</b> drag it up, down or to the other side of the screen. It snaps to the nearest edge and stays where you put it. A quick tap still opens the report form.']],
@@ -5713,7 +5760,7 @@ function startGame(i){
     try{gearStrip(d)}catch(e){console.error('strip',e)}
     try{ui.cwTold=0;exitBar(d);carWarn()}catch(e){console.error('lv',e)}
     if(!ui.lucky&&isUnl('streak')&&S.streak>0&&d.tier!=='boss'&&!d.special&&!ui.race)praise(`🔥 Sugar streak ×${S.streak}`,['','1 fizz sweet','2 fizz sweets','fizz + bubble sweet'][S.streak]+' to start');
-    if(ui.lucky){praise('🍀 Lucky board!','4 free specials to start');try{fanfare()}catch(e){}}
+    if(ui.lucky){praise('🍀 Lucky board!','4 free specials to start');try{SND.lucky()}catch(e){}try{fanfare()}catch(e){}}
     if(!S.peekTip && S.tips && E.state()===G && $('game').classList.contains('on')){
       S.peekTip=1;save();
       toast('Tip: press and hold any button to see what it does.');
@@ -5813,13 +5860,13 @@ function arcs(x,y,targets,col){const C=['#ff3d5e','#ffd21f','#36cf57','#2f8cff',
   fxL.appendChild(svg);setTimeout(()=>svg.remove(),700)}
 function slowmo(){if(S.reduce)return;board.classList.add('slowmo');setTimeout(()=>board.classList.remove('slowmo'),650)}
 const CBE={golden:'🟡✨',storm:'🌈🌈',bh:'💣➕',bv:'💣➕',bb:'💣💣',hh:'➖➕',hv:'➖➕',vv:'➖➕'};
-function crushTitle(){const w=$('bwrap');if(!w||S.reduce)return;const o=document.createElement('div');o.className='cbanner crushb';o.innerHTML='<i class="cbr"></i><b>Sugar Crush!</b>';w.appendChild(o);setTimeout(()=>o.remove(),1500)}
+function crushTitle(){try{SND.crush()}catch(e){}const w=$('bwrap');if(!w||S.reduce)return;const o=document.createElement('div');o.className='cbanner crushb';o.innerHTML='<i class="cbr"></i><b>Sugar Crush!</b>';w.appendChild(o);setTimeout(()=>o.remove(),1500)}
 function comboBanner(a,nm){const w=$('bwrap');if(!w||S.reduce)return;const o=document.createElement('div');o.className='cbanner';o.innerHTML=`<i class="cbr"></i><span class="cbe">${CBE[a]||'💥'}</span><b>${esc(nm)}</b>`;w.appendChild(o);setTimeout(()=>o.remove(),1500);
   const r=document.createElement('i');r.className='cbring';w.appendChild(r);setTimeout(()=>r.remove(),900);S.cbSeen=S.cbSeen||{};if(!S.cbSeen[a]){S.cbSeen[a]=1;save();setTimeout(()=>toast(`✨ New combo found: ${nm}`),1300)}}
 /* v1.43: praise words come in with a different move each time, never the same twice in a row */
 const PSTY=['pv1','pv2','pv3','pv4','pv5','pv6'];let pLast='';
-function praise(t,sub,sty){tone(1175,.09,'sine',.045);tone(1760,.12,'sine',.04,.06);const p=$('praise');p.innerHTML='';
-  if(!sty){const o=PSTY.filter(x=>x!==pLast);sty=o[Math.floor(Math.random()*o.length)]}pLast=sty;
+function praise(t,sub,sty){const p=$('praise');p.innerHTML='';
+  if(!sty){const o=PSTY.filter(x=>x!==pLast);sty=o[Math.floor(Math.random()*o.length)]}pLast=sty;try{SND.pv[sty](typeof t==='string'?t.length:6)}catch(e){}
   if(sty==='pv6'&&typeof t==='string'&&t.length<24){const w=document.createElement('span');w.className='pw';[...t].forEach((ch,i)=>{const c=document.createElement('i');c.textContent=ch===' '?'\u00a0':ch;c.style.animationDelay=(i*.045)+'s';w.appendChild(c)});p.appendChild(w)}else p.append(t);
   if(sub){const s=document.createElement('small');s.textContent=sub;p.appendChild(s)}PSTY.forEach(c=>p.classList.remove(c));p.classList.remove('show');void p.offsetWidth;p.classList.add('show',sty)}
 /* big moves get a board effect too, picked from five, never the same twice in a row */
@@ -5828,7 +5875,7 @@ function goodFX(n){if(S.reduce||ui.replay)return;const w=$('bwrap');if(!w)return
   const one=k=>{const e=document.createElement('div');e.className='gfx g-'+k;
     if(k==='rain'){for(let i=0;i<14;i++){const s=document.createElement('i');s.textContent=['✨','⭐','💫'][i%3];s.style.left=(4+Math.random()*92)+'%';s.style.animationDelay=(Math.random()*.5)+'s';e.appendChild(s)}}
     if(k==='burst'){const E=['🍬','🍭','🧁','🍩','🍪','🍒'];for(let i=0;i<12;i++){const s=document.createElement('i');s.textContent=E[i%E.length];const a=i/12*6.283;s.style.setProperty('--dx',Math.round(Math.cos(a)*150)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*150)+'px');e.appendChild(s)}}
-    w.appendChild(e);setTimeout(()=>e.remove(),1500)};
+    w.appendChild(e);setTimeout(()=>e.remove(),1500);try{SND[k]&&SND[k]()}catch(_){}};
   one(pick());if(n>=7){setTimeout(()=>one(pick()),350)}}
 const TAUNTS={frost:["Frosting for everyone!","Brrr-ick wall!"],caramel:["More caramel!","Stuck yet?"],freeze:["Freeze!","Chill out, chef!"],bomb:["Tick, tock!","Here's a present!"],citadel:["Fizz and boom!","Sour surprise!"]};
 let tauntT;function taunt(act){const e=$('taunt');e.innerHTML=`<svg viewBox="0 0 120 150">${A.CHAR.baron('laugh')}</svg><div>${esc(TALK.baron(act))}</div>`;e.classList.add('on');clearTimeout(tauntT);tauntT=setTimeout(()=>e.classList.remove('on'),1600)}
@@ -5893,7 +5940,7 @@ SS.view={
     if(n==='combo'&&a>=2)comboFX(a);
     if(n==='combo'&&a>=2){const cp=Object.values(ACTIVE).flatMap(c=>c.praise);const pw=cp.length?cp[Math.floor(Math.random()*cp.length)]:PRAISE[Math.min(a,6)];praise(pw);if(ACTIVE.ASB)chime();if(ACTIVE.BVB)buzzSnd()}
     else if(n==='fusion'){praise('✨ FUSION!',a);[784,1047,1319,1568].forEach((f,k)=>tone(f,.08,'triangle',.05,k*.05));buzz(40);S.st.fusions=(S.st.fusions||0)+1;if(!S.badges.fusion)award('fusion');setTimeout(()=>teach('fusion'),900)}
-    else if(n==='bigcombo'){const nm={golden:'Golden jawbreaker!',storm:'Candy storm!',bh:'Sugar Cross!',bv:'Sugar Cross!',bb:'Mega bubble!',hh:'Fizz cross!',hv:'Fizz cross!',vv:'Fizz cross!'}[a]||'Mega combo!';praise(nm);comboBanner(a,nm);if(a==='bh'||a==='bv')SFX.cross();slowmo();flash();shake(8);buzz(80);if(a==='storm'&&ui.att)ui.att.storm=true}
+    else if(n==='bigcombo'){const nm={golden:'Golden jawbreaker!',storm:'Candy storm!',bh:'Sugar Cross!',bv:'Sugar Cross!',bb:'Mega bubble!',hh:'Fizz cross!',hv:'Fizz cross!',vv:'Fizz cross!'}[a]||'Mega combo!';praise(nm);comboBanner(a,nm);try{({golden:SND.golden,storm:SND.storm,bh:SND.sugarCross,bv:SND.sugarCross,bb:SND.megaBubble,hh:SND.fizzCross,hv:SND.fizzCross,vv:SND.fizzCross}[a]||SND.storm)();sfxT.fireFizz=sfxT.fireBubble=sfxT.fireJaw=performance.now()+600}catch(e){}slowmo();flash();shake(8);buzz(80);if(a==='storm'&&ui.att)ui.att.storm=true}
     else if(n==='softboom'){praise('Boom!','−'+a+' moves');buzz(120)}
     else if(n==='bossAct'){taunt(a);if(ui.att)ui.att.acts++}
     else if(n==='shuffle')praise('No moves','Shuffling…');
@@ -6024,7 +6071,7 @@ function progressErrands(G,won,st){let done=0;for(const e of S.errands){if(e.don
 /* v1.40: celebrations rotate between six styles (never the same twice in a row) and don't stack */
 const CF_STY=['paper','candy','sprinkle','stars','ribbon','bubbles'];let cfLast='',cfT=0;
 function confetti(n=70,sty){const box=$('confetti');if(!box)return;const now=Date.now();if(now-cfT<2500&&!sty)return;cfT=now;
-  if(!sty){const opts=CF_STY.filter(x=>x!==cfLast);sty=opts[Math.floor(Math.random()*opts.length)]}cfLast=sty;
+  if(!sty){const opts=CF_STY.filter(x=>x!==cfLast);sty=opts[Math.floor(Math.random()*opts.length)]}cfLast=sty;try{SND.cf[sty]&&SND.cf[sty]()}catch(e){}
   const C=['#ff3d5e','#ffd21f','#36cf57','#2f8cff','#a64dff','#ff8a1f','#fff'],E=['🍬','🍭','🧁','🍩','🍪','🍫','🍒'],R=()=>Math.random();
   const k={paper:1,candy:.35,sprinkle:1.2,stars:.4,ribbon:.25,bubbles:.45}[sty]||1,m=Math.max(6,Math.round(n*k));
   for(let i=0;i<m;i++){const e=document.createElement('i');e.className='cf-'+sty;let css=`--rt:${R()*720-360}deg;--dx:${R()*120-60}px;animation-delay:${R()*(sty==='stars'?.25:.8)}s;`;
@@ -6048,7 +6095,7 @@ async function finale(G,boss){
   const word=boss?'Baron defeated!':G.moves===0&&!G.conts?'Clutch!':'Level complete!';
   o.innerHTML=`<div class="rays"></div><div class="ld"><b>${[...word].map((ch,i)=>`<span style="animation-delay:${.05*i}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</b></div>`;
   o.onclick=()=>{skip=true};wrap.appendChild(o);
-  buzz([30,40,30]);[523,659,784,1047].forEach((f,j)=>tone(f,.16,'triangle',.1,j*.09));
+  buzz([30,40,30]);winSound();
   const pcs=[];G.grid.forEach((row,r)=>row.forEach((x,c)=>{if(x&&x.el)pcs.push([r,c,x.el])}));
   if(!S.reduce)pcs.forEach(([r,c,el])=>el.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-14%) scale(1.12)'},{transform:'translateY(0) scale(1)'}],{duration:420,delay:(r+c)*45,easing:'ease-out'}));
   await sleep(skip?0:1100);
@@ -6323,7 +6370,7 @@ function tierFx(el,bi){const st=el.querySelector('.cstage');
 function leak(el,n){if(S.reduce)return;const st=el.querySelector('.cstage');if(!st)return;const G=(el.dataset.g||'').split(',').filter(Boolean);for(let k=0;k<n;k++){const p=document.createElement('i');p.className='cpt'+(G.length&&k%2?' cg':'');if(G.length&&k%2)p.textContent=G[k%G.length];const a=Math.random()*Math.PI*2,d=60+Math.random()*120;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-40+'px');p.style.animationDelay=Math.random()*.15+'s';st.appendChild(p);setTimeout(()=>p.remove(),1300)}}
 function smoke(el){const st=el.querySelector('.cstage');for(let k=0;k<14;k++){const p=document.createElement('i');p.className='csmoke';p.style.left=30+Math.random()*40+'%';p.style.animationDelay=Math.random()*.5+'s';st.appendChild(p);setTimeout(()=>p.remove(),2200)}}
 /* ---------- bad moments ---------- */
-function sadTrombone(){[392,370,349,311].forEach((f,k)=>{tone(f,k===3?.6:.22,'sawtooth',.035,k*.26);tone(f/2,k===3?.6:.22,'triangle',.05,k*.26)})}
+function sadTrombone(){return SND.sad();[392,370,349,311].forEach((f,k)=>{tone(f,k===3?.6:.22,'sawtooth',.035,k*.26);tone(f/2,k===3?.6:.22,'triangle',.05,k*.26)})}
 function gloom(ms){if(S.reduce)return;const g=document.createElement('div');g.className='gloom';document.body.appendChild(g);setTimeout(()=>g.classList.add('out'),ms||900);setTimeout(()=>g.remove(),(ms||900)+500)}
 function heartBreak(){const h=document.createElement('div');h.className='hbreak';h.innerHTML=`<svg viewBox="0 0 100 90"><g class="hl"><path d="M50 84L12 46C0 34 4 12 24 10c12-1 20 6 26 14l-6 12 8 10-6 12 4 20z" fill="#ff4f7a" stroke="#c2185b" stroke-width="3"/></g><g class="hr"><path d="M50 84l-4-20 6-12-8-10 6-12c6-8 14-15 26-14 20 2 24 24 12 36z" fill="#ff4f7a" stroke="#c2185b" stroke-width="3"/></g></svg><b>−1 ❤️</b>`;document.body.appendChild(h);
   setTimeout(()=>{h.classList.add('crack');tone(1200,.05,'square',.04);tone(900,.06,'square',.04,.05);buzz([30,30,60])},450);setTimeout(()=>{h.classList.add('fall');tone(200,.35,'triangle',.06)},900);setTimeout(()=>h.remove(),2100)}
@@ -6822,7 +6869,7 @@ document.addEventListener('pointermove',e=>{if(lp&&!lp.done&&e.pointerId===lp.id
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(lp&&e.pointerId!==lp.id)return;if(lp){clearTimeout(lp.r0);lp.rg.remove();if(!lp.done)clearTimeout(lp.t)}lp=null},true));
 document.addEventListener('click',e=>{if(lpEat&&Date.now()-lpEat<900&&!e.target.closest('#peek')){e.preventDefault();e.stopPropagation();lpEat=0}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act],[data-tip]'))e.preventDefault()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.closest('#comic')||b.disabled)return;if(b.dataset.need&&b.getAttribute('aria-disabled')==='true'&&!['lup'].includes(b.dataset.act)){toast(`You need ${b.dataset.need} more to buy this.`);b.classList.remove('needshk');void b.offsetWidth;b.classList.add('needshk');buzz&&buzz(30);return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.closest('#comic')||b.disabled)return;if(!b.closest('#board')&&!['mtog','qtog','tog'].includes(b.dataset.act)){const n=performance.now();if(n-(sfxT.click||0)>60){sfxT.click=n;SND.click()}}if(b.dataset.need&&b.getAttribute('aria-disabled')==='true'&&!['lup'].includes(b.dataset.act)){toast(`You need ${b.dataset.need} more to buy this.`);b.classList.remove('needshk');void b.offsetWidth;b.classList.add('needshk');buzz&&buzz(30);return}
   ui.mTap=!!b.closest('#mbody');ui.curAct={a:b.dataset.act,ds:{...b.dataset}};try{act(b.dataset.act,b.dataset,b)}finally{ui.mTap=false;ui.curAct=null}});
 
 /* ===================== Collection, daily sweet, weekly challenge, outfit buffs, star chests, Cake Stack ===================== */
