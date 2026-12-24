@@ -1385,7 +1385,7 @@ body:has(#game.on) #fbTab,body:has(#bake.on) #fbTab,body:has(#modal.on) #fbTab,b
 .flbar b{flex:1;text-align:center;font-size:17px}.flback{background:rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:7px 12px;font-weight:700;font-size:14px}
 .flspr{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.18);border-radius:12px;padding:5px 10px;font-weight:700}.flspr svg{width:20px;height:20px}
 .flwrap{flex:1;position:relative}#flFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1d1830}
-body:has(#famlife.on) #fbTab{z-index:60}
+body:has(#famlife.on) #fbTab{z-index:60}body:has(#famlife.on) #modal{z-index:58;position:fixed}body:has(#famlife.on) #toast{z-index:59;position:fixed}
 /* Settings v1.46: tabs and tidy rows */
 .stabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f6ecf4;border-radius:14px;padding:4px;margin:6px 0 10px;position:sticky;top:0;z-index:2}
 .stabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:11px;font-size:12px;font-weight:700;color:#8a6a86}
@@ -5073,8 +5073,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.50.2';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.51.1';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.51.1','Patch',['Fixed: the 🐞 bug button didn\'t work inside FamLife. The report window opened behind FamLife where you couldn\'t see it. Pop-ups and messages from Sweet Swap now show on top of FamLife too.']],
  ['1.50.2','Patch',['<b>FamLife sales deliver themselves:</b> when someone says yes to your offer, the piece shows up in a box by your front door with a message, instead of waiting in your Mail for you to collect.','Anything already sold to you before this update is still in your FamLife Mail. Tap Keep it and it goes to your Storage.']],
  ['1.51','FamLife update',['<b>Pick up your fammy!</b> In FamLife, press on your fammy and drag. They lift up with their legs dangling and swing along behind your finger. Let go to drop them.','<b>Things to try while holding them:</b> flick to throw (they land dizzy, seeing stars), shake side to side, swirl in circles to spin them, lift them high, or just hold still for a while...','<b>Where you drop them matters:</b> on a chair, sofa or bed they sit or lie down, on another fammy they hug, and on the dance floor they dance.','<b>Fammies walk better:</b> real steps with their knees coming up, a little bounce and sway, and calmer arms. No more sliding around.']],
  ['1.50.1','Patch',['<b>Gifts to someone who\'s offline</b> wait in their mailbox, and now it says so when you send them.','When you come back, everything that arrived while you were away shows up together in one <b>📬 While you were away</b> pop-up, instead of quick messages that were easy to miss.']],
@@ -7341,7 +7342,7 @@ window.__errs=window.__errs||[];window.addEventListener('error',e=>{try{window._
 const FBK={bug:['🐞','Bug','Something broke or acted wrong'],idea:['💡','Idea','Something you wish the game had'],confused:['😕','Confusing','Something hard to understand'],love:['❤️','Love it','Something you really like'],auto:['🤖','Auto','Found by the game itself']};
 const FBSEV=[['minor','Small thing'],['annoying','Annoying'],['broken','Can\'t keep playing']];
 function whereNow(){const sc=(document.querySelector('.screen.on')||{}).id||'?',G=E.state(),inLv=G&&!G.over&&$('game').classList.contains('on');const m=document.querySelector('#modal.on h2');
-  return inLv?`In a level: ${lvlName(G.def)} (moves left ${G.moves})`:({home:'Home screen',map:'Map',shop:'Shop',kitchen:'Kitchen',wardrobe:'Wardrobe',together:'Together',bake:'Café',game:'Level screen'}[sc]||sc)+(m&&!ui.fbOpen?` · "${m.innerText.slice(0,40)}" open`:'')}
+  return inLv?`In a level: ${lvlName(G.def)} (moves left ${G.moves})`:({home:'Home screen',map:'Map',shop:'Shop',kitchen:'Kitchen',wardrobe:'Wardrobe',together:'Together',bake:'Café',game:'Level screen',famlife:'FamLife'}[sc]||sc)+(m&&!ui.fbOpen?` · "${m.innerText.slice(0,40)}" open`:'')}
 function reportModal(msg){const f=ui.fb||(ui.fb={k:'bug',sev:'annoying',text:'',expect:'',data:true,where:whereNow()});ui.fbOpen=1;
   const top=(isCreator()?`<button class="fbtop" data-act="fbinbox">📥 <span>Your inbox</span>${ui.fbNew?`<i class="fbn in">${ui.fbNew}</i>`:'<small>Nothing new</small>'}</button>`:'')+(ui.fbUpd?`<button class="fbtop" data-act="fbmine">📬 <span>Your reports have news</span><i class="fbn in">${ui.fbUpd}</i></button>`:'');
   modal(`<h2>Report a problem or share an idea</h2>${top}<p class="small">It goes straight to Nateriffik, who makes the game. You can see what happens to it under <b>My reports</b>.</p>
