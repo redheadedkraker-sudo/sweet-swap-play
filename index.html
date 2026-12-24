@@ -1475,6 +1475,7 @@ body:has(#game.on) #chatBtn,body:has(#bake.on) #chatBtn{display:none!important}
 .chform{display:flex;gap:6px;padding:8px 10px 10px}.chform input{flex:1;min-width:0;border:2px solid #ead8e4;border-radius:12px;padding:9px 12px;font:inherit;font-size:16px}
 .chform button{padding:0 16px;border-radius:12px;background:#ff5c8a;color:#fff;font-weight:800}
 .chnote{margin:0;padding:12px;text-align:center;color:#6a5a68;font-size:14px}
+.awayl{display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left}.awayi{display:flex;align-items:center;gap:10px;background:#fff6fb;border-radius:12px;padding:8px 10px}.awayi span{font-size:26px}.awayi div{font-size:14.5px}
 /* Together sign-in (Claude) */
 #mpcount .mpgoal{display:block;max-width:300px;margin:10px auto 0;font-style:normal;font-size:15px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 body:has(#game.on) #mprace:not(.done) .rt{color:#c2187f}
@@ -5072,8 +5073,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.50';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.50.1';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.50.1','Patch',['<b>Gifts to someone who\'s offline</b> wait in their mailbox, and now it says so when you send them.','When you come back, everything that arrived while you were away shows up together in one <b>📬 While you were away</b> pop-up, instead of quick messages that were easy to miss.']],
  ['1.50','Update',['<b>Family chat, in real time!</b> Tap 💬 on the left edge to chat with the family from anywhere, even inside FamLife. New messages pop up in the corner and fade away, and the 💬 shows how many you haven\'t read.','Quick buttons for gg, Nice!, Help me!, brb and more. Tap ▾ to tuck the chat away.','During a level, messages don\'t pop up over your board. Read them from the pause menu, or turn pop-ups on in Settings → Sound → Family.','Only signed-in family can chat. There\'s a gentle word filter and a little slow-down so nobody floods it.']],
  ['1.49.1','Patch',['<b>Fewer repeated notices:</b> new reports and replies now show as a small number on the 🐞 button, instead of a banner plus a line in the waiting list.','For Nateriffik: the home screen shows new reports by type (🐞 bugs, 🤖 auto, 💡 ideas), and it clears once you\'ve opened the inbox. The inbox is at the top of the 🐞 menu.','The feedback inbox is tidier: one line per report, tap to open it, with status buttons and replies inside.','The version number now shows in fewer places: on the home title, in Settings and in About.','Admin panel (for Nateriffik): reset the weekly boss, this week\'s leaderboard, the family goal, today\'s team challenge or the Lately feed.']],
  ['1.49','FamLife update',['<b>Decorating in FamLife is much freer:</b> pieces move in finer steps, and the new arrow buttons nudge the piece you\'re holding a tiny bit at a time. Chairs can tuck partway under tables.','<b>Turning a piece keeps it in place.</b> It only shifts a little if it has to, and if there\'s no room it tells you instead of sliding across the room.','<b>More things fit on tables, dressers, desks and counters:</b> TVs, plants, cacti, fish tanks, gumball machines and chocolate fountains, along with the little things.','<b>Sell anything:</b> hold a placed piece and tap Sell, or sell from Storage. You get 70% back. Pricey things ask first.','<b>Buying asks first</b> ("Buy it?"), so no more surprise purchases.','Fixed: tapping a piece in Storage quickly could place extra copies you didn\'t own.','Fixed: sitting on a chair popped up a menu, and tapping away from it made you stand up. Now you just sit. Tap the seat again for its options.','The bug report button now shows inside FamLife too.']],
@@ -9201,12 +9203,17 @@ function booth(){const b=B();const list=people.length?people:[{id:myId(),name:my
   try{B().tone(1200,.05,'square',.04)}catch(_){}}
 
 /* ---------- gifts ---------- */
-function giftHeart(to){const L=dayLog();if(L.h[to]){toast('You already sent them a heart today.');return}L.h[to]=1;B().save();out({k:'gift',to,g:'heart',gid:myId()+Date.now()},to);toast(`💗 Heart sent to ${nameOf(to)}!`);questP('gifts',1);profModal(to)}
+const awayNote=to=>people.some(p=>p.id===to)?'':` They're offline, so it's waiting in their mailbox.`;
+/* gifts that waited in the mailbox are shown together in one "While you were away" pop-up */
+let awayList=[],awayT=0;
+function awayShow(){if(!awayList.length)return;if(busy()||$('modal')&&$('modal').classList.contains('on')||document.getElementById('intro')){awayT=setTimeout(awayShow,1500);return}
+  const L=awayList.splice(0),b=B();b.modal(`<h3>📬 While you were away</h3><h2>You got ${L.length===1?'a gift':L.length+' gifts'}!</h2><div class="awayl">${L.map(x=>`<div class="awayi"><span>${x.ic}</span><div><b>${esc(x.who)}</b> sent you ${esc(x.txt)}</div></div>`).join('')}</div><p class="small">Already added to your game. 💞</p><div class="acts"><button class="btn green" data-act="close">Thanks!</button></div>`);try{b.confetti(30)}catch(_){}}
+function giftHeart(to){const L=dayLog();if(L.h[to]){toast('You already sent them a heart today.');return}L.h[to]=1;B().save();out({k:'gift',to,g:'heart',gid:myId()+Date.now()},to);toast(`💗 Heart sent to ${nameOf(to)}!${awayNote(to)}`);questP('gifts',1);profModal(to)}
 function giftSpr(to,n){const L=dayLog(),s=S(),sent=L.s[to]||0;if(sent+n>100){toast(`You can send up to 100 Sprinkles to each person a day (${100-sent} left).`);return}if(s.spr<n){toast('Not enough Sprinkles.');return}
-  s.spr-=n;L.s[to]=sent+n;B().save();B().chips();out({k:'gift',to,g:'spr',n,gid:myId()+Date.now()},to);toast(`🍬 ${n} Sprinkles sent to ${nameOf(to)}!`);questP('gifts',1);profModal(to)}
+  s.spr-=n;L.s[to]=sent+n;B().save();B().chips();out({k:'gift',to,g:'spr',n,gid:myId()+Date.now()},to);toast(`🍬 ${n} Sprinkles sent to ${nameOf(to)}!${awayNote(to)}`);questP('gifts',1);profModal(to)}
 function giftBox(to){const L=dayLog();if(L.x[to]){toast('One mystery gift per person a day.');return}L.x[to]=1;B().save();
   const r=Math.random();let g;if(r<.5)g={g:'spr',n:30+Math.floor(Math.random()*6)*10};else if(r<.75){g={g:'item',it:rnd(['hammer','shuffle','swap','plus3'])}}else if(r<.93)g={g:'crys',n:1+Math.floor(Math.random()*3)};else g={g:'heart'};
-  out(Object.assign({k:'gift',to,box:1,gid:myId()+Date.now()},g),to);toast(`🎁 Mystery gift sent to ${nameOf(to)}!`);questP('gifts',1);profModal(to)}
+  out(Object.assign({k:'gift',to,box:1,gid:myId()+Date.now()},g),to);toast(`🎁 Mystery gift sent to ${nameOf(to)}!${awayNote(to)}`);questP('gifts',1);profModal(to)}
 /* quiet while playing: other people's gifts, thanks, emotes, shouts, joins and leaves wait until your level or café shift ends,
    then arrive as one short summary. Versus matches still show what matters to the match. */
 const playing=()=>{const b=B(),g=GS();return !!(b.ui.att&&g&&!g.over)||!!(window.CAFE2&&CAFE2.running())};
@@ -9224,6 +9231,7 @@ function gotGift(m){const s=S(),b=B(),who=nameOf(m.from),seen=(me().seen=me().se
   else if(m.g==='crys'){const n=Math.max(0,Math.min(3,m.n|0));s.crys=(s.crys||0)+n;txt=n+' Sugar crystal'+(n>1?'s':'');ic='💎'}
   else if(m.g==='item'&&b.ITEMS[m.it]){b.gainItem(m.it,1);txt='a '+b.ITEMS[m.it].name;ic='🧰'}
   b.save();b.chips();out({k:'thx'},m.from);
+  if(m.viaMail&&Date.now()-(+m.t||Date.now())>20000){awayList.push({ic,who,txt});clearTimeout(awayT);awayT=setTimeout(awayShow,1800);return}
   if(m.box&&!busy())cer({kind:'fgift',kicker:`Gift from ${who}`,items:[{html:`<span style="font-size:54px">${ic}</span>`,t:txt.replace(/^a /,'').replace(/^\w/,c=>c.toUpperCase()),rar:m.g==='crys'?'R':'U',sub:'Sent with love 💞'}]});
   else{const p=playing();soc(`${m.viaMail?'📬 You\'ve got mail! ':''}${ic} ${who} sent you ${txt}!`);if(!p)try{b.confetti(25)}catch(_){}}}
 
