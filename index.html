@@ -1455,6 +1455,26 @@ body:has(#famlife.on) #fbTab{z-index:60}
 .fbact{display:flex;align-items:center;justify-content:space-between;margin:4px 0}.fbsts{display:flex;gap:4px}.fbsts button,.fbtrash{width:40px;height:36px;border-radius:10px;background:#f6f0f5;font-size:17px}.fbsts button.on{background:#ffe3f0;box-shadow:inset 0 0 0 2px #ff8ab8}
 .fbrep{display:flex;gap:6px;margin-top:4px}.fbrep input{flex:1;min-width:0;border:1.5px solid #ead8e4;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}.fbrep button{padding:0 14px;border-radius:10px;background:#ff5c8a;color:#fff;font-weight:700}
 .fbempty{text-align:center;padding:20px 0}
+/* family chat v1.50 */
+#chatBtn{position:fixed;left:0;top:72%;z-index:62;width:42px;height:44px;border:0;border-radius:0 14px 14px 0;background:rgba(255,255,255,.92);box-shadow:2px 3px 10px rgba(0,0,0,.18);font-size:20px;padding:0}
+#chatBtn.on{background:#ffe3f0}#chatBtn.under{z-index:30}
+#chatBtn .chn{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff3d5e;color:#fff;font:800 11px/18px Fredoka,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2px #fff}
+body:has(#game.on) #chatBtn,body:has(#bake.on) #chatBtn{display:none!important}
+#chatFeed{position:fixed;left:48px;bottom:calc(22% + 10px);z-index:61;display:flex;flex-direction:column;gap:4px;max-width:min(78vw,340px);pointer-events:auto}
+.chm.pop{background:rgba(30,12,36,.72);color:#fff;border-radius:12px;padding:5px 10px;font-size:13.5px;line-height:1.3;animation:chin .25s ease-out;transition:opacity .6s,transform .6s;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.chm.pop b{filter:brightness(1.6)}.chm.pop.out{opacity:0;transform:translateX(-12px)}@keyframes chin{from{opacity:0;transform:translateX(-14px)}}
+#chatPanel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:63;max-width:440px;height:min(56vh,460px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden;animation:chup .22s ease-out}
+#chatPanel[hidden]{display:none}@keyframes chup{from{transform:translateY(30px);opacity:0}}
+.chhead{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(#ff7fb0,#e0567a);color:#fff}.chhead b{flex:1;font-size:16px}
+#chClose{width:36px;height:32px;border-radius:10px;background:rgba(255,255,255,.25);color:#fff;font-size:18px}
+.chlist{flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:4px;text-align:left;-webkit-overflow-scrolling:touch}
+.chlist .chm{font-size:14.5px;line-height:1.35;color:#2a1a28;word-wrap:break-word}.chlist .chm time{font-size:10.5px;color:#b0a0ae;margin-left:6px}.chlist .chm.me span{color:#5a3a58}
+.chempty{color:#9a8a98;text-align:center;margin:auto}
+.chquick{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-top:1px solid #f3e6ef;scrollbar-width:none}.chquick::-webkit-scrollbar{display:none}
+.chquick button{flex:none;padding:6px 10px;border-radius:99px;background:#f6ecf4;color:#6a3a64;font-weight:700;font-size:13px}
+.chform{display:flex;gap:6px;padding:8px 10px 10px}.chform input{flex:1;min-width:0;border:2px solid #ead8e4;border-radius:12px;padding:9px 12px;font:inherit;font-size:16px}
+.chform button{padding:0 16px;border-radius:12px;background:#ff5c8a;color:#fff;font-weight:800}
+.chnote{margin:0;padding:12px;text-align:center;color:#6a5a68;font-size:14px}
 /* Together sign-in (Claude) */
 #mpcount .mpgoal{display:block;max-width:300px;margin:10px auto 0;font-style:normal;font-size:15px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 body:has(#game.on) #mprace:not(.done) .rt{color:#c2187f}
@@ -5052,8 +5072,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.49.1';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.50';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.50','Update',['<b>Family chat, in real time!</b> Tap 💬 on the left edge to chat with the family from anywhere, even inside FamLife. New messages pop up in the corner and fade away, and the 💬 shows how many you haven\'t read.','Quick buttons for gg, Nice!, Help me!, brb and more. Tap ▾ to tuck the chat away.','During a level, messages don\'t pop up over your board. Read them from the pause menu, or turn pop-ups on in Settings → Sound → Family.','Only signed-in family can chat. There\'s a gentle word filter and a little slow-down so nobody floods it.']],
  ['1.49.1','Patch',['<b>Fewer repeated notices:</b> new reports and replies now show as a small number on the 🐞 button, instead of a banner plus a line in the waiting list.','For Nateriffik: the home screen shows new reports by type (🐞 bugs, 🤖 auto, 💡 ideas), and it clears once you\'ve opened the inbox. The inbox is at the top of the 🐞 menu.','The feedback inbox is tidier: one line per report, tap to open it, with status buttons and replies inside.','The version number now shows in fewer places: on the home title, in Settings and in About.','Admin panel (for Nateriffik): reset the weekly boss, this week\'s leaderboard, the family goal, today\'s team challenge or the Lately feed.']],
  ['1.49','FamLife update',['<b>Decorating in FamLife is much freer:</b> pieces move in finer steps, and the new arrow buttons nudge the piece you\'re holding a tiny bit at a time. Chairs can tuck partway under tables.','<b>Turning a piece keeps it in place.</b> It only shifts a little if it has to, and if there\'s no room it tells you instead of sliding across the room.','<b>More things fit on tables, dressers, desks and counters:</b> TVs, plants, cacti, fish tanks, gumball machines and chocolate fountains, along with the little things.','<b>Sell anything:</b> hold a placed piece and tap Sell, or sell from Storage. You get 70% back. Pricey things ask first.','<b>Buying asks first</b> ("Buy it?"), so no more surprise purchases.','Fixed: tapping a piece in Storage quickly could place extra copies you didn\'t own.','Fixed: sitting on a chair popped up a menu, and tapping away from it made you stand up. Now you just sit. Tap the seat again for its options.','The bug report button now shows inside FamLife too.']],
  ['1.48.1','Patch',['Sweet secrets fixes: the little "Secret found" message showed computer code instead of words, and a secret could cover up the Six of a kind bonus before you saw it. Now each reward waits its turn.']],
@@ -6766,13 +6787,13 @@ function audioHTML(ret){const sl=(k,v)=>`<input type="range" class="vol" min="0"
   <div class="aurow"><span class="aul">${ico('i-music')}Music</span>${sl('mvol',S.mvol)}<button class="sw ${S.music!==false&&S.sound!==false?'on':''}" data-act="tog" data-k="music" data-ret="${ret}" aria-label="Music on or off"></button></div>
   <div class="aurow"><span class="aul">${ico('i-sound')}Sounds</span>${sl('svol',S.svol)}<button class="sw ${S.sound?'on':''}" data-act="tog" data-k="sound" data-ret="${ret}" aria-label="Sound effects on or off"></button></div>
   <div class="aurow"><span class="aul">${ico('i-leaf')}Battery saver</span><small class="aud">Fewer effects, smoother on older phones</small><button class="sw ${S.reduce?'on':''}" data-act="tog" data-k="reduce" data-ret="${ret}" aria-label="Battery saver on or off"></button></div></div>`}
-function pauseMenu(){const G=E.state();if(!G||G.over)return;modal(`<h2>Paused</h2><p>${ui.att&&ui.att.moved?(has('noHeart')?'Leaving now counts as a loss (Queen Mode: no heart lost).':'Leaving now counts as a loss and costs a heart.'):'You haven\'t moved yet, so leaving is free.'}</p>${audioHTML('pause')}<div class="acts two"><button class="btn ghost" data-act="quit">Leave</button><button class="btn green" data-act="close">Keep playing</button></div><button class="btn blue rsb" data-act="restart">↻ Restart level</button><button class="btn ghost rsb" data-act="report">🐞 Report a problem</button><p style="margin-top:12px"><button class="tiny" data-act="settings">${ico('i-gear')}All settings</button> <button class="tiny" data-act="faq">${ico('i-help')}Help</button> <button class="tiny" data-act="storylog">📜 Story log</button>${isAdmin()?` <button class="tiny" data-act="admin">${ico('i-admin')}Admin</button>`:''}</p>`)}
+function pauseMenu(){const G=E.state();if(!G||G.over)return;modal(`<h2>Paused</h2><p>${ui.att&&ui.att.moved?(has('noHeart')?'Leaving now counts as a loss (Queen Mode: no heart lost).':'Leaving now counts as a loss and costs a heart.'):'You haven\'t moved yet, so leaving is free.'}</p>${audioHTML('pause')}<div class="acts two"><button class="btn ghost" data-act="quit">Leave</button><button class="btn green" data-act="close">Keep playing</button></div><button class="btn blue rsb" data-act="restart">↻ Restart level</button><button class="btn ghost rsb" data-act="chatopen">💬 Family chat${SS.CHAT&&SS.CHAT._unread()?` (${SS.CHAT._unread()} new)`:''}</button><button class="btn ghost rsb" data-act="report">🐞 Report a problem</button><p style="margin-top:12px"><button class="tiny" data-act="settings">${ico('i-gear')}All settings</button> <button class="tiny" data-act="faq">${ico('i-help')}Help</button> <button class="tiny" data-act="storylog">📜 Story log</button>${isAdmin()?` <button class="tiny" data-act="admin">${ico('i-admin')}Admin</button>`:''}</p>`)}
 function settings(){vibState=null;const TABS=[['sound','i-sound','Sound'],['play','i-bolt','Play'],['you','i-style','You'],['help','i-help','Help']];let so=S.setOpen||'sound';if(!TABS.some(t=>t[0]===so))so='sound';
   const row=(act,em,t,sub,cls,extra)=>`<button class="srow ${cls||''}" data-act="${act}" ${extra||''}><span class="em">${em}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span></button>`,
     tg=(k,t,on,act)=>`<button class="set" data-act="${act||'tog'}" ${act?'':`data-k="${k}"`}>${t}<span class="sw ${on?'on':''}"></span></button>`;
   const P={sound:`<div class="sh">Music &amp; sound</div><div class="scard">${audioHTML('settings')}</div>
       <div class="sh">Feel</div><div class="scard">${tg('haptic','Vibration',S.haptic)}${S.haptic?row('vibtest','📳','Test vibration','Tap to feel a buzz'):''}${tg('tips','Tips',S.tips)}${tg('','Gentle reminders',S.nudge!==false,'nudgetog')}</div>${vibOK()?'':`<p class="small vibnote">Your phone isn't letting this window vibrate. This happens inside the Claude app and on iPhones. Open the game file in Chrome on Android to feel vibrations.</p>`}
-      <div class="sh">Family</div><div class="scard">${row('','💞','Together mode settings','Sign-in, connection, who\'s online','','data-mp="settings"')}</div>`,
+      <div class="sh">Family</div><div class="scard">${tg('chatInLevel','Show chat messages during levels',S.chatInLevel)}${row('','💞','Together mode settings','Sign-in, connection, who\'s online','','data-mp="settings"')}</div>`,
     play:`<div class="sh">How you like to play</div>${styleHTML()}`,
     you:`<div class="sh">You</div><div class="scard">${row('profile','🙂','Your profile','Name and picture')}${row('wardrobe','🎨','Pip\'s wardrobe &amp; themes')}${row('locker','🎒','Loot locker','Your gear')}${row('secrets','🍬','Sweet secrets',`${secGot()} of ${secAll()} found`)}</div>
       ${S.codesUnl||isAdmin()?`<div class="sh">Secret stuff</div><div class="scard">${S.codesUnl?row('codes','🔑','Secret codes','','gold'):''}${isAdmin()?row('admin','🛠️','Admin panel'):''}</div>`:''}`,
@@ -6864,6 +6885,7 @@ async function act(a,ds,el){
       if(ui.dt>=5){ui.dt=0;if(!S.codesUnl){S.codesUnl=1;save();fanfare();buzz([40,40,80]);if(!S.reduce)confetti(50);toast('Secret codes unlocked! Find them in Settings.')}else toast('Secret codes are in Settings.')}break}
     case 'hpop':if(Date.now()-(window.__hsSkip||0)<400)break;heroPop(el);break;
     case 'secrets':secretsBook();break;
+    case 'chatopen':closeModal();SS.CHAT&&SS.CHAT.open();break;
     case 'autorep':S.autoRep=S.autoRep===false;save();settings();toast(S.autoRep!==false?'🤖 The game will tell Nateriffik when something breaks.':'Automatic bug reports are off.');break;
     case 'vibtest':{let r=false;try{r=!!navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(r)toast('Buzz sent! If you felt nothing, check your phone\'s Settings → Sound & vibration → Vibration & haptics, and that the phone isn\'t on silent.');else toast('This window can\'t vibrate. Open Sweet Swap from your play link or the offline file in Chrome.');break}
     case 'sectidy':S.hpos={};save();closeModal();renderHero();heroSay('All tidy! Everyone back to their spots.');break;
@@ -7356,7 +7378,7 @@ setInterval(()=>{try{const G=E.state();if(!G||G.over||!$('game').classList.conta
   if(G.busy){ui.busySince=ui.busySince||Date.now();if(Date.now()-ui.busySince>20000){ui.busySince=0;G.busy=false;try{hud()}catch(e){}autoReport('stuck',`level ${G.def.id+1} stayed busy 20s (moves ${G.moves})`);toast('The board got stuck, so it was unstuck. A report was sent.')}}else ui.busySince=0}catch(e){}},2000);
 setInterval(()=>{try{saveCheck()}catch(e){}},30000);
 window.addEventListener('load',()=>{try{SS.NET&&SS.NET.on&&SS.NET.on('auth',u=>{if(u)setTimeout(()=>{try{fbFlush()}catch(e){}},800)})}catch(e){}});
-window.__autoReport=autoReport;window.__saveCheck=saveCheck;window.__fbFlush=()=>fbFlush();
+SS.SND=Object.assign(SS.SND||{},{chat:()=>{if(S.sound===false)return;try{tone(880,.06,'sine',.035);tone(1318,.08,'sine',.03,.07)}catch(e){}}});window.__autoReport=autoReport;window.__saveCheck=saveCheck;window.__fbFlush=()=>fbFlush();
 function fbGrab(){const f=ui.fb;if(!f)return;const t=$('fbT'),e=$('fbE'),d=$('fbD');if(t)f.text=t.value;if(e)f.expect=e.value;if(d)f.data=d.checked}
 function fbItem(){const f=ui.fb,P=S.prof||{},G=E.state();const it={k:f.k,sev:f.k==='bug'?f.sev:'',text:f.text.trim().slice(0,1500),expect:(f.expect||'').trim().slice(0,600),where:f.where,ver:VERSION,n:P.name||S.name||'Player',t:Date.now(),status:'new'};
   if(f.data){it.info={lvl:S.unlocked+1,stars:totalStars(),spr:S.spr,dev:`${innerWidth}x${innerHeight} @${devicePixelRatio}x`,ua:navigator.userAgent.slice(0,160),recent:(S.log||[]).slice(-6).map(l=>`L${l.lv} ${l.res}${l.st?' '+l.st+'★':''}`).join(', '),errs:(window.__errs||[]).slice(-3),inLevel:G&&!G.over?{id:G.def.id,moves:G.moves,score:G.score}:null}}
@@ -9633,6 +9655,98 @@ if(SS.NET&&SS.NET.on)SS.NET.on('auth',u=>{if(u)setTimeout(deliver,2000)});
 const ow=SS.WALLET;if(ow){for(const k of ['spend','add']){const f=ow[k];ow[k]=function(){const r=f.apply(ow,arguments);chip();return r}}}
 SS.FLHOST={show,hide,giveItem,deliver,pending,isOpen:()=>open};
 })(window.SS=window.SS||{});
+
+</script>
+<script>
+/* Sweet Swap family chat (v1.50): real time, like Rust.
+   New messages pop up in the bottom-left corner and fade. Tap 💬 (or a message) to open the full chat.
+   Lives in sweetswap/chat on the family server. Works over FamLife too. */
+(function (SS) {
+const $ = id => document.getElementById(id), B = () => window.SWB, S = () => B().S, N = () => SS.NET;
+const MAX = 200, KEEP = 100, GAP = 1200, SHOW = 8000;
+const QUICK = ['gg', 'Nice!', 'Help me!', 'brb', 'On my way!', '😂', '❤️', '👀'];
+const COLORS = ['#ff5c8a', '#2f8cff', '#22a44a', '#a66bff', '#ff8a3d', '#0fb5b0', '#c43a72', '#7a5a00'];
+const BAD = /\b(f+u+c+k+\w*|sh+i+t+\w*|b+i+t+c+h+\w*|a+s+s+h+o+l+e+\w*|d+a+m+n+\w*|c+r+a+p+\w*|b+a+s+t+a+r+d+\w*|d+i+c+k+\w*|p+i+s+s+\w*)\b/gi;
+let msgs = [], seenKeys = new Set(), open = false, unread = 0, lastSend = 0, started = false, myUid = null;
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const clean = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, MAX).replace(BAD, w => w[0] + '*'.repeat(w.length - 1));
+const myName = () => ((S().prof && S().prof.name) || S().name || '').trim() || 'Player';
+const colorOf = id => { let h = 0; for (const c of String(id || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const timeOf = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const inLevel = () => { const g = $('game'), b = $('bake'); return (g && g.classList.contains('on')) || (b && b.classList.contains('on')); };
+const signedIn = () => { const n = N(); return !!(n && n.user && n.user() && n.uid && n.uid()); };
+
+function build() {
+  if ($('chatBtn')) return;
+  const btn = document.createElement('button'); btn.id = 'chatBtn'; btn.setAttribute('aria-label', 'Family chat'); btn.innerHTML = '💬<i class="chn" hidden></i>';
+  const feed = document.createElement('div'); feed.id = 'chatFeed'; feed.setAttribute('aria-live', 'polite');
+  const panel = document.createElement('div'); panel.id = 'chatPanel'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Family chat');
+  panel.innerHTML = `<div class="chhead"><b>💬 Family chat</b><span id="chWho"></span><button id="chClose" aria-label="Collapse chat">▾</button></div>
+    <div id="chList" class="chlist"></div>
+    <div class="chquick">${QUICK.map(q => `<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+    <form id="chForm" class="chform" autocomplete="off"><input id="chIn" maxlength="${MAX}" placeholder="Say something…" enterkeyhint="send" aria-label="Message"><button type="submit" id="chSend">Send</button></form>
+    <p id="chNote" class="chnote" hidden></p>`;
+  document.body.append(feed, btn, panel);
+  btn.addEventListener('click', () => toggle());
+  feed.addEventListener('click', () => toggle(true));
+  $('chClose').addEventListener('click', () => toggle(false));
+  $('chForm').addEventListener('submit', e => { e.preventDefault(); send($('chIn').value); });
+  panel.querySelector('.chquick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) send(b.dataset.q); });
+  /* keep chat under any open pop-up, and out of the way of the intro */
+  setInterval(() => { const m = $('modal'), hide = !!document.getElementById('intro'); btn.style.display = hide ? 'none' : ''; feed.style.display = hide ? 'none' : ''; if (m) btn.classList.toggle('under', m.classList.contains('on') && !open); }, 500);
+}
+function toggle(v) {
+  open = v == null ? !open : !!v; const p = $('chatPanel'); if (!p) return; p.hidden = !open; $('chatBtn').classList.toggle('on', open);
+  if (open) { unread = 0; badge(); $('chatFeed').replaceChildren(); render(); note(); setTimeout(() => { const l = $('chList'); if (l) l.scrollTop = l.scrollHeight; }, 0); if (!('ontouchstart' in window)) setTimeout(() => { try { $('chIn').focus(); } catch (e) {} }, 50); }
+  else { try { $('chIn').blur(); } catch (e) {} }
+}
+function note() {
+  const n = $('chNote'), f = $('chForm'); if (!n) return; const ok = signedIn();
+  n.hidden = ok; f.style.display = ok ? '' : 'none'; $('chatPanel').querySelector('.chquick').style.display = ok ? '' : 'none';
+  if (!ok) n.innerHTML = 'Sign in on the <b>Together</b> screen to chat with the family.';
+}
+function badge() { const i = $('chatBtn') && $('chatBtn').querySelector('.chn'); if (!i) return; i.hidden = !unread; i.textContent = unread > 9 ? '9+' : unread; }
+function line(m, cls) { return `<div class="chm ${cls || ''}${m.by === myUid ? ' me' : ''}"><b style="color:${colorOf(m.by)}">${esc(m.n)}</b> <span>${esc(m.t)}</span>${cls ? '' : `<time>${timeOf(m.at)}</time>`}</div>`; }
+function render() {
+  const l = $('chList'); if (!l) return; const near = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
+  l.innerHTML = msgs.length ? msgs.map(m => line(m)).join('') : '<p class="chempty">No messages yet. Say hi! 👋</p>';
+  if (near) l.scrollTop = l.scrollHeight;
+}
+function pop(m) {
+  if (open) return; if (inLevel() && !S().chatInLevel) return; const f = $('chatFeed'); if (!f) return;
+  const d = document.createElement('div'); d.innerHTML = line(m, 'pop'); const el = d.firstChild; f.appendChild(el);
+  while (f.children.length > 4) f.firstChild.remove();
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 600); }, SHOW);
+}
+function got(k, v) {
+  if (!v || seenKeys.has(k) || typeof v.t !== 'string') return; seenKeys.add(k);
+  const m = { k, by: v.by || '', n: clean(v.n).slice(0, 20) || 'Player', t: clean(v.t), at: +v.at || Date.now() };
+  msgs.push(m); msgs.sort((a, b) => a.at - b.at); if (msgs.length > KEEP) msgs = msgs.slice(-KEEP);
+  const fresh = Date.now() - m.at < 60000 && started;
+  if (open) render();
+  else if (fresh && m.by !== myUid) { unread++; badge(); pop(m); try { SS.SND && SS.SND.chat && SS.SND.chat(); } catch (e) {} }
+}
+async function send(text) {
+  const t = clean(text); if (!t) return; if (!signedIn()) return note();
+  const now = Date.now(); if (now - lastSend < GAP) { B().toast('Slow down a little!'); return; } lastSend = now;
+  const n = N(), m = { by: n.uid(), n: myName().slice(0, 20), t, at: now };
+  $('chIn').value = '';
+  try { await n.dpush('chat', m); prune(); } catch (e) { B().toast("Couldn't send. Check your connection."); $('chIn').value = t; }
+}
+/* keep only the newest 100 messages on the server */
+let pruneT = 0;
+function prune() { clearTimeout(pruneT); pruneT = setTimeout(async () => { try { const all = (await N().dget('chat')) || {}, ks = Object.keys(all).sort((a, b) => (all[a].at || 0) - (all[b].at || 0)); for (const k of ks.slice(0, Math.max(0, ks.length - KEEP))) N().dremove('chat/' + k); } catch (e) {} }, 3000); }
+function start() {
+  const n = N(); if (!n || !n.childAdded || !signedIn()) return; myUid = n.uid(); started = false; msgs = []; seenKeys = new Set();
+  n.childAdded('chat', got); setTimeout(() => { started = true; render(); }, 1500); note();
+}
+function stop() { try { N().unwatch('+chat'); } catch (e) {} msgs = []; seenKeys = new Set(); unread = 0; badge(); render(); note(); }
+window.addEventListener('load', () => {
+  build();
+  try { N() && N().on && N().on('auth', u => { if (u) setTimeout(start, 300); else stop(); }); if (signedIn()) start(); } catch (e) {}
+});
+SS.CHAT = { open: () => toggle(true), close: () => toggle(false), send, _msgs: () => msgs, _unread: () => unread };
+})(window.SS = window.SS || {});
 
 </script>
 </body></html>
