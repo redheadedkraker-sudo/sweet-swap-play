@@ -5036,8 +5036,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.48';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.48.1';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.48.1','Patch',['Sweet secrets fixes: the little "Secret found" message showed computer code instead of words, and a secret could cover up the Six of a kind bonus before you saw it. Now each reward waits its turn.']],
  ['1.48','Update',['<b>The game reports its own bugs now.</b> If something crashes, a save number goes wrong, the screen freezes, or the board gets stuck mid-move, the game quietly sends a 🤖 report to Nateriffik, with where it happened and what went wrong. Each problem is sent once a day, and reports wait on your phone until you\'re signed in to Together.','A stuck board now unsticks itself after 20 seconds, and broken numbers in a save (like Sprinkles) get repaired on the spot.','You can turn this off in Settings → Help → Bug reports.']],
  ['1.47','Update',['<b>A new daily intro!</b> The first time you open Sweet Swap each day, the sweets swirl in, crash together into a sprinkle burst, and Pip pops up to say hi. Tap anywhere to skip it.','<b>Gear has its own button</b> on the home screen now (the orange one), instead of hiding inside the Wardrobe. The Wardrobe is just for Pip\'s look.','New sweet secret: one more big button likes a certain color...','<b>Faster popping:</b> home screen sweets pop as fast as you can tap. No more waiting between pops.']],
  ['1.46.2','Patch',['The two-saves question uses simpler words: "Which one do you want to play?" with a <b>Play this one</b> button under each game.','<b>Quieter taps:</b> the button click is much softer, and tapping sweets, Pip or your pet no longer clicks on top of their own sounds.']],
@@ -5260,9 +5261,9 @@ const TORD=['easy','six','med','hard','leg'];
 function secAward(ids){S.hsec=S.hsec||{};const list=ids.map(secInfo).filter(Boolean).sort((a,b)=>TORD.indexOf(b.t)-TORD.indexOf(a.t));let spr=0,gear=[];
   for(const x of list){S.hsec[x.id]=today();const T_=SEC_TIER[x.t];spr+=T_.spr;if(featOn('gear')&&Math.random()<T_.gear){const pool=dropBases().filter(([,it])=>T_.rar.includes(it[2]));if(pool.length){const [slot,it]=pool[Math.floor(Math.random()*pool.length)];const o=makeLoot(slot,it[0]);inv().push(o);lootSeen();gear.push(o)}}}
   gainSpr(spr,$('hero'));save();secPillUp();const top=list[0],T0=SEC_TIER[top.t];heroSay(top.say,1);buzz(60);
-  if(top.t==='easy'&&list.length===1&&!gear.length){toast(`🔍 Secret found: <b>${top.n}</b> · ${SPR}${spr}`);tone(990,.08,'triangle',.07);tone(1480,.1,'sine',.05,.08);return}
+  if(top.t==='easy'&&list.length===1&&!gear.length){toast(`🍬 Secret found: ${top.n} · +${spr} Sprinkles`);tone(990,.08,'triangle',.07);tone(1480,.1,'sine',.05,.08);return}
   if(!S.reduce)confetti(top.t==='leg'?120:top.t==='hard'?80:40);
-  setTimeout(()=>reveal({kicker:`Sweet secret · ${T0.n}`,ic:'i-trophy',title:list.map(x=>x.n).join(' + '),big:top.t==='hard'||top.t==='leg'?1:0,items:[{ic:'sprk',t:spr+' Sprinkles'}].concat(gear.map(o=>({ic:'i-style',t:'Gear: '+lootName(o)}))),note:`“${top.say}” Find more in the 🔍 secrets book.`}),top.t==='leg'?700:300)}
+  const showSec=()=>{if($('modal').classList.contains('on'))return setTimeout(showSec,500);reveal({kicker:`Sweet secret · ${T0.n}`,ic:'i-trophy',title:list.map(x=>x.n).join(' + '),big:top.t==='hard'||top.t==='leg'?1:0,items:[{ic:'sprk',t:spr+' Sprinkles'}].concat(gear.map(o=>({ic:'i-style',t:'Gear: '+lootName(o)}))),note:`“${top.say}” See them all in Settings → You → Sweet secrets.`})};setTimeout(showSec,top.t==='leg'?700:300)}
 function secretsBook(){S.hsec=S.hsec||{};const has=id=>!!S.hsec[id];const tile=x=>{const T_=SEC_TIER[x.t],g=has(x.id);return `<div class="sect${g?' got':''}" style="--c:${T_.col}"><div class="sectt"><b>${g?x.n:'???'}</b><small>${T_.n} · ${SPR}${T_.spr}${T_.gear>=1?' + gear':T_.gear?` · ${Math.round(T_.gear*100)}% gear`:''}</small></div><p>${g?'“'+x.say+'”':'Hint: '+x.h}</p></div>`};
   const sixN=Object.keys(S.hsec).filter(k=>k.startsWith('six_')).length,w=Math.min(homeWorld(),4);
   modal(`<h2>Sweet secrets</h2><p class="small">Drag the sweets on the home screen around. Some spots and patterns hide surprises. Tap a sweet to swap it for another, hold it for 2 seconds to freeze it.</p><p class="small"><b>${secGot()} of ${secAll()}</b> found</p>
@@ -6716,7 +6717,7 @@ function moveIn(){const h=location.hash||'';if(!h.startsWith('#move='))return;le
   if(A_.lv===B_.lv&&A_.st===B_.st&&A_.spr===B_.spr){setTimeout(()=>toast('✅ All set! Your game is already here.'),800);return}
   const score=x=>x.lv*1000+x.st*10+x.spr/1000,best=score(B_)>score(A_)?'file':'link',ago=t=>{if(!t)return '';const d=Math.round((Date.now()-t)/6e4);return d<2?'just now':d<60?d+' min ago':d<1440?Math.round(d/60)+' hr ago':Math.round(d/1440)+' days ago'};
   const card=(k,title,x,act,label)=>`<div class="mvc${best===k?' best':''}">${best===k?'<span class="mvb">⭐ Further along</span>':''}<b class="mvt">${title}</b><div class="mvs"><span>Level <b>${x.lv}</b></span><span>⭐ <b>${fmt(x.st)}</b></span><span>${SPR}<b>${fmt(x.spr)}</b></span><span>🎒 <b>${x.gear}</b> gear</span></div>${x.t?`<small>Last played ${ago(x.t)}</small>`:''}<button class="btn ${best===k?'gold':'ghost'}" data-act="${act}">${label}</button></div>`;
-  ui.keepMove=()=>{try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}};ui.pendingMove=()=>{try{localStorage.setItem(BK,JSON.stringify(S))}catch(e){}apply();setTimeout(()=>toast('The other game is saved in Settings → Help → Backup &amp; restore.'),2600)};
+  ui.keepMove=()=>{try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}};ui.pendingMove=()=>{try{localStorage.setItem(BK,JSON.stringify(S))}catch(e){}apply();setTimeout(()=>toast('The other game is saved in Settings → Help → Backup & restore.'),2600)};
   setTimeout(()=>modal(`<h3>You have two games saved</h3><h2>Which one do you want to play?</h2><div class="mvg">${card('file','🎒 The game you brought',B_,'moveok','Play this one')}${card('link','📱 The game already here',A_,'movekeep','Play this one')}</div><p class="small">Don't worry, the other one is saved too.</p>`),900)}
 function backup(msg){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   modal(`<h2>Backup &amp; restore</h2><p class="small">This code holds your whole save plus a log of your recent levels (${S.log.length} attempts). Paste it to Claude for a playthrough analysis, or keep it somewhere safe to restore your progress later.</p>
@@ -6845,7 +6846,7 @@ async function act(a,ds,el){
     case 'hpop':if(Date.now()-(window.__hsSkip||0)<400)break;heroPop(el);break;
     case 'secrets':secretsBook();break;
     case 'autorep':S.autoRep=S.autoRep===false;save();settings();toast(S.autoRep!==false?'🤖 The game will tell Nateriffik when something breaks.':'Automatic bug reports are off.');break;
-    case 'vibtest':{let r=false;try{r=!!navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(r)toast('Buzz sent! If you felt nothing, check your phone\'s Settings → Sound &amp; vibration → Vibration &amp; haptics, and that the phone isn\'t on silent.');else toast('This window can\'t vibrate. Open Sweet Swap from your play link or the offline file in Chrome.');break}
+    case 'vibtest':{let r=false;try{r=!!navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(r)toast('Buzz sent! If you felt nothing, check your phone\'s Settings → Sound & vibration → Vibration & haptics, and that the phone isn\'t on silent.');else toast('This window can\'t vibrate. Open Sweet Swap from your play link or the offline file in Chrome.');break}
     case 'sectidy':S.hpos={};save();closeModal();renderHero();heroSay('All tidy! Everyone back to their spots.');break;
     case 'hpip':if(lpFired){lpFired=false;break}heroPip(el);break;
     case 'hpet':{const g=el;g.classList.remove('hjump');void g.getBBox();g.classList.add('hjump');setTimeout(()=>g.classList.remove('hjump'),700);tone(1175,.08,'triangle',.06);tone(1568,.08,'triangle',.05,.06);const it=gearItem('pet',(S.look||{}).pet);if(it)heroSay(`${it[1]}: ${it[3]}`);break}
@@ -6986,7 +6987,7 @@ async function act(a,ds,el){
     case 'copybk':{const t=$('bkOut');try{navigator.clipboard.writeText(t.value).then(()=>toast('Copied!'),()=>{t.select();toast('Select and copy the code')})}catch(e){t.select()}break}
     case 'movelink':moveModal();break;
     case 'movego':moveGo();break;
-    case 'movekeep':{const f=ui.keepMove;ui.keepMove=ui.pendingMove=null;closeModal();if(f)f();toast('Got it! The other game is saved in Settings → Help → Backup &amp; restore.');break}
+    case 'movekeep':{const f=ui.keepMove;ui.keepMove=ui.pendingMove=null;closeModal();if(f)f();toast('Got it! The other game is saved in Settings → Help → Backup & restore.');break}
     case 'moveok':{const f=ui.pendingMove;ui.pendingMove=null;closeModal();if(f)f();break}
     case 'restorebk':{const v=$('bkIn').value.trim();try{const o=JSON.parse(decodeURIComponent(escape(atob(v))));if(!o||typeof o!=='object'||!('stars' in o))throw 0;load({save:o});save();renderHome();backup('<div class="help">Save restored!</div>')}catch(e){backup('<div class="help warn">That code didn\'t work. Check you copied all of it.</div>')}break}
     case 'admin':admin();break;
