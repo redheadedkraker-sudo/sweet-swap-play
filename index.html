@@ -1436,6 +1436,7 @@ body:has(#famlife.on) #fbTab{display:none}
 .ihi{margin-top:2px;color:#fff;font-weight:700;font-size:20px;text-shadow:0 2px 0 #8a1050;animation:ifup .4s ease-out 2.3s both}@keyframes ifup{from{opacity:0;transform:translateY(12px)}}
 .iskip{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);color:rgba(255,255,255,.6);font-size:13px;font-weight:600;animation:ifup .4s ease-out .6s both}
 #intro.calm *{animation-duration:.01s!important;animation-delay:0s!important}#intro.calm .ism,#intro.calm .isp,#intro.calm .iflash{display:none}
+.fbstack{white-space:pre-wrap;word-break:break-all;font-size:10.5px;background:#2a1a28;color:#ffd6ea;border-radius:8px;padding:6px 8px;max-height:140px;overflow:auto;text-align:left}
 /* Together sign-in (Claude) */
 #mpcount .mpgoal{display:block;max-width:300px;margin:10px auto 0;font-style:normal;font-size:15px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 body:has(#game.on) #mprace:not(.done) .rt{color:#c2187f}
@@ -5035,8 +5036,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.47';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.48';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e)e.textContent='Beta v'+VERSION;else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.48','Update',['<b>The game reports its own bugs now.</b> If something crashes, a save number goes wrong, the screen freezes, or the board gets stuck mid-move, the game quietly sends a 🤖 report to Nateriffik, with where it happened and what went wrong. Each problem is sent once a day, and reports wait on your phone until you\'re signed in to Together.','A stuck board now unsticks itself after 20 seconds, and broken numbers in a save (like Sprinkles) get repaired on the spot.','You can turn this off in Settings → Help → Bug reports.']],
  ['1.47','Update',['<b>A new daily intro!</b> The first time you open Sweet Swap each day, the sweets swirl in, crash together into a sprinkle burst, and Pip pops up to say hi. Tap anywhere to skip it.','<b>Gear has its own button</b> on the home screen now (the orange one), instead of hiding inside the Wardrobe. The Wardrobe is just for Pip\'s look.','New sweet secret: one more big button likes a certain color...','<b>Faster popping:</b> home screen sweets pop as fast as you can tap. No more waiting between pops.']],
  ['1.46.2','Patch',['The two-saves question uses simpler words: "Which one do you want to play?" with a <b>Play this one</b> button under each game.','<b>Quieter taps:</b> the button click is much softer, and tapping sweets, Pip or your pet no longer clicks on top of their own sounds.']],
  ['1.46.1','Patch',['<b>Moving your progress is clearer:</b> when the play link and your file both have a save, you now see them side by side (level, stars, Sprinkles, gear and when you last played), with the one that\'s further along marked. Pick one. The other is kept as a backup. If both are the same, it just says you\'re up to date.']],
@@ -6756,7 +6758,7 @@ function settings(){vibState=null;const TABS=[['sound','i-sound','Sound'],['play
       ${S.codesUnl||isAdmin()?`<div class="sh">Secret stuff</div><div class="scard">${S.codesUnl?row('codes','🔑','Secret codes','','gold'):''}${isAdmin()?row('admin','🛠️','Admin panel'):''}</div>`:''}`,
     help:`<div class="sh">Get help</div><div class="scard">${row('faq','❓','Help &amp; FAQ')}${row('feedback','💌','Send feedback','Bugs, ideas, or just say hi')}</div>
       <div class="sh">Game info</div><div class="scard">${row('updates','✨','What\'s new',`Version ${VERSION}`)}${row('storylog','📖','Story log')}${row('loottable','🎲','Loot table &amp; drop chances')}${row('about','💗','About &amp; credits')}</div>
-      <div class="sh">Your save</div><div class="scard">${row('backup','💾','Backup &amp; restore','Move or protect your progress')}${row('reset','⚠️','Reset all progress','','danger')}</div>`};
+      <div class="sh">Your save</div><div class="scard">${row('backup','💾','Backup &amp; restore','Move or protect your progress')}</div><div class="sh">Bug reports</div><div class="scard"><button class="set" data-act="autorep">Send automatic bug reports<span class="sw ${S.autoRep!==false?'on':''}"></span></button>${row('reset','⚠️','Reset all progress','','danger')}</div>`};
   modal(`<h2>Settings</h2><p class="small vtag">Sweet Swap Beta v${VERSION}</p><div class="stabs" role="tablist">${TABS.map(([k,ic,t])=>`<button role="tab" data-st="${k}" class="${k===so?'on':''}">${ico(ic)}${t}</button>`).join('')}</div>
     ${TABS.map(([k])=>`<div class="spane ${k===so?'on':''}" data-p="${k}">${P[k]}</div>`).join('')}
     <div class="acts"><button class="btn green" data-act="close">Done</button></div>`);
@@ -6842,6 +6844,7 @@ async function act(a,ds,el){
       if(ui.dt>=5){ui.dt=0;if(!S.codesUnl){S.codesUnl=1;save();fanfare();buzz([40,40,80]);if(!S.reduce)confetti(50);toast('Secret codes unlocked! Find them in Settings.')}else toast('Secret codes are in Settings.')}break}
     case 'hpop':if(Date.now()-(window.__hsSkip||0)<400)break;heroPop(el);break;
     case 'secrets':secretsBook();break;
+    case 'autorep':S.autoRep=S.autoRep===false;save();settings();toast(S.autoRep!==false?'🤖 The game will tell Nateriffik when something breaks.':'Automatic bug reports are off.');break;
     case 'vibtest':{let r=false;try{r=!!navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(r)toast('Buzz sent! If you felt nothing, check your phone\'s Settings → Sound &amp; vibration → Vibration &amp; haptics, and that the phone isn\'t on silent.');else toast('This window can\'t vibrate. Open Sweet Swap from your play link or the offline file in Chrome.');break}
     case 'sectidy':S.hpos={};save();closeModal();renderHero();heroSay('All tidy! Everyone back to their spots.');break;
     case 'hpip':if(lpFired){lpFired=false;break}heroPip(el);break;
@@ -7288,13 +7291,13 @@ let fbCat='Idea';
 
 /* ===================== v1.43 bug reports and feedback ===================== */
 window.__errs=window.__errs||[];window.addEventListener('error',e=>{try{window.__errs.push({m:String(e.message||e).slice(0,200),at:(e.filename||'').split('/').pop()+':'+(e.lineno||''),t:Date.now()});if(window.__errs.length>5)window.__errs.shift()}catch(_){}});
-const FBK={bug:['🐞','Bug','Something broke or acted wrong'],idea:['💡','Idea','Something you wish the game had'],confused:['😕','Confusing','Something hard to understand'],love:['❤️','Love it','Something you really like']};
+const FBK={bug:['🐞','Bug','Something broke or acted wrong'],idea:['💡','Idea','Something you wish the game had'],confused:['😕','Confusing','Something hard to understand'],love:['❤️','Love it','Something you really like'],auto:['🤖','Auto','Found by the game itself']};
 const FBSEV=[['minor','Small thing'],['annoying','Annoying'],['broken','Can\'t keep playing']];
 function whereNow(){const sc=(document.querySelector('.screen.on')||{}).id||'?',G=E.state(),inLv=G&&!G.over&&$('game').classList.contains('on');const m=document.querySelector('#modal.on h2');
   return inLv?`In a level: ${lvlName(G.def)} (moves left ${G.moves})`:({home:'Home screen',map:'Map',shop:'Shop',kitchen:'Kitchen',wardrobe:'Wardrobe',together:'Together',bake:'Café',game:'Level screen'}[sc]||sc)+(m&&!ui.fbOpen?` · "${m.innerText.slice(0,40)}" open`:'')}
 function reportModal(msg){const f=ui.fb||(ui.fb={k:'bug',sev:'annoying',text:'',expect:'',data:true,where:whereNow()});ui.fbOpen=1;
   modal(`<h2>Report a problem or share an idea</h2><p class="small">It goes straight to Nateriffik, who makes the game. You can see what happens to it under <b>My reports</b>.</p>
-   <div class="fbkinds">${Object.entries(FBK).map(([k,[e,n,d]])=>`<button class="fbk ${f.k===k?'on':''}" data-act="fbk" data-k="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+   <div class="fbkinds">${Object.entries(FBK).filter(([k])=>k!=='auto').map(([k,[e,n,d]])=>`<button class="fbk ${f.k===k?'on':''}" data-act="fbk" data-k="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
    <p class="small fbwhere">📍 ${esc(f.where)} · Beta v${VERSION}</p>
    <label class="fbl" for="fbT">${f.k==='bug'?'What happened?':f.k==='idea'?'What\'s your idea?':f.k==='confused'?'What was confusing?':'What do you love?'}</label>
    <textarea id="fbT" class="fbt" maxlength="1500" placeholder="${f.k==='bug'?'Example: I tapped the Sugar meter and the board froze.':'Tell us here…'}">${esc(f.text)}</textarea>
@@ -7303,16 +7306,45 @@ function reportModal(msg){const f=ui.fb||(ui.fb={k:'bug',sev:'annoying',text:'',
    <label class="fbchk"><input type="checkbox" id="fbD" ${f.data?'checked':''}> Include my game info (progress, device and recent levels) to help fix it</label>
    ${msg||''}<div class="acts two"><button class="btn ghost" data-act="fbclose">Cancel</button><button class="btn green" data-act="fbsubmit">Send</button></div>
    <p class="small" style="margin-top:8px"><button class="tiny" data-act="fbmine">📬 My reports</button> <button class="tiny" data-act="feedback">✉️ Send by email instead</button></p>`)}
+/* ---------- v1.48 automatic bug reports ----------
+   The game watches for crashes, broken save numbers, a frozen screen and a board stuck mid-move.
+   Each problem is sent once a day per phone (max 8 a day) to the creator's feedback inbox as a 🤖 Auto report.
+   Reports wait on the phone until someone is signed in to Together. Players can turn this off in Settings → Help. */
+const AUTO_IGNORE=/permission|PERMISSION_DENIED|network|Failed to fetch|Load failed|ResizeObserver|^Script error\.?( @.*)?$|net\/timeout|auth\/|NotAllowedError|play\(\) request|The user aborted/i;
+function autoReport(kind,msg,extra){try{if(S.autoRep===false||(navigator.webdriver&&!window.__autoTest))return;msg=String(msg||'').slice(0,220);if(!msg||AUTO_IGNORE.test(msg))return;
+  const day=today(),sig=(kind+'|'+msg).slice(0,120),A=S.autoLog&&S.autoLog.d===day?S.autoLog:(S.autoLog={d:day,n:0,s:{}});A.s[sig]=(A.s[sig]||0)+1;
+  if(A.s[sig]>1||A.n>=8){save();return}A.n++;const G=E.state(),P=S.prof||{};
+  const it={k:'auto',sev:'',text:`${{crash:'Crash',save:'Save repaired',freeze:'Screen froze',stuck:'Board got stuck'}[kind]||kind}: ${msg}`,expect:'',where:whereNow(),ver:VERSION,n:P.name||S.name||'Player',t:Date.now(),status:'new',
+    info:{lvl:S.unlocked+1,stars:totalStars(),spr:S.spr,dev:`${innerWidth}x${innerHeight} @${devicePixelRatio}x`,ua:navigator.userAgent.slice(0,160),recent:(S.log||[]).slice(-6).map(l=>`L${l.lv} ${l.res}${l.st?' '+l.st+'★':''}`).join(', '),
+      errs:(window.__errs||[]).slice(-3),stack:String((extra&&extra.stack)||'').split('\n').slice(0,6).join('\n').slice(0,700),inLevel:G&&!G.over?{id:G.def.id,moves:G.moves,score:G.score}:null}};
+  fbQueue(it);setTimeout(()=>{try{fbFlush()}catch(e){}},500)}catch(e){}}
+window.addEventListener('error',e=>{if(e.target&&e.target!==window&&!e.message)return;autoReport('crash',(e.message||'error')+' @'+((e.filename||'').split('/').pop()||'?')+':'+(e.lineno||'')+':'+(e.colno||''),{stack:e.error&&e.error.stack})});
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;autoReport('crash','Promise: '+String(r&&r.message||r),{stack:r&&r.stack})});
+/* save sanity: fix numbers that went wrong instead of letting them spread, and say so */
+function saveCheck(){const bad=[];const num=(k,lo,hi,def)=>{const v=S[k];if(v==null&&def===0)return;if(typeof v!=='number'||!isFinite(v)||v<lo||(hi!=null&&v>hi)){bad.push(`${k}=${String(v).slice(0,20)}`);S[k]=typeof v==='number'&&isFinite(v)?Math.max(lo,hi!=null?Math.min(hi,v):v):def}};
+  num('spr',0,1e8,0);num('crys',0,1e7,0);num('hearts',0,99,5);num('unlocked',0,(SS.TOTAL||200),0);
+  if(!Array.isArray(S.stars)){bad.push('stars');S.stars=[]}else S.stars.forEach((v,i)=>{if(v!=null&&!(v>=0&&v<=3)){bad.push('stars['+i+']='+v);S.stars[i]=Math.max(0,Math.min(3,+v||0))}});
+  if(S.inv&&!Array.isArray(S.inv)){bad.push('inv');S.inv=[]}else if(S.inv&&S.inv.some(o=>!o||!o.u||!o.s)){bad.push('broken gear item');S.inv=S.inv.filter(o=>o&&o.u&&o.s)}
+  if(bad.length){save();autoReport('save',bad.slice(0,6).join(', '))}}
+/* frozen screen: if the page stops drawing for 6+ seconds while you're looking at it */
+{let last=performance.now();for(const f of ['confirm','alert','prompt']){const o_=window[f];if(o_)window[f]=function(){try{return o_.apply(window,arguments)}finally{last=performance.now()+1e4}}}const tick=()=>{const n=performance.now();if(document.visibilityState==='visible'&&n-last>6000)autoReport('freeze',`no frames for ${Math.round((n-last)/1000)}s on ${(document.querySelector('.screen.on')||{}).id||'?'}`);last=n;requestAnimationFrame(tick)};
+ document.addEventListener('visibilitychange',()=>{last=performance.now()});requestAnimationFrame(tick)}
+/* board stuck: a level that stays busy (sweets moving) for 20+ seconds gets unstuck and reported */
+setInterval(()=>{try{const G=E.state();if(!G||G.over||!$('game').classList.contains('on')||document.hidden){ui.busySince=0;return}
+  if(G.busy){ui.busySince=ui.busySince||Date.now();if(Date.now()-ui.busySince>20000){ui.busySince=0;G.busy=false;try{hud()}catch(e){}autoReport('stuck',`level ${G.def.id+1} stayed busy 20s (moves ${G.moves})`);toast('The board got stuck, so it was unstuck. A report was sent.')}}else ui.busySince=0}catch(e){}},2000);
+setInterval(()=>{try{saveCheck()}catch(e){}},30000);
+window.addEventListener('load',()=>{try{SS.NET&&SS.NET.on&&SS.NET.on('auth',u=>{if(u)setTimeout(()=>{try{fbFlush()}catch(e){}},800)})}catch(e){}});
+window.__autoReport=autoReport;window.__saveCheck=saveCheck;window.__fbFlush=()=>fbFlush();
 function fbGrab(){const f=ui.fb;if(!f)return;const t=$('fbT'),e=$('fbE'),d=$('fbD');if(t)f.text=t.value;if(e)f.expect=e.value;if(d)f.data=d.checked}
 function fbItem(){const f=ui.fb,P=S.prof||{},G=E.state();const it={k:f.k,sev:f.k==='bug'?f.sev:'',text:f.text.trim().slice(0,1500),expect:(f.expect||'').trim().slice(0,600),where:f.where,ver:VERSION,n:P.name||S.name||'Player',t:Date.now(),status:'new'};
   if(f.data){it.info={lvl:S.unlocked+1,stars:totalStars(),spr:S.spr,dev:`${innerWidth}x${innerHeight} @${devicePixelRatio}x`,ua:navigator.userAgent.slice(0,160),recent:(S.log||[]).slice(-6).map(l=>`L${l.lv} ${l.res}${l.st?' '+l.st+'★':''}`).join(', '),errs:(window.__errs||[]).slice(-3),inLevel:G&&!G.over?{id:G.def.id,moves:G.moves,score:G.score}:null}}
   return it}
 function fbSubmit(){fbGrab();const f=ui.fb;if(!f||!f.text.trim())return reportModal('<p class="pferr">Please write a few words first.</p>');const it=fbItem(),N=SS.NET;
   const done=(where)=>{ui.fb=null;ui.fbOpen=0;S.fbMine=S.fbMine||[];save();reveal({kicker:'Thanks!',ic:'heart',title:FBK[it.k][0]+' Report sent',items:[],note:where,two:1,btns:'<button class="btn ghost" data-act="fbmine">My reports</button><button class="btn green" data-act="close">Back to the game</button>'})};
-  if(N&&N.user&&N.user()&&N.uid&&N.uid()){it.by=N.uid();N.dpush('feedback',it).then(k=>{S.fbMine=S.fbMine||[];if(k){S.fbMine.push(k);N.dset(`fbmine/${it.by}/${k}`,{k:it.k,text:it.text.slice(0,200),ver:it.ver,t:it.t,status:'new'}).catch(()=>{})}save();done('Nateriffik will see it in the game. You\'ll get a message here when it\'s looked at or fixed.')}).catch(()=>{fbQueue(it);done('You seem to be offline, so it\'s saved and will send by itself next time you\'re connected.')})}
+  if(N&&N.user&&N.user()&&N.uid&&N.uid()){it.by=N.uid();N.dpush('feedback',it).then(k=>{S.fbMine=S.fbMine||[];if(k&&it.k!=='auto'){S.fbMine.push(k);N.dset(`fbmine/${it.by}/${k}`,{k:it.k,text:it.text.slice(0,200),ver:it.ver,t:it.t,status:'new'}).catch(()=>{})}save();done('Nateriffik will see it in the game. You\'ll get a message here when it\'s looked at or fixed.')}).catch(()=>{fbQueue(it);done('You seem to be offline, so it\'s saved and will send by itself next time you\'re connected.')})}
   else{fbQueue(it);done('It\'s saved on this phone and will send by itself once you sign in to Together. Or use ✉️ Send by email instead.')}}
 function fbQueue(it){S.fbQ=S.fbQ||[];S.fbQ.push(it);if(S.fbQ.length>20)S.fbQ.shift();save()}
-function fbFlush(){const N=SS.NET;if(!(S.fbQ||[]).length||!(N&&N.user&&N.user()&&N.uid&&N.uid()))return;const q=S.fbQ.splice(0);save();q.forEach(it=>{it.by=N.uid();N.dpush('feedback',it).then(k=>{S.fbMine=S.fbMine||[];if(k){S.fbMine.push(k);N.dset(`fbmine/${it.by}/${k}`,{k:it.k,text:it.text.slice(0,200),ver:it.ver,t:it.t,status:'new'}).catch(()=>{})}save()}).catch(()=>fbQueue(it))})}
+function fbFlush(){const N=SS.NET;if(!(S.fbQ||[]).length||!(N&&N.user&&N.user()&&N.uid&&N.uid()))return;const q=S.fbQ.splice(0);save();q.forEach(it=>{it.by=N.uid();N.dpush('feedback',it).then(k=>{S.fbMine=S.fbMine||[];if(k&&it.k!=='auto'){S.fbMine.push(k);N.dset(`fbmine/${it.by}/${k}`,{k:it.k,text:it.text.slice(0,200),ver:it.ver,t:it.t,status:'new'}).catch(()=>{})}save()}).catch(()=>fbQueue(it))})}
 const FBST={new:['🆕','Sent'],seen:['👀','Seen'],working:['🛠️','Being worked on'],fixed:['✅','Fixed'],wont:['💭','Not planned']};
 async function fbMine(){ui.fbOpen=0;const tap=ui.mTap,N=SS.NET,uid=myUid();let all={};try{if(uid)all=(await N.dget('fbmine/'+uid))||{}}catch(e){}for(const k in all)if(all[k])all[k].by=uid;ui.mTap=tap;
   const mine=Object.entries(all).filter(([k,v])=>v&&(v.by===uid||(S.fbMine||[]).includes(k))).sort((a,b)=>b[1].t-a[1].t);const q=(S.fbQ||[]).length;
@@ -7329,16 +7361,16 @@ async function fbInbox(keep){const tap=keep===undefined?ui.mTap:false,N=SS.NET;i
   if(!isCreator()){ui.mTap=tap;if(!ui.creator&&nameIsNate()){modal(`<h2>🔒 Make the inbox yours</h2><p>Bug reports and ideas will only be readable by the account you're signed in with now (<b>${esc((N.user()||{}).email||'')}</b>). Nobody else in the family will be able to open them, not even with the admin code.</p><p class="small">This can only be set once.</p><div class="acts two"><button class="btn ghost" data-act="close">Not now</button><button class="btn green" data-act="fbclaim">Lock it to my account</button></div>`)}else toast('🔒 Only the game\'s creator can open the reports.');ui.mTap=false;return}
   let all={};try{all=(await N.dget('feedback'))||{}}catch(e){}ui.fbAll=all;fbCounts(all);ui.mTap=tap;
   const L=Object.entries(all).filter(([,v])=>v&&(fbFilter==='all'||(fbFilter==='open'?!['fixed','wont'].includes(v.status):v.k===fbFilter))).sort((a,b)=>b[1].t-a[1].t);
-  modal(`<h2>📥 Feedback inbox</h2><div class="seg fbseg">${[['open','Open'],['bug','Bugs'],['idea','Ideas'],['all','All']].map(([k,n])=>`<button class="${fbFilter===k?'on':''}" data-act="fbf" data-k="${k}">${n}</button>`).join('')}</div>
+  modal(`<h2>📥 Feedback inbox</h2><div class="seg fbseg">${[['open','Open'],['bug','Bugs'],['auto','🤖 Auto'],['idea','Ideas'],['all','All']].map(([k,n])=>`<button class="${fbFilter===k?'on':''}" data-act="fbf" data-k="${k}">${n}</button>`).join('')}</div>
    ${L.map(([k,v])=>`<details class="fbin"><summary><span>${FBK[v.k]?FBK[v.k][0]:''} <b>${esc(v.n||'?')}</b>: ${esc(v.text.slice(0,60))}</span><span class="fbst s-${esc(v.status||'new')}">${(FBST[v.status]||FBST.new)[0]}</span></summary>
      <p>${esc(v.text)}</p>${v.expect?`<p class="small"><b>Expected:</b> ${esc(v.expect)}</p>`:''}<p class="small">${v.sev?'<b>'+esc(v.sev)+'</b> · ':''}📍 ${esc(v.where||'')} · v${esc(v.ver||'')} · ${new Date(v.t).toLocaleString()}</p>
-     ${v.info?`<p class="small">Level ${v.info.lvl} · ${v.info.stars}★ · ${esc(v.info.dev||'')}${v.info.recent?' · '+esc(v.info.recent):''}${(v.info.errs||[]).length?'<br>Errors: '+v.info.errs.map(e=>esc(e.m+' @'+e.at)).join(' | '):''}</p>`:''}
+     ${v.info?`<p class="small">Level ${v.info.lvl} · ${v.info.stars}★ · ${esc(v.info.dev||'')}${v.info.recent?' · '+esc(v.info.recent):''}${(v.info.errs||[]).length?'<br>Errors: '+v.info.errs.map(e=>esc(e.m+' @'+e.at)).join(' | '):''}</p>${v.info.stack?`<pre class="fbstack">${esc(v.info.stack)}</pre>`:''}`:''}
      <div class="fbbtns">${Object.entries(FBST).filter(([s2])=>s2!=='new').map(([s2,[e,n]])=>`<button class="tiny ${v.status===s2?'on':''}" data-act="fbset" data-k="${esc(k)}" data-s="${s2}">${e} ${n}</button>`).join('')}</div>
      <div class="fmsend"><input id="fbR_${esc(k)}" class="mpin" maxlength="300" placeholder="Reply to ${esc(v.n||'them')}…" value="${esc(v.reply||'')}"><button class="btn" data-act="fbreply" data-k="${esc(k)}">Reply</button></div><button class="tiny fbdel" data-act="fbdel" data-k="${esc(k)}">🗑️ Delete</button></details>`).join('')||'<p class="small">Nothing here. 🎉</p>'}
    <div class="acts two"><button class="btn ghost" data-act="close">Back</button><button class="btn blue" data-act="fbcopyall">📋 Copy open reports for Claude</button></div>${Object.values(all).some(v=>v&&['fixed','wont'].includes(v.status))?'<button class="tiny fbdel" data-act="fbclear" style="margin-top:8px">🧹 Clear finished (Fixed and Not planned)</button>':''}`);ui.mTap=false;
   /* opening the inbox counts as seeing new reports: the sender is told it was seen */if(isCreator())for(const [k,v] of Object.entries(all))if(v&&(v.status||'new')==='new'){N.dupdate('feedback/'+k,{status:'seen'}).catch(()=>{});if(v.by)N.dupdate(`fbmine/${v.by}/${k}`,{status:'seen'}).catch(()=>{})}ui.fbNew=0}
 function fbForClaude(){const all=ui.fbAll||{};const L=Object.entries(all).filter(([,v])=>v&&!['fixed','wont'].includes(v.status)).sort((a,b)=>a[1].t-b[1].t);
-  return `Sweet Swap feedback (${L.length} open), from the in-game inbox:\n\n`+L.map(([k,v],i)=>`${i+1}. [${(FBK[v.k]||['',''])[1]}${v.sev?', '+v.sev:''}] ${v.n} · v${v.ver} · ${v.where}\n   ${v.text}${v.expect?'\n   Expected: '+v.expect:''}${v.info?`\n   Info: level ${v.info.lvl}, ${v.info.dev}, recent ${v.info.recent}${(v.info.errs||[]).length?', errors: '+v.info.errs.map(e=>e.m+' @'+e.at).join(' | '):''}`:''}\n   id ${k}`).join('\n\n')}
+  return `Sweet Swap feedback (${L.length} open), from the in-game inbox:\n\n`+L.map(([k,v],i)=>`${i+1}. [${(FBK[v.k]||['',''])[1]}${v.sev?', '+v.sev:''}] ${v.n} · v${v.ver} · ${v.where}\n   ${v.text}${v.expect?'\n   Expected: '+v.expect:''}${v.info?`\n   Info: level ${v.info.lvl}, ${v.info.dev}, recent ${v.info.recent}${(v.info.errs||[]).length?', errors: '+v.info.errs.map(e=>e.m+' @'+e.at).join(' | '):''}${v.info.stack?'\n   Stack: '+v.info.stack.replace(/\n/g,' / '):''}`:''}\n   id ${k}`).join('\n\n')}
 /* v1.43.3: only the account locked in at sweetswap/creator can read reports. Until it's locked, the player named Nateriffik can lock it. */
 const nameIsNate=()=>((S.prof&&S.prof.name)||S.name||'').trim().toLowerCase()==='nateriffik';
 const myUid=()=>{const N=SS.NET;return N&&N.user&&N.user()&&N.uid?N.uid():null};
