@@ -1400,7 +1400,7 @@ body:has(#famlife.on) #fbTab{z-index:60}body:has(#famlife.on) #modal{z-index:58;
 .srow:after{content:'›';font-size:22px;color:#c9a9c2;line-height:1}.srow.gold span{color:#a86a00}.srow.danger span{color:#c8233f}.srow.danger:after{content:''}
 .scard .set{padding:8px 12px}.scard .audio{border:0;border-radius:0;margin:0}
 /* Sweet secrets v1.46 */
-#hero .hs{touch-action:none;cursor:grab}#hero .hs.hsaway{opacity:.2}
+#hero .hs{touch-action:none;cursor:grab}#hero,#hero svg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#hero .hs.hsaway{opacity:.2}
 .hsghost{position:fixed;left:0;top:0;z-index:200;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));transition:none}.hsghost svg{width:100%;height:100%}
 .mbtn.hsover,.btn.play.hsover{outline:4px dashed #fff;outline-offset:2px}.mbtn.hsyes,.btn.play.hsyes{animation:hsyes .9s ease-out}
 @keyframes hsyes{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 22px rgba(255,255,255,0)}}
@@ -5191,8 +5191,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='1.94';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='1.94.1';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['1.94.1','Drag fix',['<b>🍬 Home screen sweets drag again on phones.</b> They no longer snap back while you move them, and holding one to freeze it won\'t bring up the phone\'s long-press menu.']],
  ['1.94','Ask Pip',['<b>Ask Pip</b> has a booth on Main Street. Ask anything about the game: prices, recipes, rooms, pets, how things work. An answer costs 5 Sprinkles, and it\'s free if Pip doesn\'t know. Some secrets Pip won\'t tell.','<b>The clock tower</b> shows the real time in LaFayette, chimes on the hour and has a little window with tonight\'s real moon.','<b>The Sprinkle Bank sign</b> by the pond shows the time and the real temperature.','<b>Real moon</b> over your backyard and roof deck, and rain on the windows when it rains.','<b>Main Street dresses up</b> for Christmas, Halloween and the Fourth of July.','For Nateriffik: the answers box in your inbox lists every open report and its id, so nothing has to be copied over.']],
  ['1.93.1','Patch',['A clear night in FamLife shows a moon instead of a sun.']],
  ['1.93','Everybody\'s in business',['<b>Everyone earns while they\'re away:</b> Ava\'s box office, Laighton\'s SprinkleMiner and Blakely\'s Crafty Bee all start by themselves and pay about 50 to 60 Sprinkles for a day away, before any upgrades. Anyone else in the family gets their own lemonade stand. See it all in Jobs, under Your business.','<b>Crack the lock:</b> every candy you guess is now marked by itself: right spot, wrong spot or not in it. No more guessing what the dots mean.','<b>Cabinets fixed:</b> doors no longer hang off the side. The shower, server rack, mission board and a few others got the same fix.','<b>Newer version sign:</b> if you\'re playing an old copy, a small ⬆️ shows by the version number and in FamLife. Tap it to get the new one. The family list shows who\'s behind, too.']],
@@ -5497,9 +5498,10 @@ function secretsBook(){S.hsec=S.hsec||{};const has=id=>!!S.hsec[id];const tile=x
    <div class="acts two"><button class="btn ghost" data-act="sectidy">Put sweets back</button><button class="btn green" data-act="close">Done</button></div>`)}
 /* dragging */
 let hsDrag=null,hsPress=null;
-document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#hero .hs');if(!g)return;hsPress={j:+g.dataset.j,g,x:e.clientX,y:e.clientY,id:e.pointerId}},true);
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#hero .hs');if(!g)return;if(e.pointerType!=='mouse')e.preventDefault();hsPress={j:+g.dataset.j,g,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,id:e.pointerId};try{const sv=g.ownerSVGElement||g;sv.setPointerCapture&&sv.setPointerCapture(e.pointerId)}catch(x){}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#hero'))e.preventDefault()},true);
 document.addEventListener('touchmove',e=>{if(hsPress||hsDrag)e.preventDefault()},{passive:false});
-document.addEventListener('pointermove',e=>{if(!hsPress||e.pointerId!==hsPress.id)return;
+document.addEventListener('pointermove',e=>{if(!hsPress||e.pointerId!==hsPress.id)return;hsPress.lx=e.clientX;hsPress.ly=e.clientY;
   if(!hsDrag){if(Math.hypot(e.clientX-hsPress.x,e.clientY-hsPress.y)<10)return;const j=hsPress.j;if(hsw().f[j]){heroSay('Frozen sweets stay put. Hold it for 2 seconds to thaw it.');hsPress=null;return}
     clearTimeout(hsLpT);hsRing&&hsRing.remove();hsRing=null;hsLpFired=true;const r=hsPress.g.getBoundingClientRect(),gh=document.createElement('div');gh.className='hsghost';
     gh.innerHTML=`<svg viewBox="0 0 100 100"><use href="#k${Math.min(homeWorld(),4)}${hsw().t[j]}"/></svg>`;gh.style.width=gh.style.height=r.width+'px';document.body.appendChild(gh);hsPress.g.classList.add('hsaway');hsDrag={j,gh,w:r.width};tone(520,.05,'sine',.04)}
@@ -5507,7 +5509,7 @@ document.addEventListener('pointermove',e=>{if(!hsPress||e.pointerId!==hsPress.i
   const t=document.elementFromPoint(e.clientX,e.clientY),btn=t&&t.closest('.mrow .mbtn,.menu .btn.play');document.querySelectorAll('.hsover').forEach(b=>b!==btn&&b.classList.remove('hsover'));btn&&btn.classList.add('hsover')},true);
 const CMATCH={map:['play',[0]],shop:['shop',[2]],locker:['gear',[1]],kitchen:['kit',[4]],wardrobe:['ward',[5]],famlife:['fl',[3]]};
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(!hsPress||e.pointerId!==hsPress.id)return;const d=hsDrag,P=hsPress;hsPress=null;if(!d)return;hsDrag=null;
-  document.querySelectorAll('.hsover').forEach(b=>b.classList.remove('hsover'));const gh=d.gh;gh.style.display='none';const t=ev==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY);gh.remove();
+  document.querySelectorAll('.hsover').forEach(b=>b.classList.remove('hsover'));const gh=d.gh;gh.style.display='none';const ex_=ev==='pointerup'?e.clientX:P.lx,ey_=ev==='pointerup'?e.clientY:P.ly;e={clientX:ex_,clientY:ey_};const t=document.elementFromPoint(ex_,ey_);gh.remove();
   const j=d.j,H=hsw(),back=()=>{const el=document.querySelector(`#hero .hs[data-j="${j}"]`);el&&el.classList.remove('hsaway')};
   const btn=t&&t.closest('.mrow .mbtn,.menu .btn.play');
   if(btn){back();const m=CMATCH[btn.dataset.act];if(m&&m[1].includes(H.t[j])){btn.classList.add('hsyes');setTimeout(()=>btn.classList.remove('hsyes'),900);tone(880,.08,'triangle',.07);tone(1320,.1,'sine',.05,.08);secCheck('drag',{cm:m[0]})}
