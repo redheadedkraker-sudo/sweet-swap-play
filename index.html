@@ -4385,15 +4385,15 @@ const CL={
   weight:o=>(o.unlocked||0)*50+(o.stars||[]).reduce((a,b)=>a+(b||0),0)*10+(o.inv||[]).length*8+((o.cos||{}).own||[]).length*10+Object.keys(o.badges||{}).length*20,
   /* another copy of the game on this phone saved after this one loaded */
   stale(){try{const t=localStorage.getItem(TABK)||'';return !!t&&t!==CL.tabAt&&!t.startsWith(TAB+'|')}catch(e){return false}},
-  write(){if(CL.stale()){CL.reread();return false}
-    const k=CL.pk(S);if(CL.key&&k!==CL.key)S.at=Date.now();CL.key=k;
+  write(){if(CL.stale()){if(S&&S.hpos)CL.keepH=S.hpos;CL.reread();return false}
+    const k=CL.pk(S);/* v2.0.1: a tab in the background with no real progress keeps quiet, so it can't make the tab you're using reload its save */if(document.hidden&&CL.key&&k===CL.key)return true;if(CL.key&&k!==CL.key)S.at=Date.now();CL.key=k;
     try{localStorage.setItem('sweetswap4',JSON.stringify(S));CL.tabAt=TAB+'|'+Date.now();localStorage.setItem(TABK,CL.tabAt)}catch(e){}
     CL.soon();return true},
   begin(){CL.key=CL.pk(S);try{CL.tabAt=localStorage.getItem(TABK)||''}catch(e){}},
   /* pick up what the other copy saved (never in the middle of a level) */
   reread(){if(CL.rr)return;CL.rr=setTimeout(()=>{CL.rr=0;if(!CL.stale())return;if(inPlay()){CL.tabAt=localStorage.getItem(TABK)||'';return}
-    let o=null;try{o=JSON.parse(localStorage.getItem('sweetswap4')||'null')}catch(e){}if(!o)return;CL.use(o);toast('Caught up with your newest save.')},30)},
-  use(o){const wasNew=S&&!S.onb;load({save:o});CL.begin();try{localStorage.setItem('sweetswap4',JSON.stringify(S));CL.tabAt=TAB+'|'+Date.now();localStorage.setItem(TABK,CL.tabAt)}catch(e){}gainPrev=null;
+    if(window.__hsBusy&&window.__hsBusy()){CL.rr=setTimeout(()=>{CL.rr=0;CL.reread()},1200);return}let o=null;try{o=JSON.parse(localStorage.getItem('sweetswap4')||'null')}catch(e){}if(!o)return;const kh=CL.keepH,same=CL.pk(o)===CL.pk(S);CL.keepH=null;if(kh)o.hpos=kh;CL.use(o,same,1);if(kh)save();if(!same)toast('Caught up with your newest save.')},30)},
+  use(o,quiet,nowrite){const wasNew=S&&!S.onb;load({save:o});CL.begin();/* v2.0.1: when catching up with another copy on this phone, just take it; writing it straight back made two open copies keep waking each other up */if(!nowrite)try{localStorage.setItem('sweetswap4',JSON.stringify(S));CL.tabAt=TAB+'|'+Date.now();localStorage.setItem(TABK,CL.tabAt)}catch(e){}gainPrev=null;if(quiet){try{chips()}catch(e){}return}
     try{applyLook();chips();const on=document.querySelector('.screen.on');if(!on||on.id==='home'){if(wasNew&&S.onb)closeModal();renderHome()}else if(on.id==='map')renderMap();else if(on.id==='kitchen')renderKitchen();else if(on.id==='shop')renderShop()}catch(e){}},
   merge(a,b,base){/* a = the newer one, b = the older one: keep the newer game, and never lose something earned for good */
     const o=JSON.parse(JSON.stringify(a)),B=JSON.parse(JSON.stringify(b)),uni=(x,y)=>[...new Set([...(x||[]),...(y||[])])];
@@ -4415,7 +4415,7 @@ const CL={
   async pull(){const N=CL.net();if(!N||CL.busy||CL.hold())return;const uid=N.uid();
     if(inPlay()){clearTimeout(CL.pt);CL.pt=setTimeout(()=>CL.pull(),8000);return}
     CL.busy=1;let c=null;try{c=await N.dget('saves/'+uid)}catch(e){CL.busy=0;return}CL.busy=0;
-    if(CL.stale()){CL.rr=0;let o=null;try{o=JSON.parse(localStorage.getItem('sweetswap4')||'null')}catch(e){}if(o)CL.use(o)}
+    if(CL.stale()){CL.rr=0;let o=null;try{o=JSON.parse(localStorage.getItem('sweetswap4')||'null')}catch(e){}if(o)CL.use(o,0,1)}
     const n=CL.note();let o=null;if(c&&c.j)try{o=JSON.parse(c.j)}catch(e){}if(o&&CL.fresh(o)&&!CL.fresh(S)){o=null;if(!(n.uid&&n.uid!==uid)){CL.ready=uid;CL.setNote({uid,rev:c.rev});return CL.push()}}
     const other=n.uid&&n.uid!==uid;
     if(!o){/* first time for this account. A phone that belongs to someone else's account never copies their game onto a new one */if(other){CL.ready='';return}CL.ready=uid;CL.setNote({uid});if(!S.onb&&!$('modal').classList.contains('on')&&!inPlay())onboard(1);return CL.push()}
@@ -5191,8 +5191,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='2.0';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='2.0.1';try{document.title=`Sweet Swap (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['2.0.1','Main menu fix',['<b>🍬 Dragging the home sweets works smoothly again.</b> If the game was open in another tab, the screen could jump and say "Caught up with your newest save" while you dragged. A copy sitting in the background no longer does that, the game waits until you let go before catching up, and the sweets you move stay where you put them.']],
  ['2.0','Four new hacks',['<b>💻 Laighton\'s rig has 4 new hacking missions:</b>','<b>🔓 Breach the firewall:</b> tapping a node flips it and its neighbors. Open them all.','<b>📦 Packet run:</b> switch lanes to dodge falling firewalls until the upload finishes.','<b>🔌 Port scan:</b> flip ports two at a time and match every pair before you run out of misses.','<b>🔐 Decrypt the message:</b> turn the dial until the scrambled candy word reads right.','They mix in with the old missions. Paid missions are still 5 a day, and after that they earn rank only.']],
  ['1.99.1','Clock tower fix',['<b>🕰️ The clock tower</b> no longer shows up in front of the furniture store. It moved a little to the left, out from behind the store, so it\'s drawn the right way around.']],
  ['1.99','Moonlight Market stall',['<b>🌙 The Moonlight Market is on Main Street now:</b> it\'s the stall beside Ask Pip. It\'s shuttered by day and lights its lanterns from 10 PM to 6 AM. Tap it to shop.','<b>🕰️ Clock tower:</b> you can scroll up far enough to see the whole thing, spire and all, and the little moon dial that looked broken is gone.','Everything in the game now says Famville instead of the real town\'s name.']],
@@ -5505,7 +5506,7 @@ function secretsBook(){S.hsec=S.hsec||{};const has=id=>!!S.hsec[id];const tile=x
    <div class="secsix">${SIX.map((r,wi)=>r.map((x,ti)=>{const g=has('six_'+wi+'_'+ti);return `<div class="sx${g?' got':''}" title="${g?esc(x[0]):''}"><svg viewBox="0 0 100 100"><use href="#k${wi}${ti}"/></svg><small>${g?esc(x[0]):wi>w?'Later world':'???'}</small></div>`}).join('')).join('')}</div>
    <div class="acts two"><button class="btn ghost" data-act="sectidy">Put sweets back</button><button class="btn green" data-act="close">Done</button></div>`)}
 /* dragging */
-let hsDrag=null,hsPress=null;
+let hsDrag=null,hsPress=null,hsLast=0;window.__hsBusy=()=>!!(hsPress||hsDrag)||Date.now()-hsLast<1500;
 document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#hero .hs');if(!g)return;if(e.pointerType!=='mouse')e.preventDefault();hsPress={j:+g.dataset.j,g,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,id:e.pointerId};try{const sv=g.ownerSVGElement||g;sv.setPointerCapture&&sv.setPointerCapture(e.pointerId)}catch(x){}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#hero'))e.preventDefault()},true);
 document.addEventListener('touchmove',e=>{if(hsPress||hsDrag)e.preventDefault()},{passive:false});
@@ -5516,7 +5517,7 @@ document.addEventListener('pointermove',e=>{if(!hsPress||e.pointerId!==hsPress.i
   hsDrag.gh.style.transform=`translate(${e.clientX-hsDrag.w/2}px,${e.clientY-hsDrag.w/2}px) scale(1.15)`;
   const t=document.elementFromPoint(e.clientX,e.clientY),btn=t&&t.closest('.mrow .mbtn,.menu .btn.play');document.querySelectorAll('.hsover').forEach(b=>b!==btn&&b.classList.remove('hsover'));btn&&btn.classList.add('hsover')},true);
 const CMATCH={map:['play',[0]],shop:['shop',[2]],locker:['gear',[1]],kitchen:['kit',[4]],wardrobe:['ward',[5]],famlife:['fl',[3]]};
-['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(!hsPress||e.pointerId!==hsPress.id)return;const d=hsDrag,P=hsPress;hsPress=null;if(!d)return;hsDrag=null;
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(!hsPress||e.pointerId!==hsPress.id)return;hsLast=Date.now();const d=hsDrag,P=hsPress;hsPress=null;if(!d)return;hsDrag=null;
   document.querySelectorAll('.hsover').forEach(b=>b.classList.remove('hsover'));const gh=d.gh;gh.style.display='none';const ex_=ev==='pointerup'?e.clientX:P.lx,ey_=ev==='pointerup'?e.clientY:P.ly;e={clientX:ex_,clientY:ey_};const t=document.elementFromPoint(ex_,ey_);gh.remove();
   const j=d.j,H=hsw(),back=()=>{const el=document.querySelector(`#hero .hs[data-j="${j}"]`);el&&el.classList.remove('hsaway')};
   const btn=t&&t.closest('.mrow .mbtn,.menu .btn.play');
