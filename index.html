@@ -5252,8 +5252,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='3.4.2';try{document.title=`Sweet FamLife (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='3.4.3';try{document.title=`Sweet FamLife (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['3.4.3','Clearer café orders',['<b>🧁 Cupcake wrappers now match the cake flavor</b> on tickets, the shelf and your plate, so vanilla, chocolate, strawberry and red velvet are easy to tell apart.','<b>Customers say what\'s wrong</b> when a cupcake isn\'t right, like "So close! I ordered strawberry cake."']],
  ['3.4.2','Smarter townsfolk, straight to town',['<b>✨ Townsfolk use the real AI more</b> on the play link, and now in the <b>offline file</b> too (you need internet and to be signed in). They wait for its answer instead of giving up early, and a quick second question waits its turn.','<b>🏘️ The game opens in Famville.</b> The Sweet Swap menu no longer shows up first. Sweet Swap is still in the Sugar Rush Arcade.']],
  ['3.4.1','Townsfolk talk back',['<b>💬 Say something near a townsperson</b> and they answer out loud. You can also call somebody by name from farther away.','<b>Their chat window</b> now shows the whole conversation, with each answer under what you said.','<b>They always reply</b>, even when the AI is off, slow or out of free answers.']],
  ['3.4','Sugar Lane',['<b>🛣️ Sugar Lane</b> turns off Main Street just before the pond. Walk down it to the <b>🏦 Famville Bank</b>. The time and weather sign out front is the bank\'s now.','<b>🐝 The Crafty Bee</b> and <b>🛒 Crumb & Co. Grocery</b> moved to Sugar Lane too, past the bank. The pond stays in full view.','<b>👋 Every shop has its own worker</b> out front: Penny at the bank, Buzz at the Crafty Bee, Clementine at the grocery, Sofa Sal, Petra at Pip\'s Pets, Foreman Fudge, Madame Curio and Arcade Andy. Tap them to chat or to go inside.','<b>⚙️ Settings</b> is back: tap the gear at the top of town for sound, play options and help.','The bank\'s vault door got a makeover.','The AI is smarter about saving its free uses: casino bots write a whole set of lines at once and reuse them, repeat questions to Pip get the same answer without asking again, and nothing runs while the game is in the background.','The Sugar Rush Arcade moved next to Rare Finds, and Ask Pip and the night market shifted over to make room for the corner.']],
@@ -5818,11 +5819,12 @@ const bkHelp=()=>{const g=buffs();return {time:kLv('clock')*3+(g.mv||0)*5,pat:kL
 function gearHelpList(H){const g=H.g,L=[];if(g.spr)L.push(`💰 +${Math.round(g.spr*100)}% pay`);if(g.mv)L.push(`⏱ +${g.mv*5}s per shift`);if(g.cont)L.push(`😊 customers wait ${Math.round(g.cont*20)}s longer`);if(g.mm)L.push('🔥 bigger golden baking zone');if(g.meter)L.push('🧁 easier frosting');
   if(g.feverT||g.fever)L.push('🔔 longer, richer rush hours');if(g.gold||g.shiny)L.push(`🍀 ${Math.round(H.luck*100)}% chance of a lucky +5 tip`);if(g.boss)L.push(`👵 Grandma tips +${H.gma}`);return L}
 const SHAKES=[['van','Vanilla','#fff3d6'],['straw','Strawberry','#ffb6cc'],['choc','Chocolate','#a8683e']];
+/* v3.4.3: the wrapper takes the cake's color. The flavor used to be a sliver under the frosting, too small to read on a ticket */
 function cupSVG(c,f,t,sz,o={}){const C=CAFE.cake.find(x=>x[0]===c),F=CAFE.frost.find(x=>x[0]===f);const fill=o.fill==null?1:o.fill;
   const tops=typeof t==='string'?{[t]:1}:(t||{});const tl=[];for(const [k,n] of Object.entries(tops))for(let q=0;q<n;q++)tl.push(CAFE.top.find(x=>x[0]===k)[1]);
   const pos=[[50,26],[36,32],[64,32],[50,40]];const cake=o.burnt?'#5a3a2a':C?C[2]:null;
   return `<svg viewBox="0 0 100 110" width="${sz}" height="${sz*1.1}" class="cup"><defs><linearGradient id="bkRain" x1="0" x2="1"><stop offset="0" stop-color="#ff8fc4"/><stop offset=".33" stop-color="#fff08a"/><stop offset=".66" stop-color="#8ff0c4"/><stop offset="1" stop-color="#8fd2ff"/></linearGradient></defs>
-  <path d="M18 62h64l-8 42H26z" fill="#ff9ac6" stroke="#d8508a" stroke-width="2"/>${[0,1,2,3,4,5].map(j=>`<path d="M${24+j*10} 62l${1-j*.4} 42" stroke="#ffd0e6" stroke-width="3"/>`).join('')}
+  <path d="M18 62h64l-8 42H26z" fill="${C&&!o.burnt?C[2]:'#ff9ac6'}" stroke="${C&&!o.burnt?C[3]:'#d8508a'}" stroke-width="2"/>${[0,1,2,3,4,5].map(j=>`<path d="M${24+j*10} 62l${1-j*.4} 42" stroke="${C&&!o.burnt?'rgba(255,255,255,.4)':'#ffd0e6'}" stroke-width="3"/>`).join('')}
   ${cake?`<ellipse cx="50" cy="62" rx="34" ry="${o.raw?8:12}" fill="${cake}" stroke="${C?C[3]:'#3a2010'}" stroke-width="2" ${o.raw?'opacity=".8"':''}/>`:'<ellipse cx="50" cy="62" rx="34" ry="10" fill="#f3e6ee" stroke="#d8c6d2" stroke-dasharray="4 3"/>'}
   ${F&&fill>0?`<g fill="${F[2]}" stroke="rgba(0,0,0,.12)" stroke-width="1.5">${fill>0?'<ellipse cx="50" cy="56" rx="34" ry="13"/>':''}${fill>.4?'<ellipse cx="50" cy="44" rx="25" ry="11"/>':''}${fill>.7?'<ellipse cx="50" cy="33" rx="15" ry="9"/>':''}${fill>1?'<ellipse cx="50" cy="23" rx="10" ry="7"/><ellipse cx="50" cy="15" rx="6" ry="5"/>':''}</g><ellipse cx="40" cy="${fill>.4?40:52}" rx="8" ry="3" fill="#fff" opacity=".45"/>`:''}
   ${F&&o.mess==='messy'?`<g fill="${F[2]}" stroke="rgba(0,0,0,.15)" stroke-width="1.2"><path d="M20 58q-2 10 2 16q4-6 3-14z"/><path d="M33 64q-1 12 3 17q3-7 2-16z"/><path d="M62 64q0 9 4 13q3-6 1-13z"/><path d="M77 58q3 9 0 15q-5-5-4-14z"/><ellipse cx="66" cy="20" rx="7" ry="5" transform="rotate(30 66 20)"/><ellipse cx="30" cy="27" rx="6" ry="4" transform="rotate(-25 30 27)"/></g>`:''}
@@ -8140,6 +8142,11 @@ const messLook=p=>{const fq=frostQ(p);return fq==='thin'||fq==='messy'?fq:null};
 const SMOOTH_COST=4;
 function smoothPlate(){const p=D&&D.plate;if(!p||frostQ(p)!=='messy')return;if(D.earned<SMOOTH_COST){say(null,`Smoothing costs ${SMOOTH_COST} Sprinkles from your tip jar. Serve a cupcake first!`);shake('[data-cf=smooth]');return}D.earned-=SMOOTH_COST;coinsOut&&coinsOut();p.fill=1;p.smooth=true;B().tone(500,.06,'triangle',.04);B().tone(420,.08,'triangle',.04,.07);stamp('#cfplate','🧽 Smoothed');render()}
 const sameT=(a,b)=>{const ka=Object.keys(a).filter(k=>a[k]),kb=Object.keys(b).filter(k=>b[k]);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
+/* v3.4.3: what's wrong with this cupcake, compared with the closest one they ordered. null if there's nothing useful to say */
+function whyNot(cu,p){const o=cu.o,L=o.cups.filter((q,k)=>!o.got[k]);if(!L.length)return o.shake&&!o.gotShake?'I just need my shake now!':null;
+  const off=q=>(q.c!==p.c?1:0)+(q.f!==p.fk?1:0)+(sameT(q.t,p.t)?0:1),q=L.slice().sort((a,b)=>off(a)-off(b))[0],n=off(q),cake=nm('cake',q.c).toLowerCase(),tops=Object.entries(q.t).filter(([,c])=>c).map(([k,c])=>nm('top',k)+(c>1?' ×'+c:'')).join(' ');
+  if(n===3)return null;const bits=[];if(q.c!==p.c)bits.push(cake+' cake');if(q.f!==p.fk)bits.push(nm('frost',q.f).toLowerCase()+' frosting');if(!sameT(q.t,p.t))bits.push(tops+' on top');
+  return (n===1?'So close! I ordered ':'I ordered ')+bits.join(' and ')+'.'}
 function serveTo(uid){const cu=D.q.find(x=>x.uid===uid);if(!cu)return;const o=cu.o;
   // cupcake on the plate?
   if(D.plate){const p=D.plate;const fq=frostQ(p);
@@ -8149,7 +8156,7 @@ function serveTo(uid){const cu=D.q.find(x=>x.uid===uid);if(!cu)return;const o=cu
   }
   if(D.shake&&o.shake&&!o.gotShake&&D.shake===o.shake){o.gotShake=true;D.shake=null;fly('#cfshk',`#cfc${uid}`,'🥤');B().tone(784,.07,'triangle',.06);checkDone(cu);render();return}
   if(!D.plate&&!D.shake)return say(cu,'Make my order first!');
-  cu.pat=Math.max(1,cu.pat-3);D.streak=0;B().tone(220,.14,'square',.04);say(cu,R(['That\'s not what I ordered!','Huh? Wrong one!','Bro… wrong cupcake.','Check my ticket!']));shake(`#cfc${uid}`);render()}
+  cu.pat=Math.max(1,cu.pat-3);D.streak=0;B().tone(220,.14,'square',.04);say(cu,(D.plate&&whyNot(cu,D.plate))||R(['That\'s not what I ordered!','Huh? Wrong one!','Bro… wrong cupcake.','Check my ticket!']));shake(`#cfc${uid}`);render()}
 function checkDone(cu){const o=cu.o;if(o.got.some(x=>!x)||(o.shake&&!o.gotShake))return;
   const H=helpers(),f=clamp(cu.pat/cu.max,0,1);let base=0,allP=true;
   o.cups.forEach((q,k)=>{const tops=Object.values(q.t).reduce((a,b)=>a+b,0);const tier=(UNL.cake[q.c]||1)+(UNL.frost[q.f]||1);const gq=o.got[k].q==null?1:o.got[k].q;base+=Math.round((5+tops+Math.floor(tier/2)+(o.got[k].perfect?3:0))*gq);if(!o.got[k].perfect)allP=false});
