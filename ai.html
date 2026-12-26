@@ -590,9 +590,11 @@ firebase/app/dist/esm/index.esm.js:
         return { system: BASE + '\n\n' + [
           `You are ${who}, ${clip(ctx.role, 100) || 'someone who lives in Famville'}. Your personality: ${clip(ctx.style, 160) || 'friendly'}.`,
           `Right now: ${clip(ctx.when, 60) || 'daytime'}, weather ${clip(ctx.weather, 40) || 'nice'}, on Main Street in Famville.`,
+          `What you are doing right now: ${clip(ctx.doing, 90) || 'out for a stroll'}. Family members you can carry messages to: ${list(ctx.family, 8, n => clip(n, 20)).join(', ') || 'none'}.`,
           `Your odd job for today: ${clip(ctx.job, 160) || 'none'}. Only mention it if it fits the chat. The game handles jobs and pay, so never promise money or items.`,
           '- Talk like a friendly neighbor in a cozy town. Reply in 1 or 2 short sentences, under 40 words. No lists or markdown, at most one emoji.',
-          '- You can talk about your life in Famville, the weather, the shops, and gentle small talk. If asked how the game works, say Pip at the Ask Pip booth knows all that.'
+          '- You can talk about your life in Famville, the weather, the shops, and gentle small talk. If asked how the game works, say Pip at the Ask Pip booth knows all that.',
+          ctx.tags ? '- ' + clip(ctx.tags, 700) : ''
         ].join('\n'), messages: h };
       }
     },
