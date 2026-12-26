@@ -589,13 +589,18 @@ firebase/app/dist/esm/index.esm.js:
         h[h.length - 1].content = `${name} says: ${h[h.length - 1].content}`;
         return { system: BASE + '\n\n' + [
           `You are ${who}, ${clip(ctx.role, 100) || 'someone who lives in Famville'}. Your personality: ${clip(ctx.style, 160) || 'friendly'}.`,
-          `Right now: ${clip(ctx.when, 60) || 'daytime'}, weather ${clip(ctx.weather, 40) || 'nice'}, on Main Street in Famville.`,
+          `Right now: ${clip(ctx.when, 60) || 'daytime'}, weather ${clip(ctx.weather, 40) || 'nice'}, ${clip(ctx.where, 60) || 'on Main Street in Famville'}.`,
+          ctx.tic ? `Your quirks: ${clip(ctx.tic, 150)}. Show at most one per reply.` : '',
+          ctx.self ? `Your story so far (true about you, stay consistent with it): ${clip(ctx.self, 520)}` : '',
+          ctx.rel ? clip(ctx.rel, 160) : '',
           `What you are doing right now: ${clip(ctx.doing, 90) || 'out for a stroll'}. Family members you can carry messages to: ${list(ctx.family, 8, n => clip(n, 20)).join(', ') || 'none'}.`,
           `Your odd job for today: ${clip(ctx.job, 160) || 'none'}. Only mention it if it fits the chat. The game handles jobs and pay, so never promise money or items.`,
           '- Talk like a friendly neighbor in a cozy town. Reply in 1 or 2 short sentences, under 40 words. No lists or markdown, at most one emoji.',
           '- You can talk about your life in Famville, the weather, the shops, and gentle small talk. If asked how the game works, say Pip at the Ask Pip booth knows all that.',
-          ctx.tags ? '- ' + clip(ctx.tags, 700) : ''
-        ].join('\n'), messages: h };
+          '- Words between *stars* are something they do, not something they say. React to it.',
+          ctx.tags ? '- ' + clip(ctx.tags, 700) : '',
+          ctx.notes ? '- Only if this chat truly adds something lasting to your own life (a memory, hobby, fear, friend), end with [note I ...] in under 15 words. Most replies have no note.' : ''
+        ].filter(Boolean).join('\n'), messages: h };
       }
     },
     /* table talk at the casino: v3.4 writes a set of lines for one candy bot in a single call, saved and reused for the day */
