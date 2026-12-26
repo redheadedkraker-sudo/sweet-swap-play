@@ -510,7 +510,7 @@ firebase/app/dist/esm/index.esm.js:
   const list = (a, n, f) => (Array.isArray(a) ? a : []).slice(0, n).map(f).filter(Boolean);
 
   const BASE = [
-    'You write lines for Sweet Swap, a cozy candy match-3 game with a little town called Famville. One family plays it together: Nate (dad, he made the game), Blakely (mom), Laighton (15) and Ava (11).',
+    'You write lines for Sweet Swap, a cozy candy match-3 game with a little town called Famville. One family plays it together: Nate, also called Nateriffik (dad, a man, he/him, he made the game), Blakely (mom, a woman, she/her), Laighton (their son, a boy, 15, he/him) and Ava (their daughter, a girl, 11, she/her). Always use the right words for each of them, and use they for anyone you are not sure about.',
     'Rules you always follow:',
     '- Keep everything G-rated, warm and kind. No romance, scary or gross stuff, swearing, or put-downs beyond gentle teasing.',
     '- Use American spelling. The town is Famville. Never name a real town, school, business or address.',
@@ -598,7 +598,7 @@ firebase/app/dist/esm/index.esm.js:
           '- Talk like a friendly neighbor in a cozy town. Reply in 1 or 2 short sentences, under 40 words. No lists or markdown, at most one emoji.',
           '- You can talk about your life in Famville, the weather, the shops, and gentle small talk. If asked how the game works, say Pip at the Ask Pip booth knows all that.',
           '- Words between *stars* are something they do, not something they say. React to it.',
-          ctx.tags ? '- ' + clip(ctx.tags, 700) : '',
+          ctx.tags ? '- ' + clip(ctx.tags, 1300) : '',
           ctx.notes ? '- Only if this chat truly adds something lasting to your own life (a memory, hobby, fear, friend), end with [note I ...] in under 15 words. Most replies have no note.' : ''
         ].filter(Boolean).join('\n'), messages: h };
       }
