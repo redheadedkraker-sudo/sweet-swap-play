@@ -5234,8 +5234,9 @@ document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(lpId!=null&&e.pointerId!==lpId)return;clearTimeout(lpT)}));
 
 /* ===== update notes ===== */
-const VERSION='3.0.5';try{document.title=`Sweet FamLife (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
+const VERSION='3.0.6';try{document.title=`Sweet FamLife (Beta v${VERSION})`;const bt=()=>{const e=document.getElementById('betaTag');if(e){e.textContent='Beta v'+VERSION;setTimeout(()=>{try{verTag()}catch(x){}},300)}else setTimeout(bt,50)};bt()}catch(e){}
 const UPDATES=[
+ ['3.0.6','Quicker AI',['Pip and the townsfolk now start with the fastest AI, so answers come back in about a second.']],
  ['3.0.5','Quicker AI',['AI answers come back faster now.']],
  ['3.0.4','Steadier AI',['When one AI is busy, the game now tries another, so Pip, the townsfolk and the candy bots answer more often.']],
  ['3.0.3','AI check-up',['A small behind-the-scenes fix for checking that Famville AI is working.']],
@@ -10774,7 +10775,8 @@ firebase/app/dist/esm/index.esm.js:
 (function (SS) {
   /* Gemini models with a free tier, best first. If Google retires one, the next is tried */
   /* checked live 2026-12-26: gemini-2.5-flash-lite is closed to new projects, so it's gone */
-  const MODELS = { smart: ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'], fast: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'] };
+  /* live test 2026-12-26: both flash-lite models answer in about 1 s; gemini-3.8-flash and 3.6-flash didn't answer within 15 s on the free tier, so they go last */
+  const MODELS = { smart: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'], fast: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'] };
   /* the public reCAPTCHA Enterprise site key and the only place it works. sweetswap/aiSite overrides the key */
   const SITE = '6LcEjFEuAAAAAGur1tU_y6FKWQ9OSrKeakDOUqxf', PLAY_HOST = 'redheadedkraker-sudo.github.io';
   const onPlay = () => { try { return location.protocol === 'https:' && location.hostname === PLAY_HOST; } catch (e) { return false; } };
