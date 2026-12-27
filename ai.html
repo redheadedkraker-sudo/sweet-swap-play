@@ -529,6 +529,18 @@ firebase/app/dist/esm/index.esm.js:
   const history = msgs => { const out = []; for (const m of list((Array.isArray(msgs) ? msgs : []).slice(-8), 8, x => x)) { const role = m && m.role === 'assistant' ? 'assistant' : 'user', content = clip(m && m.content, role === 'user' ? 300 : 420); if (!content) continue; if (out.length && out[out.length - 1].role === role) out[out.length - 1].content += '\n' + content; else out.push({ role, content }); } while (out.length && out[0].role !== 'user') out.shift(); return out.slice(-8); };
 
   const PROMPTS = {
+    /* v3.28: townsfolk think over their day, up to six at once. They may only pick from what the game offers, and mind.js checks it again */
+    mind: {
+      model: 'fast', max: 900, json: true,
+      build(ctx) { const P = list((ctx || {}).p, 6, x => x && clip(x.n, 30) ? `id: ${clip(x.id, 12)}\nName: ${clip(x.n, 30)} (${clip(x.st, 120)})\nMood: ${clip(x.mood, 12)}\nGoal now: ${clip(x.now, 80) || 'none'}\nLately: ${list(x.mem, 4, m => clip(m, 130)).join(' ') || 'nothing much'}\nPeople on their mind: ${list(x.met, 4, m => m && `${clip(m[0], 12)} = ${clip(m[1], 30)} (${clip(m[2], 20)})`).join(', ') || 'none'}\nGoals to pick from: ${list(x.goals, 6, g => g && `${clip(g[0], 24)} = ${clip(g[1], 80)}`).join(', ')}` : null); if (!P.length) return null;
+        return { system: BASE + '\n\n' + ['You help the townsfolk of Famville think over their day. For each person, be them for a moment and decide honestly, from what really happened to them.', '- goal: copy one code from their "Goals to pick from", or "" to keep things as they are.', '- about: copy one id from "People on their mind", or "". feel: -1, 0 or 1, for how they feel about that person after this.', '- thought: one short sentence they\'d say out loud, first person, under 20 words, in their own way of talking. Only use what\'s written here. Never invent events, people, places or prizes.', 'Reply with ONLY this JSON: {"r":[{"id":"","goal":"","about":"","feel":0,"thought":""}]} with one entry for each person.'].join('\n'), messages: [{ role: 'user', content: P.join('\n\n') }] }; }
+    },
+    /* v3.28: one whole conversation between two townsfolk. What happens in it is already decided by their own brains */
+    scene: {
+      model: 'fast', max: 420, json: true,
+      build(ctx) { ctx = ctx || {}; const w = (x, i) => `Person ${i}: ${clip(x && x.n, 30)} (${clip(x && x.st, 120)}). ${clip(x && x.facts, 420)}`; if (!clip(ctx.what, 160) || !ctx.a || !ctx.b) return null;
+        return { system: BASE + '\n\n' + ['Write a short conversation between two townsfolk of Famville who meet on the street.', '- What happens is already decided. Show it, and don\'t change it.', '- 4 to 6 lines, taking turns, person 1 first. Each line under 18 words, natural and a little funny, in their own way of talking.', '- Only use what\'s written here. Never invent events, people, places or prizes. An argument stays mild and human.', 'Reply with ONLY this JSON: {"lines":[{"who":1,"say":""},{"who":2,"say":""}]}'].join('\n'), messages: [{ role: 'user', content: `${w(ctx.a, 1)}\n${w(ctx.b, 2)}\nWhat happens: ${clip(ctx.what, 160)}\nWhere: ${clip(ctx.where, 60) || 'on Main Street'}` }] }; }
+    },
     /* Ask Pip: answers from the game's own facts, keeps secrets, can chat a little */
     pip: {
       model: 'smart', max: 260, json: true,
